@@ -113,6 +113,31 @@ jobs:
           ref: ${{ github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN }}
 
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake ninja-build python3
+
+      - name: Restore Emscripten SDK cache
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-filament-7.0.3
+          restore-keys: |
+            emsdk-${{ runner.os }}-${{ runner.arch }}-filament-
+
+      - name: Install or reuse Emscripten SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
+            git clone --depth 1 --branch 7.0.3 https://github.com "$HOME/emsdk"
+            "$HOME/emsdk/emsdk" install 7.0.3
+          else
+            echo "Emscripten 7.0.3 binary toolchain restored from cache."
+          fi
+          "$HOME/emsdk/emsdk" activate 7.0.3
+
       - name: Restore Filament Web SDK cache
         uses: actions/cache@v4
         with:
@@ -125,6 +150,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
           FILAMENT_ROOT="$(bash scripts/download-filament.sh web)"
           mkdir -p "$RUNNER_TEMP/filament-webgl-sdk"
           cp -a "$FILAMENT_ROOT/." "$RUNNER_TEMP/filament-webgl-sdk/"
