@@ -28,12 +28,12 @@ jobs:
         with:
           repository: zisyo3/vhie
           ref: ${{ github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential cmake ninja-build python3
+          sudo apt-get install --yes build-essential clang cmake curl git ninja-build python3
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v4
@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
           emcc --version
-          VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=1 xmake f -p wasm -y -m release
+          VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=0 xmake f -p wasm -y -m release
           xmake -y vhie_wasm_core_smoke
 
           html_file="$(find build -type f -name vhie_wasm_core_smoke.html -print -quit)"
@@ -96,14 +96,14 @@ jobs:
       - name: Upload WebAssembly Core smoke artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: vist-wasm-core-and-frontend
+          name: vhie-wasm-core-smoke
           path: dist/web-core/
           if-no-files-found: error
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
 
     steps:
       - name: Check out VHIE source
@@ -111,12 +111,12 @@ jobs:
         with:
           repository: zisyo3/vhie
           ref: ${{ github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential cmake ninja-build python3
+          sudo apt-get install --yes build-essential clang cmake curl git ninja-build python3
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v4
@@ -131,7 +131,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
-            git clone --depth 1 --branch 7.0.3 https://github.com "$HOME/emsdk"
+            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
             "$HOME/emsdk/emsdk" install 7.0.3
           else
             echo "Emscripten 7.0.3 binary toolchain restored from cache."
@@ -146,7 +146,7 @@ jobs:
           restore-keys: |
             filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-
 
-      - name: Download and verify precompiled Filament WebGL SDK
+      - name: Build and stage Filament WebGL SDK
         shell: bash
         run: |
           set -euo pipefail
@@ -158,7 +158,7 @@ jobs:
       - name: Upload Filament WebGL SDK
         uses: actions/upload-artifact@v4
         with:
-          name: vist-filament-webgl-sdk
+          name: vhie-filament-webgl-sdk
           path: ${{ runner.temp }}/filament-webgl-sdk/
           if-no-files-found: error
 
@@ -174,12 +174,12 @@ jobs:
         with:
           repository: zisyo3/vhie
           ref: ${{ github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
         uses: actions/download-artifact@v4
         with:
-          name: vist-filament-webgl-sdk
+          name: vhie-filament-webgl-sdk
           path: ${{ runner.temp }}/filament-webgl-sdk
 
       - name: Restore Emscripten SDK cache
@@ -230,6 +230,6 @@ jobs:
       - name: Upload browser client
         uses: actions/upload-artifact@v4
         with:
-          name: vist-web-client
+          name: vhie-web-client
           path: dist/web/
           if-no-files-found: error
