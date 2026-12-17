@@ -69,13 +69,13 @@ jobs:
           source "$HOME/emsdk/emsdk_env.sh"
           emcc --version
           VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=0 xmake f -p wasm -y -m release
-          xmake -y vhie_wasm_core_smoke
+          xmake -v -y engine_wasm_smoke
 
-          html_file="$(find build -type f -name vhie_wasm_core_smoke.html -print -quit)"
+          html_file="$(find . -type f -name engine_wasm_smoke.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
           output_dir="$(dirname "$html_file")"
-          js_file="$output_dir/vhie_wasm_core_smoke.js"
-          wasm_file="$output_dir/vhie_wasm_core_smoke.wasm"
+          js_file="$output_dir/engine_wasm_smoke.js"
+          wasm_file="$output_dir/engine_wasm_smoke.wasm"
           test -f "$js_file"
           test -f "$wasm_file"
 
@@ -96,7 +96,7 @@ jobs:
       - name: Upload WebAssembly Core smoke artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: vhie-wasm-core-smoke
+          name: engine-wasm-core-smoke
           path: dist/web-core/
           if-no-files-found: error
 
@@ -158,7 +158,7 @@ jobs:
       - name: Upload Filament WebGL SDK
         uses: actions/upload-artifact@v4
         with:
-          name: vhie-filament-webgl-sdk
+          name: engine-filament-webgl-sdk
           path: ${{ runner.temp }}/filament-webgl-sdk/
           if-no-files-found: error
 
@@ -179,7 +179,7 @@ jobs:
       - name: Download Filament WebGL SDK
         uses: actions/download-artifact@v4
         with:
-          name: vhie-filament-webgl-sdk
+          name: engine-filament-webgl-sdk
           path: ${{ runner.temp }}/filament-webgl-sdk
 
       - name: Restore Emscripten SDK cache
@@ -215,21 +215,21 @@ jobs:
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
           VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=1 xmake f -p wasm -y -m release --filament_root="$RUNNER_TEMP/filament-webgl-sdk"
-          xmake -y vhie_web_client
+          xmake -v -y game_web_client
 
-          html_file="$(find build -type f -name vhie_web_client.html -print -quit)"
+          html_file="$(find . -type f -name game_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
           output_dir="$(dirname "$html_file")"
           mkdir -p dist/web
-          cp "$output_dir"/vhie_web_client.* dist/web/
-          test -f dist/web/vhie_web_client.html
-          test -f dist/web/vhie_web_client.js
-          test -f dist/web/vhie_web_client.wasm
-          test -f dist/web/vhie_web_client.data
+          cp "$output_dir"/game_web_client.* dist/web/
+          test -f dist/web/game_web_client.html
+          test -f dist/web/game_web_client.js
+          test -f dist/web/game_web_client.wasm
+          test -f dist/web/game_web_client.data
 
       - name: Upload browser client
         uses: actions/upload-artifact@v4
         with:
-          name: vhie-web-client
+          name: game-web-client
           path: dist/web/
           if-no-files-found: error
