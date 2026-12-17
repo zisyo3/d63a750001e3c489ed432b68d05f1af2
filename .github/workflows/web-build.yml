@@ -1,0 +1,209 @@
+name: WebAssembly core build
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or tag in zisyo3/vhie to build"
+        required: true
+        default: "main"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-core-${{ github.event.inputs.ref || 'main' }}
+  cancel-in-progress: true
+
+
+jobs:
+  wasm-core:
+    name: Core / WebAssembly / single-threaded
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/vhie
+          ref: ${{ github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN }}
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake ninja-build python3
+
+      - name: Restore Emscripten SDK cache
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-wasm-core-7.0.3
+          restore-keys: |
+            emsdk-${{ runner.os }}-${{ runner.arch }}-wasm-core-
+
+      - name: Install or reuse Emscripten SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
+            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+            "$HOME/emsdk/emsdk" install 7.0.3
+          else
+            echo "Emscripten 7.0.3 binary toolchain restored from cache."
+          fi
+          "$HOME/emsdk/emsdk" activate 7.0.3
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: true
+          project-path: .
+
+      - name: Configure and build WebAssembly Core smoke target
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
+          emcc --version
+          VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=1 xmake f -p wasm -y -m release
+          xmake -y vhie_wasm_core_smoke
+
+          html_file="$(find build -type f -name vhie_wasm_core_smoke.html -print -quit)"
+          test -n "$html_file"
+          output_dir="$(dirname "$html_file")"
+          js_file="$output_dir/vhie_wasm_core_smoke.js"
+          wasm_file="$output_dir/vhie_wasm_core_smoke.wasm"
+          test -f "$js_file"
+          test -f "$wasm_file"
+
+          # The smoke program is headless and terminates normally under Node.js.
+          node "$js_file"
+
+          mkdir -p dist/web-core
+          cp "$html_file" "$js_file" "$wasm_file" dist/web-core/
+
+      - name: Print Xmake package failure diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          if [[ -d "$HOME/.xmake/cache/packages" ]]; then
+            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 220 {} \;
+          fi
+
+      - name: Upload WebAssembly Core smoke artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vist-wasm-core-and-frontend
+          path: dist/web-core/
+          if-no-files-found: error
+
+  filament-webgl:
+    name: Renderer dependency / Filament WebGL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Check out VHIE source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/vhie
+          ref: ${{ github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN }}
+
+      - name: Restore Filament Web SDK cache
+        uses: actions/cache@v4
+        with:
+          path: .deps/filament/v1.82.0
+          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-${{ hashFiles('scripts/download-filament.sh') }}
+          restore-keys: |
+            filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-
+
+      - name: Download and verify precompiled Filament WebGL SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILAMENT_ROOT="$(bash scripts/download-filament.sh web)"
+          mkdir -p "$RUNNER_TEMP/filament-webgl-sdk"
+          cp -a "$FILAMENT_ROOT/." "$RUNNER_TEMP/filament-webgl-sdk/"
+
+      - name: Upload Filament WebGL SDK
+        uses: actions/upload-artifact@v4
+        with:
+          name: vist-filament-webgl-sdk
+          path: ${{ runner.temp }}/filament-webgl-sdk/
+          if-no-files-found: error
+
+  web-client:
+    name: Build VHIE Web client
+    needs:
+      - wasm-core
+      - filament-webgl
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out VHIE source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/vhie
+          ref: ${{ github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN }}
+
+      - name: Download Filament WebGL SDK
+        uses: actions/download-artifact@v4
+        with:
+          name: vist-filament-webgl-sdk
+          path: ${{ runner.temp }}/filament-webgl-sdk
+
+      - name: Restore Emscripten SDK cache
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-web-client-7.0.3
+          restore-keys: |
+            emsdk-${{ runner.os }}-${{ runner.arch }}-web-client-
+
+      - name: Install or reuse Emscripten SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
+            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+            "$HOME/emsdk/emsdk" install 7.0.3
+          else
+            echo "Emscripten 7.0.3 binary toolchain restored from cache."
+          fi
+          "$HOME/emsdk/emsdk" activate 7.0.3
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: true
+          project-path: .
+
+      - name: Build Web client
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
+          VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=1 xmake f -p wasm -y -m release --filament_root="$RUNNER_TEMP/filament-webgl-sdk"
+          xmake -y vhie_web_client
+
+          html_file="$(find build -type f -name vhie_web_client.html -print -quit)"
+          test -n "$html_file"
+          output_dir="$(dirname "$html_file")"
+          mkdir -p dist/web
+          cp "$output_dir"/vhie_web_client.* dist/web/
+          test -f dist/web/vhie_web_client.html
+          test -f dist/web/vhie_web_client.js
+          test -f dist/web/vhie_web_client.wasm
+          test -f dist/web/vhie_web_client.data
+
+      - name: Upload browser client
+        uses: actions/upload-artifact@v4
+        with:
+          name: vist-web-client
+          path: dist/web/
+          if-no-files-found: error
