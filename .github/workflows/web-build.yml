@@ -70,7 +70,7 @@ jobs:
           source "$HOME/emsdk/emsdk_env.sh"
           emcc --version
           VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=0 xmake f -p wasm -y -m release
-          xmake -v -y engine_wasm_smoke
+          xmake -j "$(nproc)" -v -y engine_wasm_smoke
 
           html_file="$(find . -type f -name engine_wasm_smoke.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
@@ -230,7 +230,7 @@ jobs:
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
           VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=1 xmake f -p wasm -y -m release --filament_root="$RUNNER_TEMP/filament-webgl-sdk"
-          xmake -v -y game_web_client
+          xmake -j "$(nproc)" -v -y game_web_client
 
           html_file="$(find . -type f -name game_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
