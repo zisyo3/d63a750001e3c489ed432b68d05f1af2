@@ -174,7 +174,7 @@ jobs:
     needs:
       - wasm-core
       - filament-webgl
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Check out VHIE source
         uses: actions/checkout@v4
