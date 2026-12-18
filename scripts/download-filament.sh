@@ -195,7 +195,8 @@ import sys
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
 old = 'IMPORT_EXECUTABLES_DIR_OPTION="-DIMPORT_EXECUTABLES_DIR=out"'
-new = 'IMPORT_EXECUTABLES_DIR_OPTION="-DFILAMENT_IMPORT_PREBUILT_EXECUTABLES_DIR=' + sys.argv[2] + '"'
+# CMake resolves this path relative to the Filament source subdirectory.
+new = 'IMPORT_EXECUTABLES_DIR_OPTION="-DFILAMENT_IMPORT_PREBUILT_EXECUTABLES_DIR=../../prebuilt-host-tools"'
 if text.count(old) != 1:
     raise SystemExit("Unexpected Filament v1.82.0 import option; refusing unsafe patch.")
 text = text.replace(old, new)
