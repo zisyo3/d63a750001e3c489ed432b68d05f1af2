@@ -228,6 +228,24 @@ import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
+
+# The upstream script invokes Ninja without an explicit job count. Set it
+# explicitly so CI uses all allocated vCPUs, including Dawn's separate build.
+build_anchor = "BUILD_COMMAND=\\"ninja\\""
+if build_anchor not in text:
+    raise SystemExit("Unexpected Filament build.sh: Ninja command anchor missing.")
+text = text.replace(build_anchor, build_anchor + '\\nBUILD_JOBS="${FILAMENT_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN)}"', 1)
+
+dawn_build = "cmake --build . --target emdawnwebgpu_pkg"
+if dawn_build not in text:
+    raise SystemExit("Unexpected Filament build.sh: Dawn build command missing.")
+text = text.replace(dawn_build, dawn_build + ' --parallel "${BUILD_JOBS}"', 1)
+
+wasm_build = "${BUILD_COMMAND} ${BUILD_TARGETS}"
+if text.count(wasm_build) != 1:
+    raise SystemExit("Unexpected Filament build.sh: WASM build command is ambiguous.")
+text = text.replace(wasm_build, '${BUILD_COMMAND} -j "${BUILD_JOBS}" ${BUILD_TARGETS}', 1)
+
 start = text.index("function build_wasm {")
 end = text.index("function build_android_target {", start)
 replacement = """function build_wasm {
@@ -253,6 +271,15 @@ replacement = """function build_wasm {
 text = text[:start] + replacement + text[end:]
 path.write_text(text)
 PYPATCH
+
+  # Pin build parallelism to the runner's available CPU count. This affects
+  # compile throughput without changing enabled backends or optimization mode.
+  build_jobs="$(nproc)"
+  [[ "$build_jobs" =~ ^[1-9][0-9]*$ ]] || {
+    echo "Could not determine a valid CPU parallelism value." >&2
+    exit 1
+  }
+  export FILAMENT_BUILD_JOBS="$build_jobs"
 
   # Keep the upstream Basis Universal header fix for this pinned release.
   # Filament v1.82.0's vendored Basis Universal header calls std::terminate()
