@@ -71,11 +71,7 @@ jobs:
           emcc --version
           # Clear stale settings and apply the complete cross-compilation
           # configuration atomically. Never configure once with host defaults.
-          xmake f -c -y \
-            --plat=wasm \
-            --arch=wasm32 \
-            --mode=release \
-            --toolchain=emcc \
+          xmake f -c -y -p wasm -a wasm32 -m release \
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=n
@@ -254,11 +250,7 @@ jobs:
 
           # Clear stale settings and apply the WebAssembly frontend
           # configuration atomically with its staged WebGL SDK.
-          xmake f -c -y \
-            --plat=wasm \
-            --arch=wasm32 \
-            --mode=release \
-            --toolchain=emcc \
+          xmake f -c -y -p wasm -a wasm32 -m release \
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=y \
