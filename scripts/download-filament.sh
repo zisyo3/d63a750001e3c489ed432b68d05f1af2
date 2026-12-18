@@ -223,7 +223,7 @@ if include not in text:
     anchor = "#include <ctype.h>"
     if text.count(anchor) != 1:
         raise SystemExit("Unexpected Basis Universal header; refusing unsafe <exception> patch.")
-    text = text.replace(anchor, include + "\\n" + anchor, 1)
+    text = text.replace(anchor, include + chr(10) + anchor, 1)
     path.write_text(text)
 PYBASIS
 
