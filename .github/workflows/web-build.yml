@@ -205,12 +205,18 @@ jobs:
           set -euo pipefail
           sdk_source="$RUNNER_TEMP/filament-webgl-sdk"
           sdk_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
-          test -x "$sdk_source/bin/matc"
+          test -f "$sdk_source/bin/matc"
           mkdir -p "$(dirname "$sdk_root")"
           rm -rf "$sdk_root"
           cp -a "$sdk_source" "$sdk_root"
-          test -x "$sdk_root/bin/matc"
-          cmp "$sdk_source/bin/matc" "$sdk_root/bin/matc"
+          # GitHub Actions artifacts do not reliably preserve Unix executable
+          # bits. Restore them for every bundled native Filament host tool.
+          for tool in matc resgen cmgen filamesh uberz mipgen glslminifier; do
+            test -f "$sdk_root/bin/$tool"
+            chmod 0755 "$sdk_root/bin/$tool"
+            test -x "$sdk_root/bin/$tool"
+            cmp "$sdk_source/bin/$tool" "$sdk_root/bin/$tool"
+          done
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v4
