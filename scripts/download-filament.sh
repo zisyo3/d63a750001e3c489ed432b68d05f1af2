@@ -229,6 +229,40 @@ for tool in tools:
 output.write_text("\n".join(lines))
 PYIMPORT
 
+  # Replace Filament's default native host-tool build with the prebuilt
+  # executables imported above. Only the WebAssembly target is compiled.
+  python3 - "$source_dir/build.sh" <<'PYPATCH'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+start = text.index("function build_wasm {")
+end = text.index("function build_android_target {", start)
+replacement = """function build_wasm {
+    if [[ ! -f "out/ImportExecutables-Release.cmake" ]]; then
+        echo "Prebuilt Filament host-tool import file is missing." >&2
+        return 1
+    fi
+
+    if [[ "\${WEBGPU_OPTION}" == *"-DFILAMENT_SUPPORTS_WEBGPU=ON"* ]]; then
+        build_wasm_dawn_package
+    fi
+
+    if [[ "\${ISSUE_DEBUG_BUILD}" == "true" ]]; then
+        build_wasm_with_target "Debug"
+    fi
+
+    if [[ "\${ISSUE_RELEASE_BUILD}" == "true" ]]; then
+        build_wasm_with_target "Release"
+    fi
+}
+
+"""
+text = text[:start] + replacement + text[end:]
+path.write_text(text)
+PYPATCH
+
   # Keep the upstream Basis Universal header fix for this pinned release.
   # Build Filament's host tools with the runner's own glibc. The published Linux
   # SDK currently requires a newer GLIBC than ubuntu-24.04 provides.
