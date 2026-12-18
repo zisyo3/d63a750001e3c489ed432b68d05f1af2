@@ -272,6 +272,25 @@ text = text[:start] + replacement + text[end:]
 path.write_text(text)
 PYPATCH
 
+  # Draco v1.5.7's PLY reader uses std::all_of and isspace without
+  # including their declaring standard headers. Emscripten 7.0.3's libc++
+  # does not expose these declarations transitively, so patch the vendored
+  # source explicitly and fail closed if upstream changes its include block.
+  python3 - "$source_dir/third_party/draco/src/draco/io/ply_reader.cc" <<'PYDRACO'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+anchor = "#include <array>\n#include <regex>"
+replacement = "#include <algorithm>\n#include <array>\n#include <cctype>\n#include <regex>"
+if replacement not in text:
+    if text.count(anchor) != 1:
+        raise SystemExit("Unexpected Draco PLY reader includes; refusing unsafe standard-header patch.")
+    text = text.replace(anchor, replacement, 1)
+    path.write_text(text)
+PYDRACO
+
   # Pin build parallelism to the runner's available CPU count. This affects
   # compile throughput without changing enabled backends or optimization mode.
   build_jobs="$(nproc)"
