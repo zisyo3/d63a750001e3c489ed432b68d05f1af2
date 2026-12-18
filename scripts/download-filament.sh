@@ -300,8 +300,8 @@ import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
-anchor = "#include <memory>\\n#include <vector>"
-replacement = "#include <iterator>\\n#include <memory>\\n#include <vector>"
+anchor = "#include <memory>\n#include <vector>"
+replacement = "#include <iterator>\n#include <memory>\n#include <vector>"
 if replacement not in text:
     if text.count(anchor) != 1:
         raise SystemExit("Unexpected Draco FloatPointsTreeEncoder includes; refusing unsafe <iterator> patch.")
