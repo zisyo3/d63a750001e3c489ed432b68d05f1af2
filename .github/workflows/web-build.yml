@@ -61,6 +61,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
+          package-cache-key: wasm-core
           project-path: .
 
       - name: Configure and build WebAssembly Core smoke target
@@ -240,6 +241,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
+          package-cache-key: web-client
           project-path: .
 
       - name: Build Web client
