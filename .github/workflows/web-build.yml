@@ -47,12 +47,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
+          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
+            rm -rf "$HOME/emsdk"
             git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
-            "$HOME/emsdk/emsdk" install 7.0.3
-          else
-            echo "Emscripten 7.0.3 binary toolchain restored from cache."
           fi
+          # Restore keys can supply an older SDK cache. Explicitly ensure the
+          # pinned SDK is installed before activating it.
+          "$HOME/emsdk/emsdk" install 7.0.3
           "$HOME/emsdk/emsdk" activate 7.0.3
 
       - name: Set up Xmake
@@ -139,12 +140,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
+          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
+            rm -rf "$HOME/emsdk"
             git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
-            "$HOME/emsdk/emsdk" install 7.0.3
-          else
-            echo "Emscripten 7.0.3 binary toolchain restored from cache."
           fi
+          # Restore keys can supply an older SDK cache. Explicitly ensure the
+          # pinned SDK is installed before activating it.
+          "$HOME/emsdk/emsdk" install 7.0.3
           "$HOME/emsdk/emsdk" activate 7.0.3
 
       - name: Restore Filament Web SDK cache
@@ -203,12 +205,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -x "$HOME/emsdk/upstream/emscripten/emcc" ]]; then
+          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
+            rm -rf "$HOME/emsdk"
             git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
-            "$HOME/emsdk/emsdk" install 7.0.3
-          else
-            echo "Emscripten 7.0.3 binary toolchain restored from cache."
           fi
+          # Restore keys can supply an older SDK cache. Explicitly ensure the
+          # pinned SDK is installed before activating it.
+          "$HOME/emsdk/emsdk" install 7.0.3
           "$HOME/emsdk/emsdk" activate 7.0.3
 
       - name: Set up Xmake
