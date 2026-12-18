@@ -58,7 +58,9 @@ is_valid_install() {
   [[ -f "$root/include/filament/Engine.h" ]] || return 1
   find "$root/lib" -type f -name libfilament.a -print -quit 2>/dev/null | grep -q . || return 1
   find "$root/lib" -type f -name libbackend.a -print -quit 2>/dev/null | grep -q . || return 1
-  [[ -x "$root/bin/matc" ]] || return 1
+  for tool in matc resgen cmgen filamesh uberz mipgen glslminifier; do
+    [[ -x "$root/bin/$tool" ]] || return 1
+  done
   if [[ "$TARGET" == "web" ]]; then
     [[ -f "$root/web/filament.js" ]] || return 1
     [[ -f "$root/web/filament.wasm" ]] || return 1
@@ -234,15 +236,15 @@ replacement = """function build_wasm {
         return 1
     fi
 
-    if [[ "\${WEBGPU_OPTION}" == *"-DFILAMENT_SUPPORTS_WEBGPU=ON"* ]]; then
+    if [[ "${WEBGPU_OPTION}" == *"-DFILAMENT_SUPPORTS_WEBGPU=ON"* ]]; then
         build_wasm_dawn_package
     fi
 
-    if [[ "\${ISSUE_DEBUG_BUILD}" == "true" ]]; then
+    if [[ "${ISSUE_DEBUG_BUILD}" == "true" ]]; then
         build_wasm_with_target "Debug"
     fi
 
-    if [[ "\${ISSUE_RELEASE_BUILD}" == "true" ]]; then
+    if [[ "${ISSUE_RELEASE_BUILD}" == "true" ]]; then
         build_wasm_with_target "Release"
     fi
 }
@@ -253,8 +255,6 @@ path.write_text(text)
 PYPATCH
 
   # Keep the upstream Basis Universal header fix for this pinned release.
-  # Build Filament's host tools with the runner's own glibc. The published Linux
-  # SDK currently requires a newer GLIBC than ubuntu-24.04 provides.
   # Filament v1.82.0's vendored Basis Universal header calls std::terminate()
   # but does not include <exception>, which declares it. Fix the upstream
   # header locally and fail closed if its expected source shape changes.
