@@ -69,7 +69,8 @@ jobs:
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
           emcc --version
-          VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=0 xmake f -p wasm -y -m release
+          xmake f -c
+          xmake f -p wasm -y -m release --with_client=n --with_web_frontend=n
           xmake -j "$(nproc)" -v -y engine_wasm_smoke
 
           html_file="$(find . -type f -name engine_wasm_smoke.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
@@ -244,18 +245,26 @@ jobs:
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
-          VHIE_WITH_CLIENT=0 VHIE_WITH_WEB_FRONTEND=1 xmake f -p wasm -y -m release --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
-          xmake -j "$(nproc)" -v -y game_web_client
 
-          html_file="$(find . -type f -name game_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          # Clear stale Xmake configuration, then explicitly select the
+          # WebAssembly frontend and the staged WebGL SDK.
+          xmake f -c
+          xmake f -p wasm -y -m release \
+            --with_client=n \
+            --with_web_frontend=y \
+            --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
+
+          xmake -j "$(nproc)" -v -y vist_web_client
+
+          html_file="$(find . -type f -name vist_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
           output_dir="$(dirname "$html_file")"
           mkdir -p dist/web
-          cp "$output_dir"/game_web_client.* dist/web/
-          test -f dist/web/game_web_client.html
-          test -f dist/web/game_web_client.js
-          test -f dist/web/game_web_client.wasm
-          test -f dist/web/game_web_client.data
+          cp "$output_dir"/vist_web_client.* dist/web/
+          test -f dist/web/vist_web_client.html
+          test -f dist/web/vist_web_client.js
+          test -f dist/web/vist_web_client.wasm
+          test -f dist/web/vist_web_client.data
 
       - name: Upload browser client
         uses: actions/upload-artifact@v4
