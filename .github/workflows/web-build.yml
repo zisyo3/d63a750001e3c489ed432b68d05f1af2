@@ -103,7 +103,9 @@ jobs:
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
-    runs-on: ubuntu-24.04
+    # Filament v1.82.0's prebuilt Linux host tools require the newer glibc
+    # available on the supported Ubuntu 26.04 runner image.
+    runs-on: ubuntu-26.04
     timeout-minutes: 240
 
     steps:
@@ -124,9 +126,9 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          # Filament's native Linux host-tool build compiles BlueGLLinux.cpp,
-          # which includes GL/gl.h even when XCB, XLIB, and Vulkan are disabled.
-          sudo apt-get install --yes build-essential clang libc++-dev libc++abi-dev cmake curl git libgl1-mesa-dev ninja-build python3
+          # Native host tools are downloaded from the matching official SDK;
+          # only the WebAssembly target is compiled in this job.
+          sudo apt-get install --yes cmake curl git ninja-build python3
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v4
