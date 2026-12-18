@@ -178,8 +178,10 @@ tools = ("matc", "resgen", "cmgen", "filamesh", "uberz", "mipgen", "glslminifier
 lines = []
 for tool in tools:
     lines.extend([
-        f'add_executable({tool} IMPORTED GLOBAL)',
-        f'set_target_properties({tool} PROPERTIES IMPORTED_LOCATION "{binary_dir / tool}")',
+        f'if(NOT TARGET {tool})',
+        f'    add_executable({tool} IMPORTED GLOBAL)',
+        f'    set_target_properties({tool} PROPERTIES IMPORTED_LOCATION "{binary_dir / tool}")',
+        'endif()',
     ])
 (destination / "ImportExecutables-Prebuilt.cmake").write_text("\n".join(lines) + "\n")
 PYTOOLS
