@@ -221,7 +221,7 @@ new_func = """function build_wasm {
 """
 text = text[:start] + new_func + text[end:]
 path.write_text(text)
-PYPATCHPYPATCH
+PYPATCH
 
   if ! (
     cd "$source_dir"
