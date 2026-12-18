@@ -231,10 +231,10 @@ text = path.read_text()
 
 # The upstream script invokes Ninja without an explicit job count. Set it
 # explicitly so CI uses all allocated vCPUs, including Dawn's separate build.
-build_anchor = "BUILD_COMMAND=\\"ninja\\""
+build_anchor = "BUILD_COMMAND=ninja"
 if build_anchor not in text:
     raise SystemExit("Unexpected Filament build.sh: Ninja command anchor missing.")
-text = text.replace(build_anchor, build_anchor + '\\nBUILD_JOBS="${FILAMENT_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN)}"', 1)
+text = text.replace(build_anchor, build_anchor + "\nBUILD_JOBS=\"${FILAMENT_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN)}\"", 1)
 
 dawn_build = "cmake --build . --target emdawnwebgpu_pkg"
 if dawn_build not in text:
