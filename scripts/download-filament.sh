@@ -188,38 +188,40 @@ PYTOOLS
   echo "Cloning official Filament source tag v$VERSION for Web C++ SDK build." >&2
   git clone --depth 1 --branch "v$VERSION" https://github.com/google/filament.git "$source_dir"
   # Point Filament's cross-build at the prebuilt Linux host executables.
-  python3 - "$source_dir/build.sh" "$prebuilt_tools_dir" <<'PYPATCH'
+  python3 - "$source_dir/build.sh" <<'PYPATCH'
 import pathlib
 import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
 old = 'IMPORT_EXECUTABLES_DIR_OPTION="-DIMPORT_EXECUTABLES_DIR=out"'
-# CMake resolves this path relative to the Filament source subdirectory.
-new = 'IMPORT_EXECUTABLES_DIR_OPTION="-DFILAMENT_IMPORT_PREBUILT_EXECUTABLES_DIR=../../prebuilt-host-tools"'
+new = 'IMPORT_EXECUTABLES_DIR_OPTION="-DFILAMENT_IMPORT_PREBUILT_EXECUTABLES_DIR=../prebuilt-host-tools"'
 if text.count(old) != 1:
     raise SystemExit("Unexpected Filament v1.82.0 import option; refusing unsafe patch.")
 text = text.replace(old, new)
-old_func = """function build_wasm {
-    # For the host tools, suppress install and always use Release.
-    local old_install_command=${INSTALL_COMMAND}; INSTALL_COMMAND=
-    local old_issue_debug_build=${ISSUE_DEBUG_BUILD}; ISSUE_DEBUG_BUILD=false
-    local old_issue_release_build=${ISSUE_RELEASE_BUILD}; ISSUE_RELEASE_BUILD=true
 
-    build_desktop "${WEB_HOST_TOOLS}"
-
-    INSTALL_COMMAND=${old_install_command}
-    ISSUE_DEBUG_BUILD=${old_issue_debug_build}
-    ISSUE_RELEASE_BUILD=${old_issue_release_build}
-"""
+start = text.index("function build_wasm {")
+end = text.index("function build_android_target {", start)
 new_func = """function build_wasm {
-    # Host tools are imported from the verified official Linux SDK. Do not
-    # configure or compile the native WEB_HOST_TOOLS target in this workflow.
+    # Host tools are imported from the official Linux SDK. Never build them
+    # natively as part of the WebAssembly SDK job.
+    if [[ "${WEBGPU_OPTION}" == *"-DFILAMENT_SUPPORTS_WEBGPU=ON"* ]]; then
+        build_wasm_dawn_package
+    fi
+
+    if [[ "${ISSUE_DEBUG_BUILD}" == "true" ]]; then
+        build_wasm_with_target "Debug"
+    fi
+
+    if [[ "${ISSUE_RELEASE_BUILD}" == "true" ]]; then
+        build_wasm_with_target "Release"
+    fi
+}
+
 """
-if text.count(old_func) != 1:
-    raise SystemExit("Unexpected Filament v1.82.0 build_wasm host-tools block; refusing unsafe patch.")
-path.write_text(text.replace(old_func, new_func))
-PYPATCH
+text = text[:start] + new_func + text[end:]
+path.write_text(text)
+PYPATCHPYPATCH
 
   if ! (
     cd "$source_dir"
