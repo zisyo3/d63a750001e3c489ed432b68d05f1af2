@@ -123,7 +123,7 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential clang libc++-dev libc++abi-dev cmake curl git libxcb1-dev ninja-build python3
+          sudo apt-get install --yes build-essential clang libc++-dev libc++abi-dev cmake curl git ninja-build python3
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v4
