@@ -291,6 +291,24 @@ if replacement not in text:
     path.write_text(text)
 PYDRACO
 
+  # Draco's FloatPointsTreeEncoder header uses std::distance and
+  # std::back_inserter but does not include <iterator>. Emscripten's libc++
+  # requires the declaring standard header to be included explicitly.
+  python3 - "$source_dir/third_party/draco/src/draco/compression/point_cloud/algorithms/float_points_tree_encoder.h" <<'PYDRACOITER'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+anchor = "#include <memory>\\n#include <vector>"
+replacement = "#include <iterator>\\n#include <memory>\\n#include <vector>"
+if replacement not in text:
+    if text.count(anchor) != 1:
+        raise SystemExit("Unexpected Draco FloatPointsTreeEncoder includes; refusing unsafe <iterator> patch.")
+    text = text.replace(anchor, replacement, 1)
+    path.write_text(text)
+PYDRACOITER
+
   # Pin build parallelism to the runner's available CPU count. This affects
   # compile throughput without changing enabled backends or optimization mode.
   build_jobs="$(nproc)"
