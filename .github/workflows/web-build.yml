@@ -76,6 +76,7 @@ jobs:
             --arch=wasm32 \
             --mode=release \
             --toolchain=emcc \
+            --wasm_core=y \
             --with_client=n \
             --with_web_frontend=n
           xmake -j "$(nproc)" -v -y vist_wasm_core_smoke
@@ -258,6 +259,7 @@ jobs:
             --arch=wasm32 \
             --mode=release \
             --toolchain=emcc \
+            --wasm_core=y \
             --with_client=n \
             --with_web_frontend=y \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
