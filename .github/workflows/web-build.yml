@@ -167,7 +167,7 @@ jobs:
           TARGET="${1:-}"
           
           usage() {
-            echo "Usage: bash scripts/download-filament.sh <linux|web>" >&2
+            echo "Usage: embedded Filament builder <linux|web>" >&2
           }
           
           case "$TARGET" in
