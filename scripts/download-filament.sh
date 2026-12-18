@@ -262,7 +262,6 @@ PYPATCH
     exit 1
   }
 
-  host_matc="$(fetch_host_sdk)"
   mkdir -p "$stage/bin"
   install -m 0755 "$host_matc" "$stage/bin/matc"
 fi
