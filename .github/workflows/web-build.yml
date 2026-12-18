@@ -161,6 +161,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          bash -n .build-tools/scripts/download-filament.sh
           source "$HOME/emsdk/emsdk_env.sh"
           FILAMENT_ROOT="$(bash .build-tools/scripts/download-filament.sh web)"
           mkdir -p "$RUNNER_TEMP/filament-webgl-sdk"
