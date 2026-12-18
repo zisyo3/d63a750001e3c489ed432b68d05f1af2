@@ -156,43 +156,73 @@ else
     exit 1
   }
 
+  # Reuse the official Linux SDK host tools instead of compiling WEB_HOST_TOOLS
+  # from source on every clean Web SDK build.
+  host_matc="$(fetch_host_sdk)"
+  host_root="$(dirname "$(dirname "$host_matc")")"
+  prebuilt_tools_dir="$TMP_DIR/prebuilt-host-tools"
+  mkdir -p "$prebuilt_tools_dir"
+  for tool in matc resgen cmgen filamesh uberz mipgen glslminifier; do
+    [[ -x "$host_root/bin/$tool" ]] || {
+      echo "Official Linux SDK is missing required host tool: $tool" >&2
+      exit 1
+    }
+  done
+  python3 - "$prebuilt_tools_dir" "$host_root/bin" <<'PYTOOLS'
+import pathlib
+import sys
+
+destination = pathlib.Path(sys.argv[1])
+binary_dir = pathlib.Path(sys.argv[2])
+tools = ("matc", "resgen", "cmgen", "filamesh", "uberz", "mipgen", "glslminifier")
+lines = []
+for tool in tools:
+    lines.extend([
+        f'add_executable({tool} IMPORTED GLOBAL)',
+        f'set_target_properties({tool} PROPERTIES IMPORTED_LOCATION "{binary_dir / tool}")',
+    ])
+(destination / "ImportExecutables-Prebuilt.cmake").write_text("\n".join(lines) + "\n")
+PYTOOLS
+
   source_dir="$TMP_DIR/filament-source"
   echo "Cloning official Filament source tag v$VERSION for Web C++ SDK build." >&2
   git clone --depth 1 --branch "v$VERSION" https://github.com/google/filament.git "$source_dir"
-  # Keep the build output visible even when this script is invoked through
-  # command substitution to capture the final install path.
-  # Filament's Web build first compiles native Linux host tools (WEB_HOST_TOOLS)
-  # before compiling the WASM libraries. Those host tools enable Vulkan/XCB
-  # on Linux, so install libxcb1-dev in the workflow environment.
-  # Reduce native host-tool build work: the Web SDK does not need Linux Vulkan
-  # or X11 window-system backends. Patch only the pinned v1.82.0 host-tools
-  # CMake configuration; the WebAssembly target remains configured by build.sh.
-  python3 - "$source_dir/build.sh" <<'PY'
+  # Point Filament's cross-build at the prebuilt Linux host executables.
+  python3 - "$source_dir/build.sh" "$prebuilt_tools_dir" <<'PYPATCH'
 import pathlib
 import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
-continuation = chr(92)
-needle = "\n".join([
-    "        ${MUTEX_DEBUG_OPTION} " + continuation,
-    "        ../..",
-])
-replacement = "\n".join([
-    "        ${MUTEX_DEBUG_OPTION} " + continuation,
-    "        -DFILAMENT_SUPPORTS_VULKAN=OFF " + continuation,
-    "        -DFILAMENT_SUPPORTS_XCB=OFF " + continuation,
-    "        -DFILAMENT_SUPPORTS_XLIB=OFF " + continuation,
-    "        ../..",
-])
-if text.count(needle) != 1:
-    raise SystemExit("Unexpected Filament v1.82.0 build.sh host-tools CMake block; refusing unsafe patch.")
-path.write_text(text.replace(needle, replacement))
-PY
+old = 'IMPORT_EXECUTABLES_DIR_OPTION="-DIMPORT_EXECUTABLES_DIR=out"'
+new = 'IMPORT_EXECUTABLES_DIR_OPTION="-DFILAMENT_IMPORT_PREBUILT_EXECUTABLES_DIR=' + sys.argv[2] + '"'
+if text.count(old) != 1:
+    raise SystemExit("Unexpected Filament v1.82.0 import option; refusing unsafe patch.")
+text = text.replace(old, new)
+old_func = """function build_wasm {
+    # For the host tools, suppress install and always use Release.
+    local old_install_command=${INSTALL_COMMAND}; INSTALL_COMMAND=
+    local old_issue_debug_build=${ISSUE_DEBUG_BUILD}; ISSUE_DEBUG_BUILD=false
+    local old_issue_release_build=${ISSUE_RELEASE_BUILD}; ISSUE_RELEASE_BUILD=true
+
+    build_desktop "${WEB_HOST_TOOLS}"
+
+    INSTALL_COMMAND=${old_install_command}
+    ISSUE_DEBUG_BUILD=${old_issue_debug_build}
+    ISSUE_RELEASE_BUILD=${old_issue_release_build}
+"""
+new_func = """function build_wasm {
+    # Host tools are imported from the verified official Linux SDK. Do not
+    # configure or compile the native WEB_HOST_TOOLS target in this workflow.
+"""
+if text.count(old_func) != 1:
+    raise SystemExit("Unexpected Filament v1.82.0 build_wasm host-tools block; refusing unsafe patch.")
+path.write_text(text.replace(old_func, new_func))
+PYPATCH
 
   if ! (
     cd "$source_dir"
-    CC=clang CXX=clang++ ./build.sh -c -i -p wasm release
+    CC=clang CXX=clang++ ./build.sh -c -i -p wasm -y none release
   ) 2>&1 | tee "$TMP_DIR/filament-wasm-build.log" >&2; then
     echo "Filament Web C++ SDK build failed. Last 200 log lines:" >&2
     tail -n 200 "$TMP_DIR/filament-wasm-build.log" >&2 || true
