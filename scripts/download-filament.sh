@@ -164,15 +164,6 @@ else
   # Filament's Web build first compiles native Linux host tools (WEB_HOST_TOOLS)
   # before compiling the WASM libraries. Those host tools enable Vulkan/XCB
   # on Linux, so install libxcb1-dev in the workflow environment.
-  if ! (
-    cd "$source_dir"
-    CC=clang CXX=clang++ ./build.sh -c -i -p wasm release
-  ) 2>&1 | tee "$TMP_DIR/filament-wasm-build.log" >&2; then
-    echo "Filament Web C++ SDK build failed. Last 200 log lines:" >&2
-    tail -n 200 "$TMP_DIR/filament-wasm-build.log" >&2 || true
-    exit 1
-  fi
-
   # Reduce native host-tool build work: the Web SDK does not need Linux Vulkan
   # or X11 window-system backends. Patch only the pinned v1.82.0 host-tools
   # CMake configuration; the WebAssembly target remains configured by build.sh.
@@ -198,6 +189,17 @@ if text.count(needle) != 1:
     raise SystemExit("Unexpected Filament v1.82.0 build.sh host-tools CMake block; refusing unsafe patch.")
 path.write_text(text.replace(needle, replacement))
 PY
+
+  if ! (
+    cd "$source_dir"
+    CC=clang CXX=clang++ ./build.sh -c -i -p wasm release
+  ) 2>&1 | tee "$TMP_DIR/filament-wasm-build.log" >&2; then
+    echo "Filament Web C++ SDK build failed. Last 200 log lines:" >&2
+    tail -n 200 "$TMP_DIR/filament-wasm-build.log" >&2 || true
+    exit 1
+  fi
+
+
 
   # Filament v1.82.0's build_wasm_with_target() configures the WASM install
   # prefix but does not run the install target, even when build.sh receives
