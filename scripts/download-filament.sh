@@ -156,72 +156,32 @@ else
     exit 1
   }
 
-  # Reuse the official Linux SDK host tools instead of compiling WEB_HOST_TOOLS
-  # from source on every clean Web SDK build.
-  host_matc="$(fetch_host_sdk)"
-  host_root="$(dirname "$(dirname "$host_matc")")"
-  prebuilt_tools_dir="$TMP_DIR/prebuilt-host-tools"
-  mkdir -p "$prebuilt_tools_dir"
-  for tool in matc resgen cmgen filamesh uberz mipgen glslminifier; do
-    [[ -x "$host_root/bin/$tool" ]] || {
-      echo "Official Linux SDK is missing required host tool: $tool" >&2
-      exit 1
-    }
-  done
-  python3 - "$prebuilt_tools_dir" "$host_root/bin" <<'PYTOOLS'
-import pathlib
-import sys
-
-destination = pathlib.Path(sys.argv[1])
-binary_dir = pathlib.Path(sys.argv[2])
-tools = ("matc", "resgen", "cmgen", "filamesh", "uberz", "mipgen", "glslminifier")
-lines = []
-for tool in tools:
-    lines.extend([
-        f'if(NOT TARGET {tool})',
-        f'    add_executable({tool} IMPORTED GLOBAL)',
-        f'    set_target_properties({tool} PROPERTIES IMPORTED_LOCATION "{binary_dir / tool}")',
-        'endif()',
-    ])
-(destination / "ImportExecutables-Prebuilt.cmake").write_text("\n".join(lines) + "\n")
-PYTOOLS
-
   source_dir="$TMP_DIR/filament-source"
   echo "Cloning official Filament source tag v$VERSION for Web C++ SDK build." >&2
   git clone --depth 1 --branch "v$VERSION" https://github.com/google/filament.git "$source_dir"
-  # Point Filament's cross-build at the prebuilt Linux host executables.
+  # Build Filament's host tools with the runner's own glibc. The published Linux
+  # SDK currently requires a newer GLIBC than ubuntu-24.04 provides.
   python3 - "$source_dir/build.sh" <<'PYPATCH'
 import pathlib
 import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
-old = 'IMPORT_EXECUTABLES_DIR_OPTION="-DIMPORT_EXECUTABLES_DIR=out"'
-new = 'IMPORT_EXECUTABLES_DIR_OPTION="-DFILAMENT_IMPORT_PREBUILT_EXECUTABLES_DIR=../prebuilt-host-tools"'
-if text.count(old) != 1:
-    raise SystemExit("Unexpected Filament v1.82.0 import option; refusing unsafe patch.")
-text = text.replace(old, new)
-
-start = text.index("function build_wasm {")
-end = text.index("function build_android_target {", start)
-new_func = """function build_wasm {
-    # Host tools are imported from the official Linux SDK. Never build them
-    # natively as part of the WebAssembly SDK job.
-    if [[ "${WEBGPU_OPTION}" == *"-DFILAMENT_SUPPORTS_WEBGPU=ON"* ]]; then
-        build_wasm_dawn_package
-    fi
-
-    if [[ "${ISSUE_DEBUG_BUILD}" == "true" ]]; then
-        build_wasm_with_target "Debug"
-    fi
-
-    if [[ "${ISSUE_RELEASE_BUILD}" == "true" ]]; then
-        build_wasm_with_target "Release"
-    fi
-}
-
-"""
-text = text[:start] + new_func + text[end:]
+start = text.index("function build_desktop_target {")
+end = text.index("function build_desktop {", start)
+block = text[start:end]
+needle = '            ${EGL_ON_LINUX_OPTION} \\\n            ${FGVIEWER_OPTION} \\'
+replacement = '''            ${EGL_ON_LINUX_OPTION} \\
+            -DFILAMENT_SUPPORTS_VULKAN=OFF \\
+            -DFILAMENT_SUPPORTS_XCB=OFF \\
+            -DFILAMENT_SUPPORTS_XLIB=OFF \\
+            -DFILAMENT_SKIP_SDL2=ON \\
+            -DFILAMENT_SKIP_SAMPLES=ON \\
+            ${FGVIEWER_OPTION} \\'''
+if block.count(needle) != 1:
+    raise SystemExit("Unexpected Filament build_desktop_target CMake options; refusing unsafe patch.")
+block = block.replace(needle, replacement)
+text = text[:start] + block + text[end:]
 path.write_text(text)
 PYPATCH
 
@@ -267,6 +227,12 @@ PYPATCH
     exit 1
   }
 
+  host_matc="$(find "$source_dir/out/cmake-release" -type f -name matc -perm /111 -print -quit)"
+  [[ -n "$host_matc" ]] || {
+    echo "Filament source build did not produce the native matc executable." >&2
+    find "$source_dir/out/cmake-release" -maxdepth 5 -type f -perm /111 -print >&2 || true
+    exit 1
+  }
   mkdir -p "$stage/bin"
   install -m 0755 "$host_matc" "$stage/bin/matc"
 fi
