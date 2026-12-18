@@ -147,23 +147,12 @@ else
 
   # The release archive is a JS/WASM runtime bundle, not a C++ SDK.
   # VHIE still builds the matching C++ headers and static libraries from source.
-  for tool in git cmake ninja clang clang++ python3 ldd; do
+  for tool in git cmake ninja python3 ldd; do
     command -v "$tool" >/dev/null 2>&1 || {
       echo "Required Web Filament source-build tool '$tool' was not found." >&2
       exit 1
     }
   done
-
-  # Fail before the multi-minute native build if required development headers
-  # are missing from the runner.
-  if ! printf '#include <GL/gl.h>\n' | clang++ -x c++ -fsyntax-only -; then
-    echo "OpenGL development headers are missing; install libgl1-mesa-dev." >&2
-    exit 1
-  fi
-  if ! printf '#include <string>\nint main() { std::string value; }\n' | clang++ -std=c++20 -stdlib=libc++ -x c++ -fsyntax-only -; then
-    echo "Clang libc++ development headers are unavailable." >&2
-    exit 1
-  fi
 
   : "${EMSDK:?EMSDK must point to an activated Emscripten SDK for the Web Filament C++ SDK build}"
   [[ -f "$EMSDK/emsdk_env.sh" ]] || {
@@ -286,7 +275,7 @@ PYBASIS
 
   if ! (
     cd "$source_dir"
-    CC=clang CXX=clang++ ./build.sh -i -p wasm -y none release
+    ./build.sh -i -p wasm -y none release
   ) 2>&1 | tee "$TMP_DIR/filament-wasm-build.log" >&2; then
     echo "Filament Web C++ SDK build failed. Last 200 log lines:" >&2
     tail -n 200 "$TMP_DIR/filament-wasm-build.log" >&2 || true
