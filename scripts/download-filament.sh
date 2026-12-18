@@ -147,7 +147,7 @@ else
 
   # The release archive is a JS/WASM runtime bundle, not a C++ SDK.
   # VHIE still builds the matching C++ headers and static libraries from source.
-  for tool in git cmake ninja clang clang++ python3; do
+  for tool in git cmake ninja clang clang++ python3 ldd; do
     command -v "$tool" >/dev/null 2>&1 || {
       echo "Required Web Filament source-build tool '$tool' was not found." >&2
       exit 1
@@ -182,33 +182,56 @@ else
   source_dir="$TMP_DIR/filament-source"
   echo "Cloning official Filament source tag v$VERSION for Web C++ SDK build." >&2
   git clone --depth 1 --branch "v$VERSION" https://github.com/google/filament.git "$source_dir"
-  # Build Filament's host tools with the runner's own glibc. The published Linux
-  # SDK currently requires a newer GLIBC than ubuntu-24.04 provides.
-  python3 - "$source_dir/build.sh" <<'PYPATCH'
+
+  # Reuse the matching official Linux SDK for all host-side asset tools.
+  # The Web release archive contains only the JS/WASM runtime, not a C++ SDK.
+  host_matc="$(fetch_host_sdk)"
+  host_root="$(dirname "$(dirname "$host_matc")")"
+  host_tools=(matc resgen cmgen filamesh uberz mipgen glslminifier)
+  for tool in "${host_tools[@]}"; do
+    tool_path="$host_root/bin/$tool"
+    [[ -x "$tool_path" ]] || {
+      echo "Official Filament host SDK is missing executable bin/$tool." >&2
+      exit 1
+    }
+    missing_deps="$(ldd "$tool_path" | grep 'not found' || true)"
+    if [[ -n "$missing_deps" ]]; then
+      echo "Official Filament host tool $tool has unresolved shared-library dependencies:" >&2
+      ldd "$tool_path" >&2 || true
+      exit 1
+    fi
+  done
+
+  # Filament's cross-compilation flow imports these host executables from
+  # ImportExecutables-Release.cmake. Generate the same imported-target file
+  # from the official, version-matched release binaries instead of compiling
+  # the native desktop toolchain.
+  mkdir -p "$source_dir/out"
+  python3 - "$source_dir/out/ImportExecutables-Release.cmake" "$host_root/bin" <<'PYIMPORT'
 import pathlib
 import sys
 
-path = pathlib.Path(sys.argv[1])
-text = path.read_text()
-start = text.index("function build_desktop_target {")
-end = text.index("function build_desktop {", start)
-block = text[start:end]
-needle = '            ${EGL_ON_LINUX_OPTION} \\\n            ${FGVIEWER_OPTION} \\'
-replacement = '''            ${EGL_ON_LINUX_OPTION} \\
-            -DFILAMENT_SUPPORTS_VULKAN=OFF \\
-            -DFILAMENT_SUPPORTS_XCB=OFF \\
-            -DFILAMENT_SUPPORTS_XLIB=OFF \\
-            -DFILAMENT_SKIP_SDL2=ON \\
-            -DFILAMENT_SKIP_SAMPLES=ON \\
-            -DFILAMENT_BUILD_TESTING=OFF \\
-            ${FGVIEWER_OPTION} \\'''
-if block.count(needle) != 1:
-    raise SystemExit("Unexpected Filament build_desktop_target CMake options; refusing unsafe patch.")
-block = block.replace(needle, replacement)
-text = text[:start] + block + text[end:]
-path.write_text(text)
-PYPATCH
+output = pathlib.Path(sys.argv[1])
+bin_dir = pathlib.Path(sys.argv[2])
+tools = ("matc", "cmgen", "filamesh", "mipgen", "resgen", "uberz", "glslminifier")
+lines = []
+for tool in tools:
+    executable = bin_dir / tool
+    if not executable.is_file():
+        raise SystemExit(f"Missing prebuilt Filament host tool: {executable}")
+    lines.extend((
+        f"if(NOT TARGET {tool})",
+        f"  add_executable({tool} IMPORTED GLOBAL)",
+        f"  set_target_properties({tool} PROPERTIES IMPORTED_LOCATION \"{executable}\")",
+        "endif()",
+        "",
+    ))
+output.write_text("\n".join(lines))
+PYIMPORT
 
+  # Keep the upstream Basis Universal header fix for this pinned release.
+  # Build Filament's host tools with the runner's own glibc. The published Linux
+  # SDK currently requires a newer GLIBC than ubuntu-24.04 provides.
   # Filament v1.82.0's vendored Basis Universal header calls std::terminate()
   # but does not include <exception>, which declares it. Fix the upstream
   # header locally and fail closed if its expected source shape changes.
@@ -229,7 +252,7 @@ PYBASIS
 
   if ! (
     cd "$source_dir"
-    CC=clang CXX=clang++ ./build.sh -c -i -p wasm -y none release
+    CC=clang CXX=clang++ ./build.sh -i -p wasm -y none release
   ) 2>&1 | tee "$TMP_DIR/filament-wasm-build.log" >&2; then
     echo "Filament Web C++ SDK build failed. Last 200 log lines:" >&2
     tail -n 200 "$TMP_DIR/filament-wasm-build.log" >&2 || true
@@ -269,20 +292,10 @@ PYBASIS
     exit 1
   }
 
-  host_matc="$(find "$source_dir/out/cmake-release" -type f -name matc -perm /111 -print -quit)"
-  [[ -n "$host_matc" ]] || {
-    echo "Filament source build did not produce the native matc executable." >&2
-    find "$source_dir/out/cmake-release" -maxdepth 5 -type f -perm /111 -print >&2 || true
-    exit 1
-  }
-  missing_deps="$(ldd "$host_matc" | grep 'not found' || true)"
-  if [[ -n "$missing_deps" ]]; then
-    echo "The generated native matc has unresolved shared-library dependencies:" >&2
-    ldd "$host_matc" >&2 || true
-    exit 1
-  fi
   mkdir -p "$stage/bin"
-  install -m 0755 "$host_matc" "$stage/bin/matc"
+  for tool in "${host_tools[@]}"; do
+    install -m 0755 "$host_root/bin/$tool" "$stage/bin/$tool"
+  done
 fi
 
 [[ -f "$stage/include/filament/Engine.h" ]] || {
