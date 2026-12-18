@@ -182,14 +182,18 @@ import sys
 
 path = pathlib.Path(sys.argv[1])
 text = path.read_text()
-needle = '        ${MUTEX_DEBUG_OPTION} \\\\n        ../..'
-replacement = (
-    '        ${MUTEX_DEBUG_OPTION} \\\\n'
-    '        -DFILAMENT_SUPPORTS_VULKAN=OFF \\\\n'
-    '        -DFILAMENT_SUPPORTS_XCB=OFF \\\\n'
-    '        -DFILAMENT_SUPPORTS_XLIB=OFF \\\\n'
-    '        ../..'
-)
+continuation = chr(92)
+needle = "\n".join([
+    "        ${MUTEX_DEBUG_OPTION} " + continuation,
+    "        ../..",
+])
+replacement = "\n".join([
+    "        ${MUTEX_DEBUG_OPTION} " + continuation,
+    "        -DFILAMENT_SUPPORTS_VULKAN=OFF " + continuation,
+    "        -DFILAMENT_SUPPORTS_XCB=OFF " + continuation,
+    "        -DFILAMENT_SUPPORTS_XLIB=OFF " + continuation,
+    "        ../..",
+])
 if text.count(needle) != 1:
     raise SystemExit("Unexpected Filament v1.82.0 build.sh host-tools CMake block; refusing unsafe patch.")
 path.write_text(text.replace(needle, replacement))
