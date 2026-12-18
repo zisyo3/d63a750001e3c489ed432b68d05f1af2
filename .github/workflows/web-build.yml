@@ -70,22 +70,24 @@ jobs:
           source "$HOME/emsdk/emsdk_env.sh"
           emcc --version
           xmake f -c
-          xmake f -p wasm -y -m release --with_client=n --with_web_frontend=n
-          xmake -j "$(nproc)" -v -y engine_wasm_smoke
+          # Use the explicit long-form platform and architecture options so the
+          # core smoke job cannot silently fall back to the Linux host target.
+          xmake config --plat=wasm --arch=wasm32 --mode=release \
+            --with_client=n \
+            --with_web_frontend=n
+          xmake -j "$(nproc)" -v -y vist_wasm_core_smoke
 
-          html_file="$(find . -type f -name engine_wasm_smoke.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$html_file"
-          output_dir="$(dirname "$html_file")"
-          js_file="$output_dir/engine_wasm_smoke.js"
-          wasm_file="$output_dir/engine_wasm_smoke.wasm"
-          test -f "$js_file"
+          output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$output_file"
+          output_dir="$(dirname "$output_file")"
+          wasm_file="$output_dir/vist_wasm_core_smoke.wasm"
           test -f "$wasm_file"
 
           # The smoke program is headless and terminates normally under Node.js.
-          node "$js_file"
+          node "$output_file"
 
           mkdir -p dist/web-core
-          cp "$html_file" "$js_file" "$wasm_file" dist/web-core/
+          cp "$output_file" "$wasm_file" dist/web-core/
 
       - name: Print Xmake package failure diagnostics
         if: failure()
