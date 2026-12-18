@@ -161,18 +161,29 @@ else
   git clone --depth 1 --branch "v$VERSION" https://github.com/google/filament.git "$source_dir"
   # Keep the build output visible even when this script is invoked through
   # command substitution to capture the final install path.
+  # Filament's Web build first compiles native Linux host tools (WEB_HOST_TOOLS)
+  # before compiling the WASM libraries. Those host tools enable Vulkan/XCB
+  # on Linux, so install libxcb1-dev in the workflow environment.
   if ! (
     cd "$source_dir"
-    # Filament v1.82.0's build_wasm_with_target() configures the WASM install
-    # prefix but does not run the install target, even when build.sh receives
-    # -i. Install from the WASM-configured CMake build directory explicitly.
     CC=clang CXX=clang++ ./build.sh -c -i -p wasm release
-    # shellcheck disable=SC1090
-    source "$EMSDK/emsdk_env.sh"
-    cmake --install out/cmake-wasm-release --config Release
   ) 2>&1 | tee "$TMP_DIR/filament-wasm-build.log" >&2; then
     echo "Filament Web C++ SDK build failed. Last 200 log lines:" >&2
     tail -n 200 "$TMP_DIR/filament-wasm-build.log" >&2 || true
+    exit 1
+  fi
+
+  # Filament v1.82.0's build_wasm_with_target() configures the WASM install
+  # prefix but does not run the install target, even when build.sh receives
+  # -i. Install only after the build has succeeded.
+  if ! (
+    cd "$source_dir"
+    # shellcheck disable=SC1090
+    source "$EMSDK/emsdk_env.sh"
+    cmake --install out/cmake-wasm-release --config Release
+  ) 2>&1 | tee "$TMP_DIR/filament-wasm-install.log" >&2; then
+    echo "Filament Web C++ SDK install failed. Last 200 log lines:" >&2
+    tail -n 200 "$TMP_DIR/filament-wasm-install.log" >&2 || true
     exit 1
   fi
 
