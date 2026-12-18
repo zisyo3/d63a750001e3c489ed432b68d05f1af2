@@ -173,6 +173,28 @@ else
     exit 1
   fi
 
+  # Reduce native host-tool build work: the Web SDK does not need Linux Vulkan
+  # or X11 window-system backends. Patch only the pinned v1.82.0 host-tools
+  # CMake configuration; the WebAssembly target remains configured by build.sh.
+  python3 - "$source_dir/build.sh" <<'PY'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+needle = '        ${MUTEX_DEBUG_OPTION} \\\\n        ../..'
+replacement = (
+    '        ${MUTEX_DEBUG_OPTION} \\\\n'
+    '        -DFILAMENT_SUPPORTS_VULKAN=OFF \\\\n'
+    '        -DFILAMENT_SUPPORTS_XCB=OFF \\\\n'
+    '        -DFILAMENT_SUPPORTS_XLIB=OFF \\\\n'
+    '        ../..'
+)
+if text.count(needle) != 1:
+    raise SystemExit("Unexpected Filament v1.82.0 build.sh host-tools CMake block; refusing unsafe patch.")
+path.write_text(text.replace(needle, replacement))
+PY
+
   # Filament v1.82.0's build_wasm_with_target() configures the WASM install
   # prefix but does not run the install target, even when build.sh receives
   # -i. Install only after the build has succeeded.
