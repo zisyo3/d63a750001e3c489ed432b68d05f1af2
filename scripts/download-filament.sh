@@ -156,11 +156,11 @@ else
 
   # Fail before the multi-minute native build if required development headers
   # are missing from the runner.
-  if ! printf '#include <GL/gl.h>\\n' | clang++ -x c++ -fsyntax-only -; then
+  if ! printf '#include <GL/gl.h>\n' | clang++ -x c++ -fsyntax-only -; then
     echo "OpenGL development headers are missing; install libgl1-mesa-dev." >&2
     exit 1
   fi
-  if ! printf '#include <string>\\nint main() { std::string value; }\\n' | clang++ -std=c++20 -stdlib=libc++ -x c++ -fsyntax-only -; then
+  if ! printf '#include <string>\nint main() { std::string value; }\n' | clang++ -std=c++20 -stdlib=libc++ -x c++ -fsyntax-only -; then
     echo "Clang libc++ development headers are unavailable." >&2
     exit 1
   fi
