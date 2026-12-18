@@ -59,6 +59,10 @@ is_valid_install() {
   find "$root/lib" -type f -name libfilament.a -print -quit 2>/dev/null | grep -q . || return 1
   find "$root/lib" -type f -name libbackend.a -print -quit 2>/dev/null | grep -q . || return 1
   [[ -x "$root/bin/matc" ]] || return 1
+  if [[ "$TARGET" == "web" ]]; then
+    [[ -f "$root/web/filament.js" ]] || return 1
+    [[ -f "$root/web/filament.wasm" ]] || return 1
+  fi
 }
 
 if is_valid_install "$INSTALL_DIR"; then
@@ -132,17 +136,34 @@ else
     echo "Official Filament WebGL archive does not contain filament.wasm." >&2
     exit 1
   }
+  web_js="$(dirname "$web_runtime")/filament.js"
+  [[ -f "$web_js" ]] || {
+    echo "Official Filament WebGL archive is missing filament.js beside filament.wasm." >&2
+    find "$web_extract" -maxdepth 5 -type f -print >&2 || true
+    exit 1
+  }
   mkdir -p "$stage/web"
   cp -a "$(dirname "$web_runtime")/." "$stage/web/"
 
   # The release archive is a JS/WASM runtime bundle, not a C++ SDK.
   # VHIE still builds the matching C++ headers and static libraries from source.
-  for tool in git cmake ninja clang clang++; do
+  for tool in git cmake ninja clang clang++ python3; do
     command -v "$tool" >/dev/null 2>&1 || {
       echo "Required Web Filament source-build tool '$tool' was not found." >&2
       exit 1
     }
   done
+
+  # Fail before the multi-minute native build if required development headers
+  # are missing from the runner.
+  if ! printf '#include <GL/gl.h>\\n' | clang++ -x c++ -fsyntax-only -; then
+    echo "OpenGL development headers are missing; install libgl1-mesa-dev." >&2
+    exit 1
+  fi
+  if ! printf '#include <string>\\nint main() { std::string value; }\\n' | clang++ -std=c++20 -stdlib=libc++ -x c++ -fsyntax-only -; then
+    echo "Clang libc++ development headers are unavailable." >&2
+    exit 1
+  fi
 
   : "${EMSDK:?EMSDK must point to an activated Emscripten SDK for the Web Filament C++ SDK build}"
   [[ -f "$EMSDK/emsdk_env.sh" ]] || {
@@ -177,6 +198,7 @@ replacement = '''            ${EGL_ON_LINUX_OPTION} \\
             -DFILAMENT_SUPPORTS_XLIB=OFF \\
             -DFILAMENT_SKIP_SDL2=ON \\
             -DFILAMENT_SKIP_SAMPLES=ON \\
+            -DFILAMENT_BUILD_TESTING=OFF \\
             ${FGVIEWER_OPTION} \\'''
 if block.count(needle) != 1:
     raise SystemExit("Unexpected Filament build_desktop_target CMake options; refusing unsafe patch.")
@@ -233,6 +255,12 @@ PYPATCH
     find "$source_dir/out/cmake-release" -maxdepth 5 -type f -perm /111 -print >&2 || true
     exit 1
   }
+  missing_deps="$(ldd "$host_matc" | grep 'not found' || true)"
+  if [[ -n "$missing_deps" ]]; then
+    echo "The generated native matc has unresolved shared-library dependencies:" >&2
+    ldd "$host_matc" >&2 || true
+    exit 1
+  fi
   mkdir -p "$stage/bin"
   install -m 0755 "$host_matc" "$stage/bin/matc"
 fi
@@ -253,6 +281,13 @@ find "$stage/lib" -type f -name libbackend.a -print -quit 2>/dev/null | grep -q 
   echo "Staged Filament SDK is missing executable bin/matc." >&2
   exit 1
 }
+
+if [[ "$TARGET" == "web" ]]; then
+  [[ -f "$stage/web/filament.js" && -f "$stage/web/filament.wasm" ]] || {
+    echo "Staged Web runtime must contain both filament.js and filament.wasm." >&2
+    exit 1
+  }
+fi
 
 printf '%s:%s:%s\n' "$VERSION" "$TARGET" "$cache_arch" > "$stage/.vhie-filament-version"
 mkdir -p "$(dirname "$INSTALL_DIR")"
