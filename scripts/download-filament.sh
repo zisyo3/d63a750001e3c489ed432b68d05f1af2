@@ -172,10 +172,12 @@ else
   }
   # shellcheck disable=SC1090
   source "$EMSDK/emsdk_env.sh"
-  command -v emcc >/dev/null 2>&1 || {
-    echo "emcc is unavailable after activating EMSDK=$EMSDK." >&2
-    exit 1
-  }
+  for tool in emcc em++; do
+    command -v "$tool" >/dev/null 2>&1 || {
+      echo "$tool is unavailable after activating EMSDK=$EMSDK." >&2
+      exit 1
+    }
+  done
 
   source_dir="$TMP_DIR/filament-source"
   echo "Cloning official Filament source tag v$VERSION for Web C++ SDK build." >&2
