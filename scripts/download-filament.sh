@@ -209,6 +209,24 @@ text = text[:start] + block + text[end:]
 path.write_text(text)
 PYPATCH
 
+  # Filament v1.82.0's vendored Basis Universal header calls std::terminate()
+  # but does not include <exception>, which declares it. Fix the upstream
+  # header locally and fail closed if its expected source shape changes.
+  python3 - "$source_dir/third_party/basisu/transcoder/basisu_containers_impl.h" <<'PYBASIS'
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+include = "#include <exception>"
+if include not in text:
+    anchor = "#include <ctype.h>"
+    if text.count(anchor) != 1:
+        raise SystemExit("Unexpected Basis Universal header; refusing unsafe <exception> patch.")
+    text = text.replace(anchor, include + "\\n" + anchor, 1)
+    path.write_text(text)
+PYBASIS
+
   if ! (
     cd "$source_dir"
     CC=clang CXX=clang++ ./build.sh -c -i -p wasm -y none release
