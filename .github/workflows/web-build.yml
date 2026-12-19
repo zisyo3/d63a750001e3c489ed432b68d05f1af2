@@ -316,3 +316,5 @@ jobs:
 # Trigger: rebuild Lua with Emscripten pthread ABI 63eb1a9078599885cd01dd30536e975174582b30
 
 # Trigger: rebuild with supported Emscripten diagnostic flags after removing deprecated DEMANGLE_SUPPORT
+
+# Trigger: validate wasm32 mob path hash width fix e22f02b4dcf4c987369124af417e8da6df12b28f
