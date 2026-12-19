@@ -111,6 +111,7 @@ jobs:
           if-no-files-found: error
 
   filament-webgl:
+    if: github.event.head_commit.message != 'cancel-stale-run'
     name: Renderer dependency / Filament WebGL
     # Filament v1.82.0's prebuilt Linux host tools require the newer glibc
     # available on the supported Ubuntu 26.04 runner image.
@@ -181,6 +182,7 @@ jobs:
           if-no-files-found: error
 
   web-client:
+    if: github.event.head_commit.message != 'cancel-stale-run'
     name: Build VHIE Web client
     needs:
       - wasm-core
