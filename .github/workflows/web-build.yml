@@ -155,7 +155,9 @@ jobs:
       - name: Restore Filament Web SDK cache
         uses: actions/cache@v4
         with:
-          path: .deps/filament/v1.82.0
+          path: |
+            .deps/filament/v1.82.0
+            .deps/filament/source-v1.82.0-web
           key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-${{ hashFiles('scripts/download-filament.sh') }}
           restore-keys: |
             filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-
