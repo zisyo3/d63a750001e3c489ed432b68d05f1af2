@@ -264,6 +264,7 @@ jobs:
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=y \
+            --web_diagnostics=y \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
           xmake -j "$(nproc)" -v -y vist_web_client
