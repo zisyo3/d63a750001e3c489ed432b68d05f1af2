@@ -286,26 +286,21 @@ jobs:
             Cross-Origin-Embedder-Policy: require-corp
           HEADERS
 
-          # Keep a portable ZIP containing the exact Pages document root.
-          python3 - <<'PY'
-          from pathlib import Path
-          from zipfile import ZIP_DEFLATED, ZipFile
+      - name: Verify Pages document root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/web/index.html
+          test -f dist/web/_headers
+          test -f dist/web/vist_web_client.js
+          test -f dist/web/vist_web_client.wasm
+          test -f dist/web/vist_web_client.data
 
-          root = Path("dist/web")
-          archive = Path("dist/vhie-web.zip")
-          with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zf:
-              for path in sorted(root.rglob("*")):
-                  if path.is_file():
-                      zf.write(path, path.relative_to(root).as_posix())
-          PY
-          test -s dist/vhie-web.zip
-          python3 -m zipfile -l dist/vhie-web.zip
-
-      - name: Upload browser client and Pages ZIP
+      - name: Upload browser client
         uses: actions/upload-artifact@v4
         with:
           name: web-client
-          path: |
-            dist/web/
-            dist/vhie-web.zip
+          # Upload the directory itself so its contents become the artifact
+          # root; do not include a nested ZIP or an extra "web/" directory.
+          path: dist/web/
           if-no-files-found: error
