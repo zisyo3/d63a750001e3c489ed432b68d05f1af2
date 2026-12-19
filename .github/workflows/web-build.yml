@@ -249,7 +249,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: web-client-sdl-filament-pthreads-v4
+          package-cache-key: web-client-sdl-filament-pthreads-v5
           project-path: .
 
       - name: Build Web client
