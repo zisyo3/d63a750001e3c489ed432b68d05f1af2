@@ -85,6 +85,9 @@ jobs:
             --with_web_frontend=n
           # -D reports Xmake compiler-cache hit/miss statistics after the build.
           xmake -j "$(nproc)" -v -D -y vist_wasm_core_smoke
+          # Execute the multiplayer regression suite in the same headless Node.js
+          # environment so state-validation changes are tested on every push.
+          xmake -j "$(nproc)" -v -D -y vist_multiplayer_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
@@ -95,8 +98,15 @@ jobs:
           # The smoke program is headless and terminates normally under Node.js.
           timeout --signal=TERM --kill-after=5s 60s node "$output_file"
 
+          multiplayer_test_file="$(find . -type f -name vist_multiplayer_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$multiplayer_test_file"
+          multiplayer_test_wasm="$(dirname "$multiplayer_test_file")/vist_multiplayer_tests.wasm"
+          test -f "$multiplayer_test_wasm"
+          timeout --signal=TERM --kill-after=5s 60s node "$multiplayer_test_file"
+
           mkdir -p dist/web-core
           cp "$output_file" "$wasm_file" dist/web-core/
+          cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
 
       - name: Print Xmake package failure diagnostics
         if: failure()
@@ -332,3 +342,4 @@ jobs:
 # Trigger: validate queue reservation and shutdown-result fixes 921ac65e4c290c57387bed47628ddf9f9eb6fcb3
 
 # Trigger: collect Xmake build-cache hit/miss statistics after run 92
+# Trigger: run MultiplayerSession state-validation regression tests under Node.js
