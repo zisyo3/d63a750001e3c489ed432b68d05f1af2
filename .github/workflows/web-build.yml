@@ -83,12 +83,11 @@ jobs:
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=n
-          # -D reports Xmake compiler-cache hit/miss statistics after the build.
-          # Build all headless regression targets in one Xmake invocation.
-          xmake -j "$(nproc)" -v -D -y \
-            vist_wasm_core_smoke \
-            vist_multiplayer_tests \
-            vist_network_tests
+          # Xmake accepts one target per build invocation. Keep these separate;
+          # the restored compiler cache makes the follow-up targets incremental.
+          xmake -j "$(nproc)" -v -D -y vist_wasm_core_smoke
+          xmake -j "$(nproc)" -v -D -y vist_multiplayer_tests
+          xmake -j "$(nproc)" -v -D -y vist_network_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
