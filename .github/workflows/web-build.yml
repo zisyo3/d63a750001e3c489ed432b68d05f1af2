@@ -88,6 +88,8 @@ jobs:
           xmake -j "$(nproc)" -v -D -y vist_wasm_core_smoke
           xmake -j "$(nproc)" -v -D -y vist_multiplayer_tests
           xmake -j "$(nproc)" -v -D -y vist_network_tests
+          # The world suite creates eight concurrent readers; xmake configures
+          # an eight-worker pthread pool specifically for this target.
           xmake -j "$(nproc)" -v -D -y vist_world_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
