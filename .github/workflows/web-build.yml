@@ -346,6 +346,8 @@ jobs:
 
 # Trigger: verify Xmake incremental build-cache restore after run 91
 
+# Trigger: validate protocol version overflow rejection and release-active tests
+
 # Trigger: validate queue reservation and shutdown-result fixes 921ac65e4c290c57387bed47628ddf9f9eb6fcb3
 
 # Trigger: collect Xmake build-cache hit/miss statistics after run 92
