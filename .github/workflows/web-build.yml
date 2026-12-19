@@ -249,7 +249,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: web-client-full-pthread-abi-v9
+          package-cache-key: web-client-full-pthread-abi-v10
           project-path: .
 
       - name: Build Web client
@@ -310,3 +310,5 @@ jobs:
 # Trigger: fix Emscripten pthread pool linker argument f263c4e6a41727c4876250651888ac8a39d78bfd
 
 # Trigger: preserve Filament SDK cache across non-build script edits 1a0183315e255c057f8fc00ea13baaa902ef80fb
+
+# Trigger: rebuild Lua with Emscripten pthread ABI 63eb1a9078599885cd01dd30536e975174582b30
