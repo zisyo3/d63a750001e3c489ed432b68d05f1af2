@@ -197,6 +197,15 @@ jobs:
           ref: ${{ github.event.inputs.ref || (github.ref_name == 'test' && 'test' || 'main') }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
+      - name: Verify VHIE source revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          test -n "${{ steps.source.outputs.commit }}"
+          test "$actual" = "${{ steps.source.outputs.commit }}"
+          echo "Building VHIE source commit: $actual"
+
       - name: Download Filament WebGL SDK
         uses: actions/download-artifact@v4
         with:
