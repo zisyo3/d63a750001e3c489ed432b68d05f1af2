@@ -304,3 +304,5 @@ jobs:
           # root; do not include a nested ZIP or an extra "web/" directory.
           path: dist/web/
           if-no-files-found: error
+
+# Trigger: VHIE test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
