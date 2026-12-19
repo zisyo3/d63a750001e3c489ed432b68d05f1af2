@@ -83,7 +83,8 @@ jobs:
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=n
-          xmake -j "$(nproc)" -v -y vist_wasm_core_smoke
+          # -D reports Xmake compiler-cache hit/miss statistics after the build.
+          xmake -j "$(nproc)" -v -D -y vist_wasm_core_smoke
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
@@ -272,7 +273,8 @@ jobs:
             --web_symbols=y \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
-          xmake -j "$(nproc)" -v -y vist_web_client
+          # -D reports Xmake compiler-cache hit/miss statistics after the build.
+          xmake -j "$(nproc)" -v -D -y vist_web_client
 
           html_file="$(find . -type f -name vist_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
@@ -328,3 +330,5 @@ jobs:
 # Trigger: verify Xmake incremental build-cache restore after run 91
 
 # Trigger: validate queue reservation and shutdown-result fixes 921ac65e4c290c57387bed47628ddf9f9eb6fcb3
+
+# Trigger: collect Xmake build-cache hit/miss statistics after run 92
