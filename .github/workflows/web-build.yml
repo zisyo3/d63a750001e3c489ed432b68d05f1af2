@@ -345,3 +345,5 @@ jobs:
 # Trigger: run MultiplayerSession state-validation regression tests under Node.js
 
 # Trigger: validate plains height-noise fix 0a3bbfbd102db29e3c1751cd2b1cc763db2b9e4b and multiplayer tests f656b83091dd33f7941d31ec78bc5466b1108585
+
+# Trigger: validate latest test branch after multiplayer test pointer fix
