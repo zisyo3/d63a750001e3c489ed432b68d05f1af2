@@ -1,5 +1,5 @@
 name: WebAssembly core build
-run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})"
+run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'test' }})"
 
 on:
   push:
@@ -10,14 +10,14 @@ on:
       ref:
         description: "Branch or tag in zisyo3/vhie to build"
         required: true
-        default: "main"
+        default: "test"
         type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: web-core-${{ github.event.inputs.ref || 'main' }}
+  group: web-core-${{ github.event.inputs.ref || 'test' }}
   cancel-in-progress: true
 
 
@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event.inputs.ref || 'test' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -122,7 +122,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event.inputs.ref || 'test' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -192,7 +192,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event.inputs.ref || 'test' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
