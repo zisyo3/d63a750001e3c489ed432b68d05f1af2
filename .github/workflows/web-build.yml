@@ -1,5 +1,5 @@
 name: WebAssembly core build
-run-name: VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})
+run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})"
 
 on:
   push:
