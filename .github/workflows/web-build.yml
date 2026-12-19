@@ -396,22 +396,86 @@ jobs:
                 hasTouch: true
               });
               const errors = [];
+              const consoleMessages = [];
               page.on("pageerror", error => errors.push(String(error)));
+              page.on("console", message =>
+                consoleMessages.push(message.type() + ": " + message.text())
+              );
               await page.goto(url, {
                 waitUntil: "domcontentloaded",
                 timeout: 180000
               });
-              await page.waitForSelector("#vhie-web-hotbar .vhie-web-slot", {
-                timeout: 180000
-              });
+
+              const diagnostics = async () => await page.evaluate(() => ({
+                href: location.href,
+                search: location.search,
+                cross_origin_isolated: window.crossOriginIsolated === true,
+                shared_array_buffer: typeof SharedArrayBuffer !== "undefined",
+                service_worker_controller: Boolean(navigator.serviceWorker?.controller),
+                hardware_concurrency: navigator.hardwareConcurrency || null,
+                module_exists: typeof Module !== "undefined",
+                module_called_run: typeof Module !== "undefined" ? Module.calledRun : null,
+                frame_probe_samples: window.__vhieGameFrameTimes?.length ?? null,
+                player_position: window.__vhiePlayerPosition ?? null,
+                canvas_count: document.querySelectorAll("canvas").length,
+                hotbar_slots: document.querySelectorAll(
+                  "#vhie-web-hotbar .vhie-web-slot"
+                ).length
+              }));
 
               if (useGameProbe) {
-                await page.waitForFunction(
-                  () => Array.isArray(window.__vhieGameFrameTimes) &&
-                    window.__vhieGameFrameTimes.length >= 241,
-                  null,
-                  { timeout: 180000 }
+                try {
+                  await page.waitForFunction(
+                    () => window.crossOriginIsolated === true &&
+                      typeof SharedArrayBuffer !== "undefined",
+                    null,
+                    { timeout: 30000 }
+                  );
+                } catch (error) {
+                  throw new Error(
+                    "optimized build did not become cross-origin isolated: " +
+                    JSON.stringify({
+                      ...(await diagnostics()),
+                      page_errors: errors,
+                      console: consoleMessages.slice(-30)
+                    })
+                  );
+                }
+              }
+
+              try {
+                await page.waitForSelector("#vhie-web-hotbar .vhie-web-slot", {
+                  timeout: 60000
+                });
+              } catch (error) {
+                throw new Error(
+                  label + " HUD did not initialize: " +
+                  JSON.stringify({
+                    ...(await diagnostics()),
+                    page_errors: errors,
+                    console: consoleMessages.slice(-30)
+                  })
                 );
+              }
+
+              if (useGameProbe) {
+                try {
+                  await page.waitForFunction(
+                    () => Array.isArray(window.__vhieGameFrameTimes) &&
+                      window.__vhieGameFrameTimes.length >= 241,
+                    null,
+                    { timeout: 60000 }
+                  );
+                } catch (error) {
+                  throw new Error(
+                    "optimized game frame probe did not advance: " +
+                    JSON.stringify({
+                      ...(await diagnostics()),
+                      page_errors: errors,
+                      console: consoleMessages.slice(-30)
+                    })
+                  );
+                }
               } else {
                 await page.evaluate(() => {
                   window.__vhieBaselineFrameTimes = [];
@@ -458,6 +522,10 @@ jobs:
                   })() : { width: 0, height: 0 },
                   webgl2: Boolean(gl),
                   renderer,
+                  cross_origin_isolated: window.crossOriginIsolated === true,
+                  shared_array_buffer: typeof SharedArrayBuffer !== "undefined",
+                  service_worker_controller: Boolean(navigator.serviceWorker?.controller),
+                  hardware_concurrency: navigator.hardwareConcurrency || null,
                   hotbar_slots: document.querySelectorAll(
                     "#vhie-web-hotbar .vhie-web-slot"
                   ).length
