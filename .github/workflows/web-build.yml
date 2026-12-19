@@ -325,4 +325,6 @@ jobs:
 
 # Trigger: validate growable wasm memory views with pthread memory growth
 
+# Trigger: verify Xmake incremental build-cache restore after run 91
+
 # Trigger: validate queue reservation and shutdown-result fixes 921ac65e4c290c57387bed47628ddf9f9eb6fcb3
