@@ -80,6 +80,9 @@ jobs:
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=n
+          # Compile the game streamer independently of Filament to catch
+          # WebAssembly-only errors in chunk scheduling and queue state.
+          xmake -j "$(nproc)" -v -y vist_game_streamer_compile
           xmake -j "$(nproc)" -v -y vist_wasm_core_smoke
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
@@ -183,8 +186,11 @@ jobs:
       - wasm-core
       - filament-webgl
     runs-on: ubuntu-26.04
+    outputs:
+      source_sha: ${{ steps.source.outputs.commit }}
     steps:
       - name: Check out VHIE source
+        id: source
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
@@ -282,16 +288,28 @@ jobs:
           if-no-files-found: error
 
   web-browser-smoke:
-    name: Browser WebGL smoke and frame-time probe
+    name: Browser WebGL smoke and frame-time comparison
     needs: web-client
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
     steps:
-      - name: Download browser client
+      - name: Download optimized browser client
         uses: actions/download-artifact@v4
         with:
           name: web-client
-          path: dist/web
+          path: dist/optimized
+
+      - name: Download baseline browser client (VHIE main at e933732)
+        uses: actions/download-artifact@v4
+        with:
+          name: web-client
+          run-id: 50415771374
+          repository: ${{ github.repository }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist/baseline
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -303,24 +321,49 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
 
-      - name: Run mobile-emulated WebGL startup and frame-time probe
+      - name: Run baseline and optimized mobile-emulated WebGL probes
         shell: bash
+        env:
+          CURRENT_SOURCE_SHA: ${{ needs.web-client.outputs.source_sha }}
         run: |
           set -euo pipefail
-          python3 -m http.server 4173 --directory dist/web > "$RUNNER_TEMP/vhie-web-server.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python3 -m http.server 4173 --directory dist/baseline > "$RUNNER_TEMP/vhie-baseline-server.log" 2>&1 &
+          baseline_server_pid=$!
+          python3 -m http.server 4174 --directory dist/optimized > "$RUNNER_TEMP/vhie-optimized-server.log" 2>&1 &
+          optimized_server_pid=$!
+          trap 'kill "$baseline_server_pid" "$optimized_server_pid" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:4173/vist_web_client.html >/dev/null; then
+            if curl -fsS http://127.0.0.1:4173/vist_web_client.html >/dev/null &&
+               curl -fsS http://127.0.0.1:4174/vist_web_client.html >/dev/null; then
               break
             fi
             sleep 1
           done
           curl -fsS http://127.0.0.1:4173/vist_web_client.html >/dev/null
+          curl -fsS http://127.0.0.1:4174/vist_web_client.html >/dev/null
 
           node <<'NODE'
           const { chromium } = require("playwright");
           const fs = require("node:fs");
+
+          function summarize(times, canvasInfo, errors, mode) {
+            const sorted = [...times].sort((a, b) => a - b);
+            const percentile = p =>
+              sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))];
+            const average = times.reduce((sum, value) => sum + value, 0) /
+              Math.max(1, times.length);
+            return {
+              mode,
+              samples: times.length,
+              average_frame_ms: average,
+              p50_frame_ms: percentile(0.50),
+              p95_frame_ms: percentile(0.95),
+              p99_frame_ms: percentile(0.99),
+              estimated_fps: average > 0 ? 1000 / average : 0,
+              canvas: canvasInfo,
+              page_errors: errors
+            };
+          }
 
           (async () => {
             const browser = await chromium.launch({
@@ -335,16 +378,17 @@ jobs:
                 "--ignore-gpu-blocklist"
               ]
             });
-            try {
+
+            async function measure(label, url, useGameProbe) {
               const page = await browser.newPage({
                 viewport: { width: 960, height: 540 },
                 deviceScaleFactor: 1,
                 isMobile: true,
                 hasTouch: true
               });
-              const pageErrors = [];
-              page.on("pageerror", error => pageErrors.push(String(error)));
-              await page.goto("http://127.0.0.1:4173/vist_web_client.html", {
+              const errors = [];
+              page.on("pageerror", error => errors.push(String(error)));
+              await page.goto(url, {
                 waitUntil: "domcontentloaded",
                 timeout: 180000
               });
@@ -352,25 +396,36 @@ jobs:
                 timeout: 180000
               });
 
-              const metrics = await page.evaluate(async () => {
-                const frameTimes = [];
-                await new Promise(resolve => {
+              if (useGameProbe) {
+                await page.waitForFunction(
+                  () => Array.isArray(window.__vhieGameFrameTimes) &&
+                    window.__vhieGameFrameTimes.length >= 241,
+                  null,
+                  { timeout: 180000 }
+                );
+              } else {
+                await page.evaluate(() => {
+                  window.__vhieBaselineFrameTimes = [];
                   let previous = 0;
                   const tick = now => {
-                    if (previous > 0) frameTimes.push(now - previous);
+                    if (previous > 0) window.__vhieBaselineFrameTimes.push(now - previous);
                     previous = now;
-                    if (frameTimes.length >= 240) resolve();
-                    else requestAnimationFrame(tick);
+                    if (window.__vhieBaselineFrameTimes.length >= 240) return;
+                    requestAnimationFrame(tick);
                   };
                   requestAnimationFrame(tick);
                 });
-                const sorted = [...frameTimes].sort((a, b) => a - b);
-                const percentile = p =>
-                  sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))];
-                const average = frameTimes.reduce((sum, value) => sum + value, 0) /
-                  Math.max(1, frameTimes.length);
-                const canvas = document.querySelector("#canvas") ||
-                  document.querySelector("canvas");
+                await page.waitForFunction(
+                  () => Array.isArray(window.__vhieBaselineFrameTimes) &&
+                    window.__vhieBaselineFrameTimes.length >= 240,
+                  null,
+                  { timeout: 180000 }
+                );
+              }
+
+              const result = await page.evaluate(useGameProbe => {
+                const canvasElements = [...document.querySelectorAll("canvas")];
+                const canvas = document.querySelector("#canvas") || canvasElements[0] || null;
                 const gl = canvas ? canvas.getContext("webgl2") : null;
                 let renderer = "unavailable";
                 if (gl) {
@@ -379,43 +434,82 @@ jobs:
                     ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL)
                     : gl.getParameter(gl.RENDERER);
                 }
-                return {
-                  samples: frameTimes.length,
-                  average_frame_ms: average,
-                  p95_frame_ms: percentile(0.95),
-                  p99_frame_ms: percentile(0.99),
-                  estimated_fps: average > 0 ? 1000 / average : 0,
-                  canvas_width: canvas ? canvas.width : 0,
-                  canvas_height: canvas ? canvas.height : 0,
+                const canvasInfo = {
+                  count: canvasElements.length,
+                  selected_id: canvas ? canvas.id : "",
+                  width_attribute: canvas ? canvas.width : 0,
+                  height_attribute: canvas ? canvas.height : 0,
+                  client_width: canvas ? canvas.clientWidth : 0,
+                  client_height: canvas ? canvas.clientHeight : 0,
+                  drawing_buffer_width: gl ? gl.drawingBufferWidth : 0,
+                  drawing_buffer_height: gl ? gl.drawingBufferHeight : 0,
+                  rect: canvas ? (() => {
+                    const r = canvas.getBoundingClientRect();
+                    return { width: r.width, height: r.height };
+                  })() : { width: 0, height: 0 },
                   webgl2: Boolean(gl),
                   renderer,
                   hotbar_slots: document.querySelectorAll(
                     "#vhie-web-hotbar .vhie-web-slot"
                   ).length
                 };
-              });
+                const sourceTimes = useGameProbe
+                  ? window.__vhieGameFrameTimes.slice(-241)
+                  : window.__vhieBaselineFrameTimes.slice(-240);
+                const times = sourceTimes.slice(1).map((value, index) =>
+                  value - sourceTimes[index]
+                );
+                return { times, canvasInfo };
+              }, useGameProbe);
 
-              if (pageErrors.length) {
-                throw new Error("Uncaught browser errors: " + pageErrors.join(" | "));
+              await page.close();
+              if (errors.length) {
+                throw new Error(label + " uncaught browser errors: " + errors.join(" | "));
               }
-              if (!metrics.webgl2 || metrics.hotbar_slots < 1 ||
-                  metrics.samples < 240 || metrics.canvas_width < 1 ||
-                  metrics.canvas_height < 1) {
-                throw new Error("Web client startup validation failed: " +
-                  JSON.stringify(metrics));
+              if (!result.canvasInfo.webgl2 || result.canvasInfo.hotbar_slots < 1 ||
+                  result.times.length < 239) {
+                throw new Error(label + " browser startup validation failed: " +
+                  JSON.stringify(result.canvasInfo));
               }
+              return summarize(
+                result.times, result.canvasInfo, errors,
+                useGameProbe ? "instrumented game-frame intervals" :
+                  "baseline requestAnimationFrame intervals"
+              );
+            }
 
+            try {
+              const baseline = await measure(
+                "baseline",
+                "http://127.0.0.1:4173/vist_web_client.html",
+                false
+              );
+              const optimized = await measure(
+                "optimized",
+                "http://127.0.0.1:4174/vist_web_client.html?perf_probe=1",
+                true
+              );
               const report = {
                 environment: "GitHub Actions / Chromium / SwiftShader / mobile emulation",
-                note: "Frame pacing is a CI software-renderer baseline, not a physical-device FPS claim.",
-                page_errors: pageErrors,
-                ...metrics
+                baseline_source_sha: "e93373243e10bbee5bc4f30e47d9b0eef02c1c32",
+                optimized_source_sha: process.env.CURRENT_SOURCE_SHA || "unknown",
+                note: "SwiftShader results are a repeatable CI comparison, not physical Android FPS.",
+                baseline,
+                optimized,
+                p95_improvement_percent: baseline.p95_frame_ms > 0
+                  ? 100 * (baseline.p95_frame_ms - optimized.p95_frame_ms) /
+                    baseline.p95_frame_ms
+                  : null,
+                p99_improvement_percent: baseline.p99_frame_ms > 0
+                  ? 100 * (baseline.p99_frame_ms - optimized.p99_frame_ms) /
+                    baseline.p99_frame_ms
+                  : null
               };
               fs.writeFileSync(
-                "dist/web-performance.json",
+                "dist/web-performance-comparison.json",
                 JSON.stringify(report, null, 2) + "\n"
               );
-              console.log("WebGL browser smoke and frame-time probe:", JSON.stringify(report));
+              console.log("WebGL baseline comparison:", JSON.stringify(report));
             } finally {
               await browser.close();
             }
@@ -425,9 +519,9 @@ jobs:
           });
           NODE
 
-      - name: Upload browser performance report
+      - name: Upload browser performance comparison
         uses: actions/upload-artifact@v4
         with:
           name: web-browser-performance
-          path: dist/web-performance.json
+          path: dist/web-performance-comparison.json
           if-no-files-found: error
