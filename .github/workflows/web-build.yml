@@ -278,9 +278,34 @@ jobs:
           test -f dist/web/vist_web_client.wasm
           test -f dist/web/vist_web_client.data
 
-      - name: Upload browser client
+          # Cloudflare Pages entry point and cross-origin isolation headers.
+          cp dist/web/vist_web_client.html dist/web/index.html
+          cat > dist/web/_headers <<'HEADERS'
+          /*
+            Cross-Origin-Opener-Policy: same-origin
+            Cross-Origin-Embedder-Policy: require-corp
+          HEADERS
+
+          # Keep a portable ZIP containing the exact Pages document root.
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          root = Path("dist/web")
+          archive = Path("dist/vhie-web.zip")
+          with ZipFile(archive, "w", compression=ZIP_DEFLATED) as zf:
+              for path in sorted(root.rglob("*")):
+                  if path.is_file():
+                      zf.write(path, path.relative_to(root).as_posix())
+          PY
+          test -s dist/vhie-web.zip
+          python3 -m zipfile -l dist/vhie-web.zip
+
+      - name: Upload browser client and Pages ZIP
         uses: actions/upload-artifact@v4
         with:
           name: web-client
-          path: dist/web/
+          path: |
+            dist/web/
+            dist/vhie-web.zip
           if-no-files-found: error
