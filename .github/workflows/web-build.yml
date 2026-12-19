@@ -66,6 +66,8 @@ jobs:
           xmake-version: "2.9.8"
           package-cache: true
           package-cache-key: wasm-core
+          build-cache: true
+          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8
           project-path: .
 
       - name: Configure and build WebAssembly Core smoke target
@@ -250,6 +252,8 @@ jobs:
           xmake-version: "2.9.8"
           package-cache: true
           package-cache-key: web-client-full-pthread-abi-v10
+          build-cache: true
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v10-filament-1.82.0
           project-path: .
 
       # Validate the adaptive pthread pool expression from VHIE test.
