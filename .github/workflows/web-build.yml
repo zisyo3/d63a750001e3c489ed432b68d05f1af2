@@ -308,3 +308,5 @@ jobs:
 # Trigger: VHIE test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
 
 # Trigger: fix Emscripten pthread pool linker argument f263c4e6a41727c4876250651888ac8a39d78bfd
+
+# Trigger: preserve Filament SDK cache across non-build script edits 1a0183315e255c057f8fc00ea13baaa902ef80fb
