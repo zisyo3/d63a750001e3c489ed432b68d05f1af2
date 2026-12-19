@@ -313,3 +313,5 @@ jobs:
 # Trigger: preserve Filament SDK cache across non-build script edits 1a0183315e255c057f8fc00ea13baaa902ef80fb
 
 # Trigger: rebuild Lua with Emscripten pthread ABI 63eb1a9078599885cd01dd30536e975174582b30
+
+# Trigger: rebuild with supported Emscripten diagnostic flags after removing deprecated DEMANGLE_SUPPORT
