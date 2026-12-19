@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   wasm-core:
-    name: Core / WebAssembly / single-threaded
+    name: Core / WebAssembly / headless tests
     runs-on: ubuntu-24.04
 
     steps:
@@ -70,8 +70,8 @@ jobs:
           build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8
           project-path: .
 
-      - name: Configure and build WebAssembly Core smoke target
-        timeout-minutes: 8
+      - name: Configure, build, and run WebAssembly world and protocol tests
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
@@ -88,6 +88,7 @@ jobs:
           xmake -j "$(nproc)" -v -D -y vist_wasm_core_smoke
           xmake -j "$(nproc)" -v -D -y vist_multiplayer_tests
           xmake -j "$(nproc)" -v -D -y vist_network_tests
+          xmake -j "$(nproc)" -v -D -y vist_world_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
@@ -110,10 +111,17 @@ jobs:
           test -f "$network_test_wasm"
           timeout --signal=TERM --kill-after=5s 60s node "$network_test_file"
 
+          world_test_file="$(find . -type f -name vist_world_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$world_test_file"
+          world_test_wasm="$(dirname "$world_test_file")/vist_world_tests.wasm"
+          test -f "$world_test_wasm"
+          timeout --signal=TERM --kill-after=5s 120s node "$world_test_file"
+
           mkdir -p dist/web-core
           cp "$output_file" "$wasm_file" dist/web-core/
           cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
           cp "$network_test_file" "$network_test_wasm" dist/web-core/
+          cp "$world_test_file" "$world_test_wasm" dist/web-core/
 
       - name: Print Xmake package failure diagnostics
         if: failure()
