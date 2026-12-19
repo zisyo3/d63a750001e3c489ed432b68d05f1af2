@@ -1,5 +1,5 @@
 name: WebAssembly core build
-run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})"
+run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'verify/wasm-smoke-node-exit-main' }})"
 
 on:
   push:
@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event.inputs.ref || 'verify/wasm-smoke-node-exit-main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -69,6 +69,7 @@ jobs:
           project-path: .
 
       - name: Configure and build WebAssembly Core smoke target
+        timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail
@@ -89,7 +90,7 @@ jobs:
           test -f "$wasm_file"
 
           # The smoke program is headless and terminates normally under Node.js.
-          node "$output_file"
+          timeout --signal=TERM --kill-after=5s 60s node "$output_file"
 
           mkdir -p dist/web-core
           cp "$output_file" "$wasm_file" dist/web-core/
@@ -121,7 +122,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event.inputs.ref || 'verify/wasm-smoke-node-exit-main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -190,7 +191,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event.inputs.ref || 'verify/wasm-smoke-node-exit-main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
