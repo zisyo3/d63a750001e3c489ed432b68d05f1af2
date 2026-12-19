@@ -280,3 +280,154 @@ jobs:
           name: web-client
           path: dist/web/
           if-no-files-found: error
+
+  web-browser-smoke:
+    name: Browser WebGL smoke and frame-time probe
+    needs: web-client
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Download browser client
+        uses: actions/download-artifact@v4
+        with:
+          name: web-client
+          path: dist/web
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run mobile-emulated WebGL startup and frame-time probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory dist/web > "$RUNNER_TEMP/vhie-web-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/vist_web_client.html >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/vist_web_client.html >/dev/null
+
+          node <<'NODE'
+          const { chromium } = require("playwright");
+          const fs = require("node:fs");
+
+          (async () => {
+            const browser = await chromium.launch({
+              headless: true,
+              args: [
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--use-gl=angle",
+                "--use-angle=swiftshader",
+                "--enable-webgl",
+                "--enable-unsafe-swiftshader",
+                "--ignore-gpu-blocklist"
+              ]
+            });
+            try {
+              const page = await browser.newPage({
+                viewport: { width: 960, height: 540 },
+                deviceScaleFactor: 1,
+                isMobile: true,
+                hasTouch: true
+              });
+              const pageErrors = [];
+              page.on("pageerror", error => pageErrors.push(String(error)));
+              await page.goto("http://127.0.0.1:4173/vist_web_client.html", {
+                waitUntil: "domcontentloaded",
+                timeout: 180000
+              });
+              await page.waitForSelector("#vhie-web-hotbar .vhie-web-slot", {
+                timeout: 180000
+              });
+
+              const metrics = await page.evaluate(async () => {
+                const frameTimes = [];
+                await new Promise(resolve => {
+                  let previous = 0;
+                  const tick = now => {
+                    if (previous > 0) frameTimes.push(now - previous);
+                    previous = now;
+                    if (frameTimes.length >= 240) resolve();
+                    else requestAnimationFrame(tick);
+                  };
+                  requestAnimationFrame(tick);
+                });
+                const sorted = [...frameTimes].sort((a, b) => a - b);
+                const percentile = p =>
+                  sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))];
+                const average = frameTimes.reduce((sum, value) => sum + value, 0) /
+                  Math.max(1, frameTimes.length);
+                const canvas = document.querySelector("#canvas") ||
+                  document.querySelector("canvas");
+                const gl = canvas ? canvas.getContext("webgl2") : null;
+                let renderer = "unavailable";
+                if (gl) {
+                  const extension = gl.getExtension("WEBGL_debug_renderer_info");
+                  renderer = extension
+                    ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL)
+                    : gl.getParameter(gl.RENDERER);
+                }
+                return {
+                  samples: frameTimes.length,
+                  average_frame_ms: average,
+                  p95_frame_ms: percentile(0.95),
+                  p99_frame_ms: percentile(0.99),
+                  estimated_fps: average > 0 ? 1000 / average : 0,
+                  canvas_width: canvas ? canvas.width : 0,
+                  canvas_height: canvas ? canvas.height : 0,
+                  webgl2: Boolean(gl),
+                  renderer,
+                  hotbar_slots: document.querySelectorAll(
+                    "#vhie-web-hotbar .vhie-web-slot"
+                  ).length
+                };
+              });
+
+              if (pageErrors.length) {
+                throw new Error("Uncaught browser errors: " + pageErrors.join(" | "));
+              }
+              if (!metrics.webgl2 || metrics.hotbar_slots < 1 ||
+                  metrics.samples < 240 || metrics.canvas_width < 1 ||
+                  metrics.canvas_height < 1) {
+                throw new Error("Web client startup validation failed: " +
+                  JSON.stringify(metrics));
+              }
+
+              const report = {
+                environment: "GitHub Actions / Chromium / SwiftShader / mobile emulation",
+                note: "Frame pacing is a CI software-renderer baseline, not a physical-device FPS claim.",
+                page_errors: pageErrors,
+                ...metrics
+              };
+              fs.writeFileSync(
+                "dist/web-performance.json",
+                JSON.stringify(report, null, 2) + "\n"
+              );
+              console.log("WebGL browser smoke and frame-time probe:", JSON.stringify(report));
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Upload browser performance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-browser-performance
+          path: dist/web-performance.json
+          if-no-files-found: error
