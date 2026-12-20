@@ -496,3 +496,5 @@ jobs:
 # Trigger: execute native chunk mesher regression tests after face-specific greedy UV fix
 
 # Trigger: rerun native chunk mesher tests after test-source compatibility fix e29b840a624d9a68535c9f1de44aabc17c459300
+
+# Trigger: validate mesher tests after aligning standard block IDs in test expectations
