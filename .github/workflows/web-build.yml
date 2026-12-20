@@ -408,3 +408,5 @@ jobs:
 # Trigger: compile Lua 5.4.8 with the Emscripten pthread ABI 6505f7de97107e2f17993289d42dcb3a6560d139
 
 # Trigger: validate heap-backed bulk snapshot input on the WASM test stack
+
+# Trigger VHIE terrain WASM stack-buffer fix validation
