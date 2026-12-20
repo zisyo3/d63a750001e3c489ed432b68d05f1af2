@@ -101,6 +101,7 @@ jobs:
           # World-system tests were updated for current world namespaces and Hotbar span API.
           # Temporary trace markers isolate a wasm runtime crash in the COW test path.
           xmake -j "$(nproc)" -v -D -y vist_world_tests
+          xmake -j "$(nproc)" -v -D -y vist_mob_definition_tests
           xmake -j "$(nproc)" -v -D -y vist_mesher_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
@@ -124,11 +125,17 @@ jobs:
           world_test_wasm="$(dirname "$world_test_file")/vist_world_tests.wasm"
           test -f "$world_test_wasm"
 
+          mob_test_file="$(find . -type f -name vist_mob_definition_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$mob_test_file"
+          mob_test_wasm="$(dirname "$mob_test_file")/vist_mob_definition_tests.wasm"
+          test -f "$mob_test_wasm"
+
           mkdir -p dist/web-core
           cp "$output_file" "$wasm_file" dist/web-core/
           cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
           cp "$network_test_file" "$network_test_wasm" dist/web-core/
           cp "$world_test_file" "$world_test_wasm" dist/web-core/
+          cp "$mob_test_file" "$mob_test_wasm" dist/web-core/
 
           mesher_test_file="$(find . -type f -name vist_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$mesher_test_file"
@@ -186,6 +193,10 @@ jobs:
           test -f dist/web-core/vist_world_tests.js
           test -f dist/web-core/vist_world_tests.wasm
           timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_world_tests.js
+
+          test -f dist/web-core/vist_mob_definition_tests.js
+          test -f dist/web-core/vist_mob_definition_tests.wasm
+          timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_mob_definition_tests.js
 
           test -f dist/web-core/vist_mesher_tests.js
           test -f dist/web-core/vist_mesher_tests.wasm
