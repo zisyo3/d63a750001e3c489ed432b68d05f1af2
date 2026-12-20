@@ -141,8 +141,10 @@ jobs:
 
   wasm-core-tests:
     name: Core / WebAssembly tests
+    # Run tests only after every compile job has completed, including the web client.
     needs:
       - wasm-core
+      - web-client
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -419,3 +421,5 @@ jobs:
 # Validate isolated terrain palette lookups after main-repo test update.
 
 # Trigger VHIE WebAssembly world-test memory-growth validation.
+
+# Trigger: ensure all compile jobs finish before running the test suite.
