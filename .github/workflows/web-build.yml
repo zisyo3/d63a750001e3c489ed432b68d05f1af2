@@ -447,3 +447,5 @@ jobs:
 # Trigger: validate unlit material texture-parameter guard c51633a2e610665fc03cdaade7092632ddcdec64
 
 # Trigger: validate voxel face winding and greedy UV orientation main merge fe6755bf635a94e1c50aaae472b6a12c5c6eff93
+
+# Trigger: validate greedy UV and tangent-frame alignment at vhie/main 962cb8882e45768038599a0e50def79eab3ed582
