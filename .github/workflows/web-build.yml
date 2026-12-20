@@ -442,3 +442,4 @@ jobs:
 # Trigger: ensure all compile jobs finish before running the test suite.
 # Validate VHIE raycast inclusive-boundary fix from main.
 # Rebuild with source-map DWARF enabled for every VHIE WebAssembly target.
+# Also emit WebAssembly function names and an index-to-name symbol map.
