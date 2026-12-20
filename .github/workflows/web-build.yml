@@ -498,3 +498,5 @@ jobs:
 # Trigger: rerun native chunk mesher tests after test-source compatibility fix e29b840a624d9a68535c9f1de44aabc17c459300
 
 # Trigger: validate mesher tests after aligning standard block IDs in test expectations
+
+# Trigger: validate latest mesher test source commit 08d8aa28cd388959f4754bfbf4d2c2fbceca9195
