@@ -332,6 +332,7 @@ jobs:
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=y \
+            --wasm_diagnostics=y \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
           # -D reports Xmake compiler-cache hit/miss statistics after the build.
