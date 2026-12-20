@@ -492,3 +492,33 @@ jobs:
 # Trigger: validate EM_ASM keyboard movement map fix f757d200253fa21db9f1b534153dac1c60088d2a
 
 # Trigger: verify brighter WebGL full-quality profile with bloom and directional sunlight; VHIE main 9603b6b06f778aa2288aef2582bc656c33814243
+
+  native-server:
+    name: Native authoritative server build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out VHIE source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/vhie
+          ref: main
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: true
+          project-path: .
+
+      - name: Build dedicated server and networking tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          xmake f -c -y -m release --with_client=n --with_web_frontend=n
+          xmake -y vist_server
+          xmake -y vist_network_tests
+          xmake -y vist_multiplayer_tests
+          xmake run vist_network_tests
+          xmake run vist_multiplayer_tests
