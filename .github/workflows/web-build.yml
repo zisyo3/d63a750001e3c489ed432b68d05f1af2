@@ -24,7 +24,8 @@ permissions:
 
 concurrency:
   group: web-core-${{ github.event.inputs.ref || 'main' }}
-  cancel-in-progress: true
+  # Keep active validation jobs running; newer pushes must not cancel them.
+  cancel-in-progress: false
 
 
 jobs:
