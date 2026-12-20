@@ -330,7 +330,6 @@ jobs:
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=y \
-            --web_symbols=y \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
           # -D reports Xmake compiler-cache hit/miss statistics after the build.
@@ -404,4 +403,4 @@ jobs:
 
 # Trigger: validate native WebAssembly exception handling in world tests (6619101)
 
-# Trigger: verify direct indexed bulk chunk replacement in wasm COW test 4212b56063c3024494e415ca326f4df1750f0f78
+# Trigger: reduce WebAssembly bulk chunk replacement stack usage 0f2854fca19c22a55e5a2c8ce4cc9b3f9109cf11; remove unsupported web_symbols option
