@@ -445,3 +445,5 @@ jobs:
 # Also emit WebAssembly function names and an index-to-name symbol map.
 
 # Trigger: validate unlit material texture-parameter guard c51633a2e610665fc03cdaade7092632ddcdec64
+
+# Trigger: validate voxel face winding and greedy UV orientation main merge fe6755bf635a94e1c50aaae472b6a12c5c6eff93
