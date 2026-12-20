@@ -522,3 +522,5 @@ jobs:
           xmake -y vist_multiplayer_tests
           xmake run vist_network_tests
           xmake run vist_multiplayer_tests
+          cd bot-api
+          npm test
