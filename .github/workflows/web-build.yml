@@ -414,3 +414,4 @@ jobs:
 # Trigger CI for the WebAssembly world-test stack fix.
 
 # Re-run CI for the hotbar quantity overflow fix.
+# Trigger VHIE main validation after increasing the WASM world-test stack.
