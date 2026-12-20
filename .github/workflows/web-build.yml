@@ -473,3 +473,5 @@ jobs:
 
 # Trigger: validate mesher tests after aligning standard block IDs in test expectations
 
+
+# Trigger: validate chunk mesher regression suite using the existing Emscripten WASM toolchain
