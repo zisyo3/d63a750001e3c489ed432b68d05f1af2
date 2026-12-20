@@ -449,3 +449,5 @@ jobs:
 # Trigger: validate voxel face winding and greedy UV orientation main merge fe6755bf635a94e1c50aaae472b6a12c5c6eff93
 
 # Trigger: validate greedy UV and tangent-frame alignment at vhie/main 962cb8882e45768038599a0e50def79eab3ed582
+
+# Trigger: validate outward voxel face winding fix at vhie/main 71cc570bc50b046f4eb419578cc51884f23cb526
