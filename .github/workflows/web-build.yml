@@ -475,3 +475,5 @@ jobs:
 
 
 # Trigger: validate chunk mesher regression suite using the existing Emscripten WASM toolchain
+
+# Trigger: validate outward winding for greedy voxel quads after vhie/main 8e81d560924e83b820e54960a9becdd83740f2d0 and test 763f05bc1ec210f83f0a49f3f339b7edefdfe142
