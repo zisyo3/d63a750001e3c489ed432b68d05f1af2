@@ -374,3 +374,5 @@ jobs:
 # Trigger: verify corrected multiplayer tests and direct PlayerController validation 38b3568506fa9469d7e97e5f7d7e9ace999d2e41
 
 # Trigger: validate native WebAssembly exception handling in world tests (6619101)
+
+# Trigger: verify direct indexed bulk chunk replacement in wasm COW test 4212b56063c3024494e415ca326f4df1750f0f78
