@@ -92,6 +92,7 @@ jobs:
           # an eight-worker pthread pool specifically for this target.
           # The Xmake target comment uses Lua syntax; this workflow remains YAML-only.
           # World-system tests were updated for current world namespaces and Hotbar span API.
+          # Temporary trace markers isolate a wasm runtime crash in the COW test path.
           xmake -j "$(nproc)" -v -D -y vist_world_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
