@@ -1,4 +1,4 @@
-# Trigger VHIE main validation after 4bc0c6d52789a0d89e23de5c239d3153e801292b; separate compile and test jobs
+# Trigger VHIE main validation after mob, mesher tangent, AO, and slab-test fixes; separate compile and test jobs
 name: WebAssembly core build
 run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
 
