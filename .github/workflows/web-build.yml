@@ -1,4 +1,4 @@
-# Trigger VHIE main validation after f3e01cb1e46849e401e163a6734e9daacfc271a2
+# Trigger VHIE main validation after 4bc0c6d52789a0d89e23de5c239d3153e801292b
 name: WebAssembly core build
 run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})"
 
