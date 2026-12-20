@@ -312,9 +312,9 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: web-client-full-pthread-abi-v10
+          package-cache-key: web-client-full-pthread-abi-v11-lua-cflags
           build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v10-filament-1.82.0
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v11-lua-cflags-filament-1.82.0
           project-path: .
 
       # Validate the adaptive pthread pool expression from VHIE test.
@@ -404,3 +404,5 @@ jobs:
 # Trigger: validate native WebAssembly exception handling in world tests (6619101)
 
 # Trigger: reduce WebAssembly bulk chunk replacement stack usage 0f2854fca19c22a55e5a2c8ce4cc9b3f9109cf11; remove unsupported web_symbols option
+
+# Trigger: compile Lua 5.4.8 with the Emscripten pthread ABI 6505f7de97107e2f17993289d42dcb3a6560d139
