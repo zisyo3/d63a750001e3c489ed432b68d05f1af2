@@ -443,3 +443,5 @@ jobs:
 # Validate VHIE raycast inclusive-boundary fix from main.
 # Rebuild with source-map DWARF enabled for every VHIE WebAssembly target.
 # Also emit WebAssembly function names and an index-to-name symbol map.
+
+# Trigger: validate unlit material texture-parameter guard c51633a2e610665fc03cdaade7092632ddcdec64
