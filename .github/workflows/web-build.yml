@@ -103,6 +103,21 @@ jobs:
           wasm_file="$output_dir/vist_wasm_core_smoke.wasm"
           test -f "$wasm_file"
 
+          multiplayer_test_file="$(find . -type f -name vist_multiplayer_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$multiplayer_test_file"
+          multiplayer_test_wasm="$(dirname "$multiplayer_test_file")/vist_multiplayer_tests.wasm"
+          test -f "$multiplayer_test_wasm"
+
+          network_test_file="$(find . -type f -name vist_network_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$network_test_file"
+          network_test_wasm="$(dirname "$network_test_file")/vist_network_tests.wasm"
+          test -f "$network_test_wasm"
+
+          world_test_file="$(find . -type f -name vist_world_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$world_test_file"
+          world_test_wasm="$(dirname "$world_test_file")/vist_world_tests.wasm"
+          test -f "$world_test_wasm"
+
           mkdir -p dist/web-core
           cp "$output_file" "$wasm_file" dist/web-core/
           cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
