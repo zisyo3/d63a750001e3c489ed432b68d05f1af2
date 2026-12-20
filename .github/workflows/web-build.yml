@@ -494,3 +494,5 @@ jobs:
 # Trigger: validate face-specific greedy UV orientation fix at vhie/main 6463693d8109930e47f37fd72402cf48457e44a8
 
 # Trigger: execute native chunk mesher regression tests after face-specific greedy UV fix
+
+# Trigger: rerun native chunk mesher tests after test-source compatibility fix e29b840a624d9a68535c9f1de44aabc17c459300
