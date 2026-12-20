@@ -410,3 +410,5 @@ jobs:
 # Trigger: validate heap-backed bulk snapshot input on the WASM test stack
 
 # Trigger VHIE terrain WASM stack-buffer fix validation
+
+# Trigger CI for the WebAssembly world-test stack fix.
