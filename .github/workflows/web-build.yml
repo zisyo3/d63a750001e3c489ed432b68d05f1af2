@@ -1,4 +1,4 @@
-# Trigger VHIE main validation after 4bc0c6d52789a0d89e23de5c239d3153e801292b
+# Trigger VHIE main validation after 4bc0c6d52789a0d89e23de5c239d3153e801292b; separate compile and test jobs
 name: WebAssembly core build
 run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})"
 
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   wasm-core:
-    name: Core / WebAssembly / headless tests
+    name: Core / WebAssembly build
     runs-on: ubuntu-24.04
 
     steps:
@@ -71,7 +71,7 @@ jobs:
           build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-v1
           project-path: .
 
-      - name: Configure, build, and run WebAssembly world and protocol tests
+      - name: Configure and build WebAssembly core and test binaries
         timeout-minutes: 10
         shell: bash
         run: |
@@ -103,27 +103,6 @@ jobs:
           wasm_file="$output_dir/vist_wasm_core_smoke.wasm"
           test -f "$wasm_file"
 
-          # The smoke program is headless and terminates normally under Node.js.
-          timeout --signal=TERM --kill-after=5s 60s node "$output_file"
-
-          multiplayer_test_file="$(find . -type f -name vist_multiplayer_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$multiplayer_test_file"
-          multiplayer_test_wasm="$(dirname "$multiplayer_test_file")/vist_multiplayer_tests.wasm"
-          test -f "$multiplayer_test_wasm"
-          timeout --signal=TERM --kill-after=5s 60s node "$multiplayer_test_file"
-
-          network_test_file="$(find . -type f -name vist_network_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$network_test_file"
-          network_test_wasm="$(dirname "$network_test_file")/vist_network_tests.wasm"
-          test -f "$network_test_wasm"
-          timeout --signal=TERM --kill-after=5s 60s node "$network_test_file"
-
-          world_test_file="$(find . -type f -name vist_world_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$world_test_file"
-          world_test_wasm="$(dirname "$world_test_file")/vist_world_tests.wasm"
-          test -f "$world_test_wasm"
-          timeout --signal=TERM --kill-after=5s 120s node "$world_test_file"
-
           mkdir -p dist/web-core
           cp "$output_file" "$wasm_file" dist/web-core/
           cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
@@ -144,6 +123,40 @@ jobs:
           name: engine-wasm-core-smoke
           path: dist/web-core/
           if-no-files-found: error
+
+  wasm-core-tests:
+    name: Core / WebAssembly tests
+    needs:
+      - wasm-core
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download WebAssembly core and test binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: engine-wasm-core-smoke
+          path: dist/web-core
+
+      - name: Run headless WebAssembly tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          test -f dist/web-core/vist_wasm_core_smoke.js
+          test -f dist/web-core/vist_wasm_core_smoke.wasm
+          timeout --signal=TERM --kill-after=5s 60s node dist/web-core/vist_wasm_core_smoke.js
+
+          test -f dist/web-core/vist_multiplayer_tests.js
+          test -f dist/web-core/vist_multiplayer_tests.wasm
+          timeout --signal=TERM --kill-after=5s 60s node dist/web-core/vist_multiplayer_tests.js
+
+          test -f dist/web-core/vist_network_tests.js
+          test -f dist/web-core/vist_network_tests.wasm
+          timeout --signal=TERM --kill-after=5s 60s node dist/web-core/vist_network_tests.js
+
+          test -f dist/web-core/vist_world_tests.js
+          test -f dist/web-core/vist_world_tests.wasm
+          timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_world_tests.js
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
