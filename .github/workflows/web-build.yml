@@ -412,3 +412,5 @@ jobs:
 # Trigger VHIE terrain WASM stack-buffer fix validation
 
 # Trigger CI for the WebAssembly world-test stack fix.
+
+# Re-run CI for the hotbar quantity overflow fix.
