@@ -101,6 +101,7 @@ jobs:
           # World-system tests were updated for current world namespaces and Hotbar span API.
           # Temporary trace markers isolate a wasm runtime crash in the COW test path.
           xmake -j "$(nproc)" -v -D -y vist_world_tests
+          xmake -j "$(nproc)" -v -D -y vist_mesher_tests
 
           output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
@@ -128,6 +129,12 @@ jobs:
           cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
           cp "$network_test_file" "$network_test_wasm" dist/web-core/
           cp "$world_test_file" "$world_test_wasm" dist/web-core/
+
+          mesher_test_file="$(find . -type f -name vist_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$mesher_test_file"
+          mesher_test_wasm="$(dirname "$mesher_test_file")/vist_mesher_tests.wasm"
+          test -f "$mesher_test_wasm"
+          cp "$mesher_test_file" "$mesher_test_wasm" dist/web-core/
 
       - name: Print Xmake package failure diagnostics
         if: failure()
@@ -180,42 +187,9 @@ jobs:
           test -f dist/web-core/vist_world_tests.wasm
           timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_world_tests.js
 
-  renderer-mesher-tests:
-    name: Renderer / chunk mesher tests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Check out VHIE source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
-
-      - name: Install native build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes build-essential cmake ninja-build pkg-config libpng-dev
-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: true
-          package-cache-key: renderer-mesher-linux-xmake-v1
-          build-cache: true
-          build-cache-key: renderer-mesher-linux-xmake-2.9.8-v1
-          project-path: .
-
-      - name: Build and run chunk mesher regression tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          xmake f -c -y -p linux -a x86_64 -m release \
-            --with_client=n \
-            --with_web_frontend=n
-          xmake -j "$(nproc)" -v -D -y vist_mesher_tests
-          xmake run vist_mesher_tests
+          test -f dist/web-core/vist_mesher_tests.js
+          test -f dist/web-core/vist_mesher_tests.wasm
+          timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_mesher_tests.js
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
@@ -499,4 +473,3 @@ jobs:
 
 # Trigger: validate mesher tests after aligning standard block IDs in test expectations
 
-# Trigger: validate latest mesher test source commit 08d8aa28cd388959f4754bfbf4d2c2fbceca9195
