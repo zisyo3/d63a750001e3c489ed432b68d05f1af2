@@ -1,6 +1,6 @@
 # Trigger VHIE main validation after 4bc0c6d52789a0d89e23de5c239d3153e801292b; separate compile and test jobs
 name: WebAssembly core build
-run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }})"
+run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
 
 on:
   push:
@@ -13,6 +13,11 @@ on:
         required: true
         default: "main"
         type: string
+      debug_on:
+        description: "Enable Emscripten ASSERTIONS=2 and source maps for browser debugging"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -322,17 +327,28 @@ jobs:
       # Validate the adaptive pthread pool expression from VHIE test.
       - name: Build Web client
         shell: bash
+        env:
+          DEBUG_ON: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }}
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
 
           # Clear stale settings and apply the WebAssembly frontend
           # configuration atomically with its staged WebGL SDK.
+          diagnostics_args=()
+          if [[ "$DEBUG_ON" == "true" ]]; then
+            echo "WebAssembly diagnostics: ON (ASSERTIONS=2, source maps)"
+            diagnostics_args+=(--wasm_diagnostics=y)
+          else
+            echo "WebAssembly diagnostics: OFF"
+            diagnostics_args+=(--wasm_diagnostics=n)
+          fi
+
           xmake f -c -y -p wasm -a wasm32 -m release \
             --wasm_core=y \
             --with_client=n \
             --with_web_frontend=y \
-            --wasm_diagnostics=y \
+            "${diagnostics_args[@]}" \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
           # -D reports Xmake compiler-cache hit/miss statistics after the build.
