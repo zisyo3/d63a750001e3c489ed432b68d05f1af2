@@ -423,3 +423,4 @@ jobs:
 # Trigger VHIE WebAssembly world-test memory-growth validation.
 
 # Trigger: ensure all compile jobs finish before running the test suite.
+# Validate VHIE raycast inclusive-boundary fix from main.
