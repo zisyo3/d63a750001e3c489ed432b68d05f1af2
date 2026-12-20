@@ -417,3 +417,5 @@ jobs:
 # Trigger VHIE main validation after increasing the WASM world-test stack.
 
 # Validate isolated terrain palette lookups after main-repo test update.
+
+# Trigger VHIE WebAssembly world-test memory-growth validation.
