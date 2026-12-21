@@ -163,10 +163,9 @@ jobs:
 
   wasm-core-tests:
     name: Core / WebAssembly tests
-    # Run tests only after every compile job has completed, including the web client.
+    # Tests consume only wasm-core artifacts; do not wait for the independent web-client build.
     needs:
       - wasm-core
-      - web-client
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
