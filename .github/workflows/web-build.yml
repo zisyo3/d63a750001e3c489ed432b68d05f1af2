@@ -2,6 +2,7 @@
 # Validate test-branch mob partial paths and admissible A* heuristic.
 # Validate the real native server target, WebSocket++ transport, and shared look sequence.
 # Use WebSocket++'s patched Boost.Asio compatibility path for strict C++20 compilers.
+# Verify modern io_context/address APIs and versioned look packet support.
 # Validate EM_ASM object literal parsing in main logger.cpp.
 # Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
 # Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
