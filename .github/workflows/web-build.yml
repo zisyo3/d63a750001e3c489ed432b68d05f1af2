@@ -93,7 +93,7 @@ jobs:
           package-cache: true
           package-cache-key: wasm-core-wasm-eh-jolt-pthread-abi-v4-jolt-wasm
           build-cache: true
-          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-jolt-v6-native-physics
+          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-jolt-v7-pool-and-test-fix
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
