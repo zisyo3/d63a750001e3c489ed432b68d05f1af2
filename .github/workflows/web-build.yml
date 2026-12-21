@@ -586,3 +586,4 @@ jobs:
 
 # Trigger: validate mob step-up upper/lower collision-face checks in VHIE main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
 # Trigger: validate mob step forward headroom checks in VHIE main 6f9aee201e9605e6a7a52ad2d709068312cf386d
+# Trigger corrected low-ceiling mob regression fixture validation.
