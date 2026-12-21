@@ -583,3 +583,5 @@ jobs:
 # Trigger: validate latest Mob ceiling collision regression test 6c25f9a281222da56e18f56304e91319498b8223
 
 # Trigger: build the fully merged VHIE main and compile-fixed mob tests cde53c3e3bbab14260e9ea5173675584fa728fa5
+
+# Trigger: validate mob step-up upper/lower collision-face checks in VHIE main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
