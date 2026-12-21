@@ -1,6 +1,7 @@
 # Validate VHIE rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
 # Validate test-branch mob partial paths and admissible A* heuristic.
 # Validate the real native server target, WebSocket++ transport, and shared look sequence.
+# Use WebSocket++'s patched Boost.Asio compatibility path for strict C++20 compilers.
 # Validate EM_ASM object literal parsing in main logger.cpp.
 # Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
 # Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
@@ -558,7 +559,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: native-server-websocketpp-0.8.2-asio-1.32.0-jolt-5.7.0
+          package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
           project-path: .
 
       - name: Build dedicated server and networking tests
