@@ -591,3 +591,5 @@ jobs:
 # Trigger diagnostics for the low-ceiling mob step regression.
 
 # Trigger low-ceiling mob regression measurement output.
+
+# Trigger expanded mob movement diagnostics.
