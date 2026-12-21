@@ -4,6 +4,7 @@
 # Use WebSocket++'s patched Boost.Asio compatibility path for strict C++20 compilers.
 # Verify modern io_context/address APIs and versioned look packet support.
 # Update GitHub Actions to Node 24-compatible releases.
+# Smoke-test the authoritative server's real socket bind and event loop.
 # Validate EM_ASM object literal parsing in main logger.cpp.
 # Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
 # Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
@@ -574,6 +575,17 @@ jobs:
           test -n "$server_binary"
           test -x "$server_binary"
           echo "Built authoritative server: $server_binary"
+          server_port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
+          set +e
+          timeout 3s "$server_binary" 127.0.0.1 "$server_port" > server-smoke.log 2>&1
+          server_status=$?
+          set -e
+          if [[ "$server_status" -ne 124 ]]; then
+            cat server-smoke.log
+            echo "::error::Authoritative server exited before the smoke timeout (status $server_status)"
+            exit 1
+          fi
+          grep -Fq "VHIE authoritative server listening on ws://127.0.0.1:$server_port" server-smoke.log
           xmake -y vist_network_tests
           xmake -y vist_multiplayer_tests
           xmake run vist_network_tests
