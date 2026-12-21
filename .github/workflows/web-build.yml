@@ -579,3 +579,4 @@ jobs:
 # Trigger: validate mob step support at the leading foot edge 560d280fc10e5b0c6012837940bb6d9c2514fe55
 # Trigger: clean WASM test rebuild for AO vertex-count assertion c931e43ae582bede05c31a1f5da27d60faa8c3ec
 # Trigger: refresh web-client build cache after test-branch mob movement changes 39da34b1237085f72c34d5d42d79b74efacd5cdb
+# Trigger: validate latest Mob ceiling collision regression test 6c25f9a281222da56e18f56304e91319498b8223
