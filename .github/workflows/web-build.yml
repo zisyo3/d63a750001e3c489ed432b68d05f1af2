@@ -615,3 +615,5 @@ jobs:
 # Trigger shared Jolt Physics backend on WebAssembly.
 
 # Trigger renderer sky hash compile fix verification.
+
+# Trigger: verify source_location error-origin function and line diagnostics in the browser log.
