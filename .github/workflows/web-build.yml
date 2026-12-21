@@ -44,9 +44,22 @@ jobs:
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes build-essential cmake ninja-build python3
+          set -euo pipefail
+          missing=0
+          for command_name in gcc g++ cmake ninja python3; do
+            if ! command -v "$command_name" >/dev/null 2>&1; then
+              missing=1
+              break
+            fi
+          done
+          if [[ "$missing" -eq 1 ]]; then
+            sudo apt-get update
+            sudo apt-get install --yes build-essential cmake ninja-build python3
+          else
+            echo "Required build tools are already installed; skipping APT."
+          fi
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v4
