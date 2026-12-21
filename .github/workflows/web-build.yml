@@ -526,3 +526,5 @@ jobs:
           xmake run vist_multiplayer_tests
           cd bot-api
           npm test
+
+# Trigger: validate VHIE render-distance expansion (1-128), dynamic far plane, fog, and URL override.
