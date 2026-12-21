@@ -393,14 +393,14 @@ jobs:
           # configuration atomically with its staged WebGL SDK.
           diagnostics_args=()
           if [[ "$DEBUG_ON" == "true" ]]; then
-            echo "WebAssembly diagnostics: ON (ASSERTIONS=2, source maps)"
+            echo "WebAssembly diagnostics: ON (ASSERTIONS=2)"
             diagnostics_args+=(--web_diagnostics=y)
           else
             echo "WebAssembly diagnostics: OFF"
             diagnostics_args+=(--web_diagnostics=n)
-          # Include Wasm names so browser stacks resolve function indexes.
-          diagnostics_args+=(--web_symbols=y)
           fi
+          # Always emit the Wasm name section, independent of diagnostics mode.
+          diagnostics_args+=(--web_symbols=y)
 
           xmake f -c -y -p wasm -a wasm32 -m release \
             --wasm_core=y \
