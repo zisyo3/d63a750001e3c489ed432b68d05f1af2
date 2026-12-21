@@ -536,3 +536,5 @@ jobs:
 # Trigger: invalidate the stale cached Lua archive after verifying the main-branch SjLj compile flag.
 
 # Trigger: revalidate current VHIE main after the Lua WebAssembly package probe skip and v20 cache-key update.
+
+# Trigger: validate WebAssembly world-test stack-size fix d5dfd7e287073a8e3d5412353a6b4116b3645737
