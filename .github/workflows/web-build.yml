@@ -344,9 +344,9 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: web-client-full-pthread-abi-v19-lua-sjlj-link-png-ports
+          package-cache-key: web-client-full-pthread-abi-v20-lua-sjlj-skip-wasm-probe-png-ports
           build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v19-lua-sjlj-link-png-ports-filament-1.82.0
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v20-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
           project-path: .
 
       # Validate the merged VHIE main branch.
