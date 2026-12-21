@@ -76,7 +76,7 @@ jobs:
           package-cache: true
           package-cache-key: wasm-core-wasm-eh-v1
           build-cache: true
-          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-v1
+          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-v2
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
@@ -346,7 +346,7 @@ jobs:
           package-cache: true
           package-cache-key: web-client-full-pthread-abi-v20-lua-sjlj-skip-wasm-probe-png-ports
           build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v20-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
           project-path: .
 
       # Validate the merged VHIE main branch.
