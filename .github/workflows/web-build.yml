@@ -89,7 +89,7 @@ jobs:
           package-cache: true
           package-cache-key: wasm-core-wasm-eh-v1
           build-cache: true
-          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-v2
+          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-v3
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
@@ -577,3 +577,4 @@ jobs:
 # Trigger: validate mob WASM test pthread linkage acdbfd5bbca63b5e8cc92ca51de06bd39063260f
 # Trigger: validate VHIE test branch Jolt 5.7, face AO, slab coverage and WASM thread stack 18a737560e6dcd9cd2c4c66047ac713461c4ed5d
 # Trigger: validate mob step support at the leading foot edge 560d280fc10e5b0c6012837940bb6d9c2514fe55
+# Trigger: clean WASM test rebuild for AO vertex-count assertion c931e43ae582bede05c31a1f5da27d60faa8c3ec
