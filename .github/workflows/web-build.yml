@@ -531,3 +531,4 @@ jobs:
 # Trigger: build the fully merged VHIE main branch after test-to-main merge.
 
 # Trigger: validate Web client after correcting --wasm_diagnostics to --web_diagnostics.
+# VHIE source fix validation: Web HUD now receives the full Inventory object.
