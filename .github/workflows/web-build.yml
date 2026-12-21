@@ -585,3 +585,4 @@ jobs:
 # Trigger: build the fully merged VHIE main and compile-fixed mob tests cde53c3e3bbab14260e9ea5173675584fa728fa5
 
 # Trigger: validate mob step-up upper/lower collision-face checks in VHIE main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
+# Trigger: validate mob step forward headroom checks in VHIE main 6f9aee201e9605e6a7a52ad2d709068312cf386d
