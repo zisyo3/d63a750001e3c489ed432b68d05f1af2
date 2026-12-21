@@ -91,9 +91,9 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: wasm-core-wasm-eh-v1
+          package-cache-key: wasm-core-wasm-eh-jolt-pthread-abi-v2
           build-cache: true
-          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-v3
+          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-jolt-v4
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
@@ -102,6 +102,10 @@ jobs:
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
+          # Jolt is configured by its upstream CMake package recipe, not by
+          # VHIE target flags. CMake reads these on its first configure.
+          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
+          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
           emcc --version
           # Clear stale settings and apply the complete cross-compilation
           # configuration atomically. Never configure once with host defaults.
@@ -378,7 +382,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: web-client-full-pthread-abi-v20-lua-sjlj-skip-wasm-probe-png-ports
+          package-cache-key: web-client-full-pthread-abi-v21-jolt-pthread-abi-lua-sjlj-png-ports
           build-cache: true
           build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
           project-path: .
@@ -391,6 +395,9 @@ jobs:
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
+          # Keep the separately built Jolt archive ABI-compatible with pthreads.
+          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
+          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
 
           # Clear stale settings and apply the WebAssembly frontend
           # configuration atomically with its staged WebGL SDK.
@@ -617,3 +624,5 @@ jobs:
 # Trigger renderer sky hash compile fix verification.
 
 # Trigger: verify source_location error-origin function and line diagnostics in the browser log.
+
+# Trigger: rebuild Jolt 5.7 with the Emscripten atomics/bulk-memory pthread ABI and expand Mob path/collision diagnostics.
