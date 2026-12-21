@@ -1,3 +1,4 @@
+# Validate VHIE rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
 # Validate EM_ASM object literal parsing in main logger.cpp.
 # Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
 # Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
