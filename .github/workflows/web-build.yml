@@ -178,6 +178,9 @@ jobs:
       - name: Run headless WebAssembly tests
         shell: bash
         run: |
+          # GitHub Actions starts Bash with -e; disable it so failed
+          # test binaries are recorded and later binaries still execute.
+          set +e
           set -uo pipefail
           if ! node --version; then
             echo "::error::Node.js is unavailable"
