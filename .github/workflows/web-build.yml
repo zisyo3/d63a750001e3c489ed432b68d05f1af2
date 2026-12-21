@@ -601,3 +601,4 @@ jobs:
 # Rebuild after guarding PBR-only texture parameters on unlit materials.
 
 # Trigger: validate unified copyable Web runtime log panel from VHIE test.
+# Validate restored original error panel with native error forwarding.
