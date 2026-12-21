@@ -575,17 +575,7 @@ jobs:
           test -n "$server_binary"
           test -x "$server_binary"
           echo "Built authoritative server: $server_binary"
-          server_port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')"
-          set +e
-          timeout 3s "$server_binary" 127.0.0.1 "$server_port" > server-smoke.log 2>&1
-          server_status=$?
-          set -e
-          if [[ "$server_status" -ne 124 ]]; then
-            cat server-smoke.log
-            echo "::error::Authoritative server exited before the smoke timeout (status $server_status)"
-            exit 1
-          fi
-          grep -Fq "VHIE authoritative server listening on ws://127.0.0.1:$server_port" server-smoke.log
+          python3 scripts/server_smoke.py "$server_binary"
           xmake -y vist_network_tests
           xmake -y vist_multiplayer_tests
           xmake run vist_network_tests
