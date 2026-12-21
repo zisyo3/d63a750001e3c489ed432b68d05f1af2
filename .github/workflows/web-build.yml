@@ -595,3 +595,5 @@ jobs:
 # Trigger low-ceiling mob regression measurement output.
 
 # Trigger expanded mob movement diagnostics.
+
+# Rebuild after guarding PBR-only texture parameters on unlit materials.
