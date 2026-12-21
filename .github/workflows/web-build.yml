@@ -607,3 +607,5 @@ jobs:
 # Revalidate after removing the obsolete per-face UV lookup table.
 
 # Validate corrected east/west texture tangent bases.
+
+# Validate east/west UV orientation assertions.
