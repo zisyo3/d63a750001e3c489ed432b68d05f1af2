@@ -575,6 +575,16 @@ jobs:
           test -n "$server_binary"
           test -x "$server_binary"
           echo "Built authoritative server: $server_binary"
+          # Xmake installs oneTBB into its package cache, not the runner's
+          # system library path. The server links against TBB at runtime.
+          tbb_proxy_library="$(find "$HOME/.xmake/packages" -name 'libtbbmalloc_proxy.so.2' -print -quit)"
+          if [[ -z "$tbb_proxy_library" ]]; then
+            echo "::error::oneTBB runtime library libtbbmalloc_proxy.so.2 was not found in the Xmake package cache"
+            find "$HOME/.xmake/packages" -name 'libtbb*.so*' -print
+            exit 1
+          fi
+          export LD_LIBRARY_PATH="$(dirname "$tbb_proxy_library"):${LD_LIBRARY_PATH:-}"
+          echo "Using oneTBB runtime libraries from: $(dirname "$tbb_proxy_library")"
           python3 scripts/server_smoke.py "$server_binary"
           xmake -y vist_network_tests
           xmake -y vist_multiplayer_tests
