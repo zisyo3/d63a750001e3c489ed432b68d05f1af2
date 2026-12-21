@@ -178,31 +178,46 @@ jobs:
       - name: Run headless WebAssembly tests
         shell: bash
         run: |
-          set -euo pipefail
-          node --version
-          test -f dist/web-core/vist_wasm_core_smoke.js
-          test -f dist/web-core/vist_wasm_core_smoke.wasm
-          timeout --signal=TERM --kill-after=5s 60s node dist/web-core/vist_wasm_core_smoke.js
+          set -uo pipefail
+          if ! node --version; then
+            echo "::error::Node.js is unavailable"
+            exit 1
+          fi
 
-          test -f dist/web-core/vist_multiplayer_tests.js
-          test -f dist/web-core/vist_multiplayer_tests.wasm
-          timeout --signal=TERM --kill-after=5s 60s node dist/web-core/vist_multiplayer_tests.js
+          failed=0
+          run_wasm_test() {
+            local name="$1"
+            local seconds="$2"
+            local js="dist/web-core/${name}.js"
+            local wasm="dist/web-core/${name}.wasm"
 
-          test -f dist/web-core/vist_network_tests.js
-          test -f dist/web-core/vist_network_tests.wasm
-          timeout --signal=TERM --kill-after=5s 60s node dist/web-core/vist_network_tests.js
+            if [[ ! -f "$js" || ! -f "$wasm" ]]; then
+              echo "::error::Missing WebAssembly test artifact: $name"
+              failed=1
+              return 0
+            fi
 
-          test -f dist/web-core/vist_world_tests.js
-          test -f dist/web-core/vist_world_tests.wasm
-          timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_world_tests.js
+            echo "::group::Run $name"
+            timeout --signal=TERM --kill-after=5s "${seconds}s" node "$js"
+            local status=$?
+            echo "::endgroup::"
+            if [[ "$status" -ne 0 ]]; then
+              echo "::error::$name failed with exit code $status"
+              failed=1
+            else
+              echo "$name passed"
+            fi
+          }
 
-          test -f dist/web-core/vist_mob_definition_tests.js
-          test -f dist/web-core/vist_mob_definition_tests.wasm
-          timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_mob_definition_tests.js
-
-          test -f dist/web-core/vist_mesher_tests.js
-          test -f dist/web-core/vist_mesher_tests.wasm
-          timeout --signal=TERM --kill-after=5s 120s node dist/web-core/vist_mesher_tests.js
+          # Run every binary even if an earlier test fails, so one failure
+          # cannot hide diagnostics from later systems.
+          run_wasm_test vist_wasm_core_smoke 60
+          run_wasm_test vist_multiplayer_tests 60
+          run_wasm_test vist_network_tests 60
+          run_wasm_test vist_world_tests 120
+          run_wasm_test vist_mob_definition_tests 120
+          run_wasm_test vist_mesher_tests 120
+          exit "$failed"
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
