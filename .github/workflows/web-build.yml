@@ -1,5 +1,6 @@
 # Validate VHIE rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
 # Validate test-branch mob partial paths and admissible A* heuristic.
+# Validate the real native server target, WebSocket++ transport, and shared look sequence.
 # Validate EM_ASM object literal parsing in main logger.cpp.
 # Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
 # Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
@@ -557,6 +558,7 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
+          package-cache-key: native-server-websocketpp-0.8.2-asio-1.32.0-jolt-5.7.0
           project-path: .
 
       - name: Build dedicated server and networking tests
@@ -565,6 +567,10 @@ jobs:
           set -euo pipefail
           xmake f -c -y -m release --with_client=n --with_web_frontend=n
           xmake -y vist_server
+          server_binary="$(find . -type f -name vist_server -not -path './.git/*' -print -quit)"
+          test -n "$server_binary"
+          test -x "$server_binary"
+          echo "Built authoritative server: $server_binary"
           xmake -y vist_network_tests
           xmake -y vist_multiplayer_tests
           xmake run vist_network_tests
