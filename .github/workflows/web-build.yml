@@ -344,9 +344,9 @@ jobs:
         with:
           xmake-version: "2.9.8"
           package-cache: true
-          package-cache-key: web-client-full-pthread-abi-v12-lua-wasm-eh
+          package-cache-key: web-client-full-pthread-abi-v13-lua-longjmp-wasm
           build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v12-lua-wasm-eh-filament-1.82.0
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v13-lua-longjmp-wasm-filament-1.82.0
           project-path: .
 
       # Validate the merged VHIE main branch.
@@ -531,4 +531,4 @@ jobs:
 # Trigger: build the fully merged VHIE main branch after test-to-main merge.
 
 # Trigger: validate Web client after correcting --wasm_diagnostics to --web_diagnostics.
-# VHIE source fix validation: Web HUD now receives the full Inventory object.
+# VHIE source fix validation: Web HUD receives Inventory; Lua C builds use Wasm longjmp ABI.
