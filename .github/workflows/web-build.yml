@@ -2,7 +2,7 @@
 # Trigger validation of VHIE main after Jolt 5.7 and Emscripten port fixes.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
-run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'test' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
+run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
 
 on:
   push:
@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-core-${{ github.event.inputs.ref || 'test' }}
+  group: web-core-${{ github.event.inputs.ref || 'main' }}
   # Keep active validation jobs running; newer pushes must not cancel them.
   cancel-in-progress: false
 
@@ -40,7 +40,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'test' }}
+          ref: ${{ github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -231,7 +231,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'test' }}
+          ref: ${{ github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -301,7 +301,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/vhie
-          ref: ${{ github.event.inputs.ref || 'test' }}
+          ref: ${{ github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
