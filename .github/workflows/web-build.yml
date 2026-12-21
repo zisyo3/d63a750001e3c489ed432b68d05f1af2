@@ -398,6 +398,8 @@ jobs:
           else
             echo "WebAssembly diagnostics: OFF"
             diagnostics_args+=(--web_diagnostics=n)
+          # Include Wasm names so browser stacks resolve function indexes.
+          diagnostics_args+=(--web_symbols=y)
           fi
 
           xmake f -c -y -p wasm -a wasm32 -m release \
