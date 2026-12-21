@@ -363,10 +363,10 @@ jobs:
           diagnostics_args=()
           if [[ "$DEBUG_ON" == "true" ]]; then
             echo "WebAssembly diagnostics: ON (ASSERTIONS=2, source maps)"
-            diagnostics_args+=(--wasm_diagnostics=y)
+            diagnostics_args+=(--web_diagnostics=y)
           else
             echo "WebAssembly diagnostics: OFF"
-            diagnostics_args+=(--wasm_diagnostics=n)
+            diagnostics_args+=(--web_diagnostics=n)
           fi
 
           xmake f -c -y -p wasm -a wasm32 -m release \
