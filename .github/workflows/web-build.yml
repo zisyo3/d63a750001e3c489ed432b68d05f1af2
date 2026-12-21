@@ -534,3 +534,5 @@ jobs:
 # VHIE source fix validation: Web HUD receives Inventory; Lua C and final link use the Wasm SjLj runtime ABI.
 
 # Trigger: invalidate the stale cached Lua archive after verifying the main-branch SjLj compile flag.
+
+# Trigger: revalidate current VHIE main after the Lua WebAssembly package probe skip and v20 cache-key update.
