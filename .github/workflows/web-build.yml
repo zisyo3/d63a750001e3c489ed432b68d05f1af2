@@ -629,3 +629,5 @@ jobs:
 # Trigger: rebuild Jolt 5.7 with the Emscripten atomics/bulk-memory pthread ABI and expand Mob path/collision diagnostics.
 
 # Trigger: verify the Jolt pthread ABI fix and detailed Mob path-search failure reasons.
+
+# Trigger: validate VHIE test after the Jolt WebAssembly pthread ABI cache-key correction.
