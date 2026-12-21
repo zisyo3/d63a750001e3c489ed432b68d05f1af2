@@ -603,3 +603,5 @@ jobs:
 
 # Trigger: validate unified copyable Web runtime log panel from VHIE test.
 # Validate restored original error panel with native error forwarding.
+
+# Revalidate after removing the obsolete per-face UV lookup table.
