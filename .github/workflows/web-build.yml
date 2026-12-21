@@ -613,3 +613,5 @@ jobs:
 # Recheck mob wall-collision response.
 
 # Trigger shared Jolt Physics backend on WebAssembly.
+
+# Trigger renderer sky hash compile fix verification.
