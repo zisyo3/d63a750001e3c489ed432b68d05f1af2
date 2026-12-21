@@ -492,7 +492,7 @@ jobs:
 
 # Trigger: validate EM_ASM keyboard movement map fix f757d200253fa21db9f1b534153dac1c60088d2a
 
-# Trigger: revalidate VHIE main after WebSocket++ header patch became layout-tolerant and investigate remaining WASM mesher test exit
+# Trigger: validate VHIE main with portable WebSocket++ header patch and filesystem-safe WASM mesher PNG fixture
 
   native-server:
     name: Native authoritative server build
