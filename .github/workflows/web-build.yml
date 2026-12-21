@@ -605,3 +605,5 @@ jobs:
 # Validate restored original error panel with native error forwarding.
 
 # Revalidate after removing the obsolete per-face UV lookup table.
+
+# Validate corrected east/west texture tangent bases.
