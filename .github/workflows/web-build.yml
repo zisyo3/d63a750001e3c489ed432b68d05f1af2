@@ -611,3 +611,5 @@ jobs:
 # Validate east/west UV orientation assertions.
 
 # Recheck mob wall-collision response.
+
+# Trigger shared Jolt Physics backend on WebAssembly.
