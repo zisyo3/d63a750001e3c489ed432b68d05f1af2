@@ -573,3 +573,4 @@ jobs:
 
 # Trigger: isolate the failing WebAssembly mob-definition test stage after commit 825e415f13331cf3ef566ae819f756e132018c15
 # Trigger: validate corrected greedy face winding and tangent-frame UV basis 5f536837a0dd6d0d4281fed3199454bea2f6c690
+# Trigger: validate face-plane AO samples and slab exposed-area assertion 562bb33b77f09778cf45d6cb2ff9487f23ea3dfc
