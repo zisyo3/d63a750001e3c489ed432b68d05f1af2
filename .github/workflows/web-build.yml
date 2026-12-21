@@ -1,3 +1,4 @@
+# Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
 # Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
 # Fresh validation: test-branch mesher fixtures and main-branch WebSocket++ logger compatibility.
 # Trigger validation of VHIE main after Jolt 5.7 and Emscripten port fixes.
