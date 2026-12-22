@@ -595,8 +595,6 @@ jobs:
           xmake -y vist_multiplayer_tests
           xmake run vist_network_tests
           xmake run vist_multiplayer_tests
-          cd bot-api
-          npm test
 
 # Trigger: build the fully merged VHIE main branch after test-to-main merge.
 
@@ -674,3 +672,23 @@ jobs:
 # Trigger: validate VHIE test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
 
 # Trigger: validate VHIE test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
+
+  bot-api-tests:
+    name: JavaScript Bot API tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out VHIE source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/vhie
+          ref: ${{ github.event.inputs.ref || 'test' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+
+      - name: Run Bot API unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          cd bot-api
+          npm test
