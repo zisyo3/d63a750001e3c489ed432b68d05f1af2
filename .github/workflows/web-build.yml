@@ -704,3 +704,4 @@ jobs:
 # Trigger: verify server welcome transport metadata and matching native smoke assertions.
 
 # Trigger: verify welcome packet traffic budgets, Bot API serverInfo, and shared server constants.
+# Re-run against VHIE main after fixing the previous native and wasm compile failures.
