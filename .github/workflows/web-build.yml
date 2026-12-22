@@ -1,3 +1,4 @@
+# VHIE network hardening verification: connection guard and yaw/pitch replication.
 # Verify the Emscripten console is full-width directly below the canvas.
 # Validate browser-side runtime diagnostics: JS errors, rejected promises, WebGL context loss, and Emscripten aborts.
 # Validate VHIE rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
