@@ -657,3 +657,4 @@ jobs:
 
 # Trigger: verify EM_ASM browser diagnostics compile after removing the preprocessor-breaking object literal.
 # Trigger: verify Lua gsub replacement handling for embedded console CSS.
+# Trigger: verify Lua HTML post-processing does not treat CSS percent signs as gsub replacement tokens.
