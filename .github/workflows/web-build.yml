@@ -2,6 +2,7 @@
 # Validate browser-side runtime diagnostics: JS errors, rejected promises, WebGL context loss, and Emscripten aborts.
 # Validate VHIE rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
 # Validate test-branch mob partial paths and admissible A* heuristic.
+# Compile runtime MOB control API: spawn/despawn, target, damage/heal, teleport, and state query.
 # Validate the real native server target, WebSocket++ transport, and shared look sequence.
 # Use WebSocket++'s patched Boost.Asio compatibility path for strict C++20 compilers.
 # Verify modern io_context/address APIs and versioned look packet support.
