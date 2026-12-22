@@ -698,3 +698,5 @@ jobs:
 # Trigger: verify EM_ASM fix, biome/mob test fixtures, 32-client limit, heartbeat timeout, and outbound sequence smoke.
 
 # Trigger: verify second EM_ASM_INT fix and 64 KiB + 1 WebSocket rejection smoke.
+
+# Trigger: verify the missing C++ int declaration fix in the Web client.
