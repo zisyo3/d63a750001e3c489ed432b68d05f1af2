@@ -696,3 +696,5 @@ jobs:
 # Trigger: verify browser WebSocket Bot API connector, malformed packet close code, and heartbeat smoke assertions.
 
 # Trigger: verify EM_ASM fix, biome/mob test fixtures, 32-client limit, heartbeat timeout, and outbound sequence smoke.
+
+# Trigger: verify second EM_ASM_INT fix and 64 KiB + 1 WebSocket rejection smoke.
