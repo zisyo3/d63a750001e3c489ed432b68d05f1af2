@@ -672,3 +672,5 @@ jobs:
 # Trigger inventory swap wiring and keyboard dash fix
 
 # Trigger: validate VHIE test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
+
+# Trigger: validate VHIE test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
