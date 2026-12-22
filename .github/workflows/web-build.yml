@@ -670,3 +670,5 @@ jobs:
 # Validate Jolt greedy cuboid collision merging for WebAssembly memory usage.
 # Trigger VHIE std wildlife mob definitions build
 # Trigger inventory swap wiring and keyboard dash fix
+
+# Trigger: validate VHIE test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
