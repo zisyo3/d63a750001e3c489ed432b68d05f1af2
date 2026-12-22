@@ -692,3 +692,5 @@ jobs:
           npm --version
           cd bot-api
           npm test
+
+# Trigger: verify browser WebSocket Bot API connector, malformed packet close code, and heartbeat smoke assertions.
