@@ -668,3 +668,4 @@ jobs:
 # Trigger: verify corrected single viewport metadata and restored HUD console output.
 # Validate Jolt greedy cuboid collision merging for WebAssembly memory usage.
 # Trigger VHIE std wildlife mob definitions build
+# Trigger inventory swap wiring and keyboard dash fix
