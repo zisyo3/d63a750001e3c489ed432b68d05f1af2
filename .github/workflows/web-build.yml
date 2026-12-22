@@ -660,3 +660,5 @@ jobs:
 # Trigger: verify Lua HTML post-processing does not treat CSS percent signs as gsub replacement tokens.
 
 # Trigger: compile mob leader selectors, leader retaliation propagation, and companion target sharing.
+
+# Trigger: restore the original HUD log panel, forward stdout/stderr to it, and constrain the Web canvas viewport.
