@@ -656,3 +656,4 @@ jobs:
 # Trigger: validate VHIE test after the Jolt WebAssembly pthread ABI cache-key correction.
 
 # Trigger: verify EM_ASM browser diagnostics compile after removing the preprocessor-breaking object literal.
+# Trigger: verify Lua gsub replacement handling for embedded console CSS.
