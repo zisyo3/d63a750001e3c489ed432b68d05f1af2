@@ -662,3 +662,5 @@ jobs:
 # Trigger: compile mob leader selectors, leader retaliation propagation, and companion target sharing.
 
 # Trigger: restore the original HUD log panel, forward stdout/stderr to it, and constrain the Web canvas viewport.
+
+# Trigger: verify corrected single viewport metadata and restored HUD console output.
