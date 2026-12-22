@@ -702,3 +702,5 @@ jobs:
 # Trigger: verify the missing C++ int declaration fix in the Web client.
 
 # Trigger: verify server welcome transport metadata and matching native smoke assertions.
+
+# Trigger: verify welcome packet traffic budgets, Bot API serverInfo, and shared server constants.
