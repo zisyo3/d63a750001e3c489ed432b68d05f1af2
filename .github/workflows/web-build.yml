@@ -812,3 +812,5 @@ jobs:
 
 # Trigger: verify corrected voxolve.stone spawn initialization, batched world_snapshot delivery, player deltas, and stale-input timeout.
 # Trigger: validate 32-block batched initial world_snapshot packets, browser queue integration, protocol round-trip and 289-block native late-join smoke on Voxolve test.
+
+# Trigger: revalidate native server snapshot after switching spawn fixture to registered voxolve.stone ID; include batched block apply and world_snapshot protocol tests.
