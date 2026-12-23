@@ -734,3 +734,4 @@ jobs:
 # Trigger: rebuild Voxolve Web after aligning all standard Lua content scripts with the registered Voxolve global API.
 
 # Trigger: rebuild WebAssembly after fixing numeric peer IDs in the local multiplayer relay.
+# Trigger: validate Voxolve test-branch chunk frustum culling; source commit ef893f7cde3a5154d2352f6db97d8359c9659bc5
