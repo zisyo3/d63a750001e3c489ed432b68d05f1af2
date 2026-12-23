@@ -851,3 +851,5 @@ jobs:
 # Trigger: verify persisted revision bounds, autosave-after-SIGKILL, corrupt overlay rejection matrix, and negotiated snapshot/chat limits.
 
 # Trigger: recompile after promoting snapshot batch/base-block constants to server scope for welcome metadata.
+
+# Trigger: full rebuild after shared snapshot constants and fail-closed outbound batch handling fixes.
