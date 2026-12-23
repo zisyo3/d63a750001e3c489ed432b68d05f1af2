@@ -805,3 +805,5 @@ jobs:
 # Trigger: validate full/delta AOI replication and stale-input timeout; diagnose authoritative initial block snapshot delivery count on Voxolve test.
 
 # Trigger: compile deterministic block-edit limiter tests and batched remote world synchronization on Voxolve test.
+
+# Trigger: final native socket smoke for per-client AOI deltas, stale movement timeout and spawn-world delivery diagnostics.
