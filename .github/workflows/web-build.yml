@@ -856,3 +856,5 @@ jobs:
 # Trigger: full rebuild after shared snapshot constants and fail-closed outbound batch handling fixes.
 
 # Trigger: rerun native smoke after separating the first full-AOI state snapshot from the later input delta assertion.
+
+# Diagnose exact native server smoke stage after the inventory replication update.
