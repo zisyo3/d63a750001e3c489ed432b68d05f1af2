@@ -755,3 +755,5 @@ jobs:
 # Trigger: enable native-server compiler build cache and explicit parallel builds.
 
 # Trigger: share the pinned Emscripten SDK cache across jobs, preserve Filament cache across script edits, and make push builds release-fast by default.
+
+# Trigger: validate aggressive build-cache sharing, release-default diagnostics, and Filament source-cache fast path after vhie/test 9411eb5f81f396479423fbd1c67b1eddc7503b7f.
