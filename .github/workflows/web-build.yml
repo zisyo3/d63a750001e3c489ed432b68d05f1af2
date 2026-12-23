@@ -866,3 +866,5 @@ jobs:
 # Trigger: validate buffered 100 ms remote-player interpolation for 20 Hz multiplayer snapshots; VHIE test 58c078a2074107bde9b147b345227711d90abb98.
 
 # Trigger: validate bounded server-authoritative chunk generation and ordered chunk_data batches on test.
+
+# 2026-12-24: validate 28-message protocol registry compile fix on test.
