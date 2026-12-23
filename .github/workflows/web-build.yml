@@ -576,8 +576,8 @@ jobs:
         run: |
           set -euo pipefail
           xmake f -c -y -m release --with_client=n --with_web_frontend=n
-          xmake -y vist_server
-          server_binary="$(find . -type f -name vist_server -not -path './.git/*' -print -quit)"
+          xmake -y vhie_server
+          server_binary="$(find . -type f -name vhie_server -not -path './.git/*' -print -quit)"
           test -n "$server_binary"
           test -x "$server_binary"
           echo "Built authoritative server: $server_binary"
@@ -725,3 +725,5 @@ jobs:
 
 # Trigger: verify pristine empty chunk eviction acknowledgement fix.
 # Trigger: repair malformed generated viewport meta tag in Web HTML shell.
+
+# Trigger: validate browser-tab block mining and placement replication from VHIE main.
