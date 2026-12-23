@@ -831,3 +831,5 @@ jobs:
 # Trigger: verify idempotent air removals, combined late-join overlay batches, chat replay/rate limiting, and server reach validation.
 
 # Trigger: re-run native and WASM validation after block removal handling and strict metadata/coordinate smoke coverage.
+
+# Trigger: verify persistent edit-overlay load/save, graceful SIGTERM shutdown, restart replay, corrupt-file rejection, and integrated network smoke.
