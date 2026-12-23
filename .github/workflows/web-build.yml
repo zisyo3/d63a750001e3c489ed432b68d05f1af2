@@ -1,8 +1,8 @@
-# Validate VHIE browser main-thread stack sizing for Jolt initial voxel collision synchronization.
-# VHIE network hardening verification: connection guard and yaw/pitch replication.
+# Validate Voxolve browser main-thread stack sizing for Jolt initial voxel collision synchronization.
+# Voxolve network hardening verification: connection guard and yaw/pitch replication.
 # Verify the Emscripten console is full-width directly below the canvas.
 # Validate browser-side runtime diagnostics: JS errors, rejected promises, WebGL context loss, and Emscripten aborts.
-# Validate VHIE rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
+# Validate Voxolve rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
 # Validate test-branch mob partial paths and admissible A* heuristic.
 # Compile runtime MOB control API: spawn/despawn, target, damage/heal, teleport, and state query.
 # Re-run after final target-job invalidation and ScriptRuntime pointer-lifetime fixes.
@@ -13,12 +13,12 @@
 # Smoke-test the authoritative server's real socket bind and event loop.
 # Validate EM_ASM object literal parsing in main logger.cpp.
 # Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
-# Validate WebGL SharedArrayBuffer compatibility after the VHIE test-branch fix.
+# Validate WebGL SharedArrayBuffer compatibility after the Voxolve test-branch fix.
 # Fresh validation: test-branch mesher fixtures and main-branch WebSocket++ logger compatibility.
-# Trigger validation of VHIE main after Jolt 5.7 and Emscripten port fixes.
+# Trigger validation of Voxolve main after Jolt 5.7 and Emscripten port fixes.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
-run-name: "VHIE WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
+run-name: "Voxolve WebAssembly build (ref: ${{ github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
 
 on:
   push:
@@ -115,7 +115,7 @@ jobs:
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
           # Jolt is configured by its upstream CMake package recipe, not by
-          # VHIE target flags. CMake reads these on its first configure.
+          # Voxolve target flags. CMake reads these on its first configure.
           export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
           export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
           emcc --version
@@ -127,43 +127,43 @@ jobs:
             --with_web_frontend=n
           # Xmake accepts one target per build invocation. Keep these separate;
           # the restored compiler cache makes the follow-up targets incremental.
-          xmake -j "$(nproc)" -v -D -y vist_wasm_core_smoke
-          xmake -j "$(nproc)" -v -D -y vist_multiplayer_tests
-          xmake -j "$(nproc)" -v -D -y vist_network_tests
+          xmake -j "$(nproc)" -v -D -y voxolve_wasm_core_smoke
+          xmake -j "$(nproc)" -v -D -y voxolve_multiplayer_tests
+          xmake -j "$(nproc)" -v -D -y voxolve_network_tests
           # The world suite creates eight concurrent readers; xmake configures
           # an eight-worker pthread pool specifically for this target. C++
           # exception handling uses native Wasm EH in both compilation and link.
           # The Xmake target comment uses Lua syntax; this workflow remains YAML-only.
           # World-system tests were updated for current world namespaces and Hotbar span API.
           # Temporary trace markers isolate a wasm runtime crash in the COW test path.
-          xmake -j "$(nproc)" -v -D -y vist_world_tests
-          xmake -j "$(nproc)" -v -D -y vist_mob_definition_tests
-          xmake -j "$(nproc)" -v -D -y vist_mesher_tests
+          xmake -j "$(nproc)" -v -D -y voxolve_world_tests
+          xmake -j "$(nproc)" -v -D -y voxolve_mob_definition_tests
+          xmake -j "$(nproc)" -v -D -y voxolve_mesher_tests
 
-          output_file="$(find . -type f -name vist_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          output_file="$(find . -type f -name voxolve_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
           output_dir="$(dirname "$output_file")"
-          wasm_file="$output_dir/vist_wasm_core_smoke.wasm"
+          wasm_file="$output_dir/voxolve_wasm_core_smoke.wasm"
           test -f "$wasm_file"
 
-          multiplayer_test_file="$(find . -type f -name vist_multiplayer_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          multiplayer_test_file="$(find . -type f -name voxolve_multiplayer_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$multiplayer_test_file"
-          multiplayer_test_wasm="$(dirname "$multiplayer_test_file")/vist_multiplayer_tests.wasm"
+          multiplayer_test_wasm="$(dirname "$multiplayer_test_file")/voxolve_multiplayer_tests.wasm"
           test -f "$multiplayer_test_wasm"
 
-          network_test_file="$(find . -type f -name vist_network_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          network_test_file="$(find . -type f -name voxolve_network_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$network_test_file"
-          network_test_wasm="$(dirname "$network_test_file")/vist_network_tests.wasm"
+          network_test_wasm="$(dirname "$network_test_file")/voxolve_network_tests.wasm"
           test -f "$network_test_wasm"
 
-          world_test_file="$(find . -type f -name vist_world_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          world_test_file="$(find . -type f -name voxolve_world_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$world_test_file"
-          world_test_wasm="$(dirname "$world_test_file")/vist_world_tests.wasm"
+          world_test_wasm="$(dirname "$world_test_file")/voxolve_world_tests.wasm"
           test -f "$world_test_wasm"
 
-          mob_test_file="$(find . -type f -name vist_mob_definition_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          mob_test_file="$(find . -type f -name voxolve_mob_definition_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$mob_test_file"
-          mob_test_wasm="$(dirname "$mob_test_file")/vist_mob_definition_tests.wasm"
+          mob_test_wasm="$(dirname "$mob_test_file")/voxolve_mob_definition_tests.wasm"
           test -f "$mob_test_wasm"
 
           mkdir -p dist/web-core
@@ -173,9 +173,9 @@ jobs:
           cp "$world_test_file" "$world_test_wasm" dist/web-core/
           cp "$mob_test_file" "$mob_test_wasm" dist/web-core/
 
-          mesher_test_file="$(find . -type f -name vist_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          mesher_test_file="$(find . -type f -name voxolve_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$mesher_test_file"
-          mesher_test_wasm="$(dirname "$mesher_test_file")/vist_mesher_tests.wasm"
+          mesher_test_wasm="$(dirname "$mesher_test_file")/voxolve_mesher_tests.wasm"
           test -f "$mesher_test_wasm"
           cp "$mesher_test_file" "$mesher_test_wasm" dist/web-core/
 
@@ -247,12 +247,12 @@ jobs:
 
           # Run every binary even if an earlier test fails, so one failure
           # cannot hide diagnostics from later systems.
-          run_wasm_test vist_wasm_core_smoke 60
-          run_wasm_test vist_multiplayer_tests 60
-          run_wasm_test vist_network_tests 60
-          run_wasm_test vist_world_tests 120
-          run_wasm_test vist_mob_definition_tests 120
-          run_wasm_test vist_mesher_tests 120
+          run_wasm_test voxolve_wasm_core_smoke 60
+          run_wasm_test voxolve_multiplayer_tests 60
+          run_wasm_test voxolve_network_tests 60
+          run_wasm_test voxolve_world_tests 120
+          run_wasm_test voxolve_mob_definition_tests 120
+          run_wasm_test voxolve_mesher_tests 120
           exit "$failed"
 
   filament-webgl:
@@ -263,7 +263,7 @@ jobs:
     timeout-minutes: 240
 
     steps:
-      - name: Check out VHIE source
+      - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/vhie
@@ -326,14 +326,14 @@ jobs:
           if-no-files-found: error
 
   web-client:
-    name: Build VHIE Web client
+    name: Build Voxolve Web client
     needs:
       - wasm-core
       - filament-webgl
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - name: Check out VHIE source
+      - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/vhie
@@ -399,7 +399,7 @@ jobs:
           build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
           project-path: .
 
-      # Validate the merged VHIE main branch.
+      # Validate the merged Voxolve main branch.
       - name: Build Web client
         shell: bash
         env:
@@ -432,20 +432,20 @@ jobs:
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
           # -D reports Xmake compiler-cache hit/miss statistics after the build.
-          xmake -j "$(nproc)" -v -D -y vist_web_client
+          xmake -j "$(nproc)" -v -D -y voxolve_web_client
 
-          html_file="$(find . -type f -name vist_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          html_file="$(find . -type f -name voxolve_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
           output_dir="$(dirname "$html_file")"
           mkdir -p dist/web
-          cp "$output_dir"/vist_web_client.* dist/web/
-          test -f dist/web/vist_web_client.html
-          test -f dist/web/vist_web_client.js
-          test -f dist/web/vist_web_client.wasm
-          test -f dist/web/vist_web_client.data
+          cp "$output_dir"/voxolve_web_client.* dist/web/
+          test -f dist/web/voxolve_web_client.html
+          test -f dist/web/voxolve_web_client.js
+          test -f dist/web/voxolve_web_client.wasm
+          test -f dist/web/voxolve_web_client.data
 
           # Cloudflare Pages entry point and cross-origin isolation headers.
-          cp dist/web/vist_web_client.html dist/web/index.html
+          cp dist/web/voxolve_web_client.html dist/web/index.html
           cat > dist/web/_headers <<'HEADERS'
           /*
             Cross-Origin-Opener-Policy: same-origin
@@ -458,9 +458,9 @@ jobs:
           set -euo pipefail
           test -f dist/web/index.html
           test -f dist/web/_headers
-          test -f dist/web/vist_web_client.js
-          test -f dist/web/vist_web_client.wasm
-          test -f dist/web/vist_web_client.data
+          test -f dist/web/voxolve_web_client.js
+          test -f dist/web/voxolve_web_client.wasm
+          test -f dist/web/voxolve_web_client.data
 
       - name: Upload browser client
         uses: actions/upload-artifact@v7.0.2
@@ -471,7 +471,7 @@ jobs:
           path: dist/web/
           if-no-files-found: error
 
-# Trigger: VHIE test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
+# Trigger: Voxolve test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
 
 # Trigger: fix Emscripten pthread pool linker argument f263c4e6a41727c4876250651888ac8a39d78bfd
 
@@ -508,20 +508,20 @@ jobs:
 
 # Trigger: validate heap-backed bulk snapshot input on the WASM test stack
 
-# Trigger VHIE terrain WASM stack-buffer fix validation
+# Trigger Voxolve terrain WASM stack-buffer fix validation
 
 # Trigger CI for the WebAssembly world-test stack fix.
 
 # Re-run CI for the hotbar quantity overflow fix.
-# Trigger VHIE main validation after increasing the WASM world-test stack.
+# Trigger Voxolve main validation after increasing the WASM world-test stack.
 
 # Validate isolated terrain palette lookups after main-repo test update.
 
-# Trigger VHIE WebAssembly world-test memory-growth validation.
+# Trigger Voxolve WebAssembly world-test memory-growth validation.
 
 # Trigger: ensure all compile jobs finish before running the test suite.
-# Validate VHIE raycast inclusive-boundary fix from main.
-# Rebuild with source-map DWARF enabled for every VHIE WebAssembly target.
+# Validate Voxolve raycast inclusive-boundary fix from main.
+# Rebuild with source-map DWARF enabled for every Voxolve WebAssembly target.
 # Also emit WebAssembly function names and an index-to-name symbol map.
 
 # Trigger: validate unlit material texture-parameter guard c51633a2e610665fc03cdaade7092632ddcdec64
@@ -549,14 +549,14 @@ jobs:
 
 # Trigger: validate EM_ASM keyboard movement map fix f757d200253fa21db9f1b534153dac1c60088d2a
 
-# Trigger: validate VHIE main with portable WebSocket++ header patch and filesystem-safe WASM mesher PNG fixture
+# Trigger: validate Voxolve main with portable WebSocket++ header patch and filesystem-safe WASM mesher PNG fixture
 
   native-server:
     name: Native authoritative server build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Check out VHIE source
+      - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/vhie
@@ -576,8 +576,8 @@ jobs:
         run: |
           set -euo pipefail
           xmake f -c -y -m release --with_client=n --with_web_frontend=n
-          xmake -y vhie_server
-          server_binary="$(find . -type f -name vhie_server -not -path './.git/*' -print -quit)"
+          xmake -y voxolve_server
+          server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
           test -n "$server_binary"
           test -x "$server_binary"
           echo "Built authoritative server: $server_binary"
@@ -592,38 +592,38 @@ jobs:
           export LD_LIBRARY_PATH="$(dirname "$tbb_proxy_library"):${LD_LIBRARY_PATH:-}"
           echo "Using oneTBB runtime libraries from: $(dirname "$tbb_proxy_library")"
           python3 scripts/server_smoke.py "$server_binary"
-          xmake -y vist_network_tests
-          xmake -y vist_multiplayer_tests
-          xmake run vist_network_tests
-          xmake run vist_multiplayer_tests
+          xmake -y voxolve_network_tests
+          xmake -y voxolve_multiplayer_tests
+          xmake run voxolve_network_tests
+          xmake run voxolve_multiplayer_tests
 
-# Trigger: build the fully merged VHIE main branch after test-to-main merge.
+# Trigger: build the fully merged Voxolve main branch after test-to-main merge.
 
 # Trigger: validate Web client after correcting --wasm_diagnostics to --web_diagnostics.
-# VHIE source fix validation: Web HUD receives Inventory; Lua C and final link use the Wasm SjLj runtime ABI.
+# Voxolve source fix validation: Web HUD receives Inventory; Lua C and final link use the Wasm SjLj runtime ABI.
 
 # Trigger: invalidate the stale cached Lua archive after verifying the main-branch SjLj compile flag.
 
-# Trigger: revalidate current VHIE main after the Lua WebAssembly package probe skip and v20 cache-key update.
+# Trigger: revalidate current Voxolve main after the Lua WebAssembly package probe skip and v20 cache-key update.
 
 # Trigger: validate WebAssembly world-test stack-size fix d5dfd7e287073a8e3d5412353a6b4116b3645737
 
-# Trigger: run WebAssembly stack validation on VHIE main after d5dfd7e287073a8e3d5412353a6b4116b3645737
+# Trigger: run WebAssembly stack validation on Voxolve main after d5dfd7e287073a8e3d5412353a6b4116b3645737
 
 # Trigger: isolate the failing WebAssembly mob-definition test stage after commit 825e415f13331cf3ef566ae819f756e132018c15
 # Trigger: validate corrected greedy face winding and tangent-frame UV basis 5f536837a0dd6d0d4281fed3199454bea2f6c690
 # Trigger: validate face-plane AO samples and slab exposed-area assertion 562bb33b77f09778cf45d6cb2ff9487f23ea3dfc
 # Trigger: validate mob WASM test pthread linkage acdbfd5bbca63b5e8cc92ca51de06bd39063260f
-# Trigger: validate VHIE test branch Jolt 5.7, face AO, slab coverage and WASM thread stack 18a737560e6dcd9cd2c4c66047ac713461c4ed5d
+# Trigger: validate Voxolve test branch Jolt 5.7, face AO, slab coverage and WASM thread stack 18a737560e6dcd9cd2c4c66047ac713461c4ed5d
 # Trigger: validate mob step support at the leading foot edge 560d280fc10e5b0c6012837940bb6d9c2514fe55
 # Trigger: clean WASM test rebuild for AO vertex-count assertion c931e43ae582bede05c31a1f5da27d60faa8c3ec
 # Trigger: refresh web-client build cache after test-branch mob movement changes 39da34b1237085f72c34d5d42d79b74efacd5cdb
 # Trigger: validate latest Mob ceiling collision regression test 6c25f9a281222da56e18f56304e91319498b8223
 
-# Trigger: build the fully merged VHIE main and compile-fixed mob tests cde53c3e3bbab14260e9ea5173675584fa728fa5
+# Trigger: build the fully merged Voxolve main and compile-fixed mob tests cde53c3e3bbab14260e9ea5173675584fa728fa5
 
-# Trigger: validate mob step-up upper/lower collision-face checks in VHIE main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
-# Trigger: validate mob step forward headroom checks in VHIE main 6f9aee201e9605e6a7a52ad2d709068312cf386d
+# Trigger: validate mob step-up upper/lower collision-face checks in Voxolve main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
+# Trigger: validate mob step forward headroom checks in Voxolve main 6f9aee201e9605e6a7a52ad2d709068312cf386d
 # Trigger corrected low-ceiling mob regression fixture validation.
 
 # Trigger diagnostics for the low-ceiling mob step regression.
@@ -634,7 +634,7 @@ jobs:
 
 # Rebuild after guarding PBR-only texture parameters on unlit materials.
 
-# Trigger: validate unified copyable Web runtime log panel from VHIE test.
+# Trigger: validate unified copyable Web runtime log panel from Voxolve test.
 # Validate restored original error panel with native error forwarding.
 
 # Revalidate after removing the obsolete per-face UV lookup table.
@@ -655,7 +655,7 @@ jobs:
 
 # Trigger: verify the Jolt pthread ABI fix and detailed Mob path-search failure reasons.
 
-# Trigger: validate VHIE test after the Jolt WebAssembly pthread ABI cache-key correction.
+# Trigger: validate Voxolve test after the Jolt WebAssembly pthread ABI cache-key correction.
 
 # Trigger: verify EM_ASM browser diagnostics compile after removing the preprocessor-breaking object literal.
 # Trigger: verify Lua gsub replacement handling for embedded console CSS.
@@ -667,18 +667,18 @@ jobs:
 
 # Trigger: verify corrected single viewport metadata and restored HUD console output.
 # Validate Jolt greedy cuboid collision merging for WebAssembly memory usage.
-# Trigger VHIE std wildlife mob definitions build
+# Trigger Voxolve std wildlife mob definitions build
 # Trigger inventory swap wiring and keyboard dash fix
 
-# Trigger: validate VHIE test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
+# Trigger: validate Voxolve test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
 
-# Trigger: validate VHIE test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
+# Trigger: validate Voxolve test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
 
   bot-api-tests:
     name: JavaScript Bot API tests
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out VHIE source
+      - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/vhie
@@ -705,7 +705,7 @@ jobs:
 # Trigger: verify server welcome transport metadata and matching native smoke assertions.
 
 # Trigger: verify welcome packet traffic budgets, Bot API serverInfo, and shared server constants.
-# Re-run against VHIE main after fixing the previous native and wasm compile failures.
+# Re-run against Voxolve main after fixing the previous native and wasm compile failures.
 
 # Trigger: verify server sequence handling and sequenced multiplayer test API fixes; 2026-12-23.
 # Rebuild trigger: multiplayer test two_pi fix 2026-12-23
@@ -715,9 +715,9 @@ jobs:
 # Trigger Web HUD coordinate and F6 debug overlay verification.
 
 # Trigger rebuild after chunk-streaming logger API fix.
-# VHIE main Jolt gravity regression rebuild 2026-12-23
+# Voxolve main Jolt gravity regression rebuild 2026-12-23
 
-# Rebuild VHIE main after world-store atomic-write compile fix.
+# Rebuild Voxolve main after world-store atomic-write compile fix.
 
 # Trigger: collect exact WASM player settle state after Actions #306 exit code 8.
 
@@ -726,4 +726,4 @@ jobs:
 # Trigger: verify pristine empty chunk eviction acknowledgement fix.
 # Trigger: repair malformed generated viewport meta tag in Web HTML shell.
 
-# Trigger: validate browser-tab block mining and placement replication from VHIE main.
+# Trigger: validate browser-tab block mining and placement replication from Voxolve main.
