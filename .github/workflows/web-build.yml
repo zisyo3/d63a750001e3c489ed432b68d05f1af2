@@ -801,3 +801,5 @@ jobs:
 # Trigger: validate per-player block-edit rate limiting and batched 64-block-per-frame client application on Voxolve test.
 
 # Trigger: validate per-connection input-timeout bookkeeping cleanup on Voxolve test after c5d545c5182ff1ebe6a31eab3b87d78ef9b78dc7
+
+# Trigger: validate full/delta AOI replication and stale-input timeout; diagnose authoritative initial block snapshot delivery count on Voxolve test.
