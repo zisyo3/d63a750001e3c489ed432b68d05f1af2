@@ -848,3 +848,5 @@ jobs:
 # Trigger: verify persistent overlay validation, periodic autosave survives SIGKILL, corrupt-file rejection matrix, and advertised snapshot budgets.
 
 # Trigger: verify persisted revision bounds, autosave-after-SIGKILL, corrupt overlay rejection matrix, and negotiated snapshot/chat limits.
+
+# Trigger: recompile after promoting snapshot batch/base-block constants to server scope for welcome metadata.
