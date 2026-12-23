@@ -860,3 +860,5 @@ jobs:
 # Diagnose exact native server smoke stage after the inventory replication update.
 
 # 2026-12-24: validate multiplayer join-stage diagnostics on test.
+
+# Verify packet-type diagnostics for the two-client replication timeout.
