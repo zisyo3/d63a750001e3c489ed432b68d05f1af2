@@ -1,3 +1,4 @@
+# Validate uncapped player admission, dynamic Web roster storage, and 101-client smoke coverage on Voxolve test.
 # Verify reconnect cleanup of stale pending block events on Voxolve test.
 # Validate the 100-player authoritative server spatial AOI grid and live 100-client load probe.
 # Validate server-relayed WebSocket block-change packets and WebAssembly client integration on Voxolve test.
