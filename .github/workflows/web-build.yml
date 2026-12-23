@@ -1,3 +1,4 @@
+# Validate VHIE browser main-thread stack sizing for Jolt initial voxel collision synchronization.
 # VHIE network hardening verification: connection guard and yaw/pitch replication.
 # Verify the Emscripten console is full-width directly below the canvas.
 # Validate browser-side runtime diagnostics: JS errors, rejected promises, WebGL context loss, and Emscripten aborts.
