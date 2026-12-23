@@ -777,3 +777,5 @@ jobs:
 # Validate WebAssembly WebSocket client input/look/chat integration against the authoritative server.
 
 # Trigger: validate bounded WebSocket block-edit snapshot replay for late joiners on Voxolve test.
+
+# Trigger: verify server-authoritative block edit range checks, world mutation, peer broadcast, and late-join replay on Voxolve test.
