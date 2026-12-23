@@ -797,3 +797,5 @@ jobs:
 # Trigger: validate per-player authoritative block-edit rate limiting and cursor-based WebAssembly snapshot queue on Voxolve test.
 
 # Trigger: verify Voxolve test idle-player retention, yaw interpolation, and 99-peer rendering f6054d7dd73368374d63ef96717ab4ab71d45193
+
+# Trigger: validate per-player block-edit rate limiting and batched 64-block-per-frame client application on Voxolve test.
