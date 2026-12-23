@@ -779,3 +779,5 @@ jobs:
 # Trigger: validate bounded WebSocket block-edit snapshot replay for late joiners on Voxolve test.
 
 # Trigger: verify server-authoritative block edit range checks, world mutation, peer broadcast, and late-join replay on Voxolve test.
+
+# Trigger: validate Voxolve test snapshot recipient lookup optimization 19ff34b83d0eb4a4809ffb186808018361edee86
