@@ -844,3 +844,5 @@ jobs:
 # Trigger: validate 101-client admission and unique spawn placement.
 
 # Trigger: verify snapshot ACK barrier and pre-ACK edit rejection.
+
+# Trigger: verify persistent overlay validation, periodic autosave survives SIGKILL, corrupt-file rejection matrix, and advertised snapshot budgets.
