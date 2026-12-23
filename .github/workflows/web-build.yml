@@ -842,3 +842,5 @@ jobs:
 # Trigger: verify authoritative world snapshot acknowledgement.
 
 # Trigger: validate 101-client admission and unique spawn placement.
+
+# Trigger: verify snapshot ACK barrier and pre-ACK edit rejection.
