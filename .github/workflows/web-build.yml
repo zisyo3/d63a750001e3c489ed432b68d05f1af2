@@ -846,3 +846,5 @@ jobs:
 # Trigger: verify snapshot ACK barrier and pre-ACK edit rejection.
 
 # Trigger: verify persistent overlay validation, periodic autosave survives SIGKILL, corrupt-file rejection matrix, and advertised snapshot budgets.
+
+# Trigger: verify persisted revision bounds, autosave-after-SIGKILL, corrupt overlay rejection matrix, and negotiated snapshot/chat limits.
