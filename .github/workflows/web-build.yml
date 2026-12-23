@@ -711,3 +711,5 @@ jobs:
 # Rebuild trigger: multiplayer test two_pi fix 2026-12-23
 # Rebuild trigger: mob diagnostics discovered_nodes fix 2026-12-23
 # Rebuild trigger: add half-stack transfer to GameFrameInput and GameSession 2026-12-23
+
+# Trigger Web HUD coordinate and F6 debug overlay verification.
