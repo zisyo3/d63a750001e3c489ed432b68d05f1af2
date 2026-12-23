@@ -839,3 +839,5 @@ jobs:
 # Trigger: compile and run native server persistence tests after validated edits.json load/save, signal shutdown, and runtime-data ignore.
 
 # Trigger: verify authoritative world snapshot acknowledgement.
+
+# Trigger: validate 101-client admission and unique spawn placement.
