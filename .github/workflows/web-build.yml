@@ -811,3 +811,4 @@ jobs:
 # Trigger: validate Voxolve test AOI spatial-grid hash index and deterministic player-delta ordering; VHIE commits 27b6f5820b8eb4aa656373b86c96e57825003a25, 3a9c20c278d307c53f92a6cbfda0d2f07cb45da7, fb5da016233a0b6939bff7d206708ca1ecdeabad.
 
 # Trigger: verify corrected voxolve.stone spawn initialization, batched world_snapshot delivery, player deltas, and stale-input timeout.
+# Trigger: validate 32-block batched initial world_snapshot packets, browser queue integration, protocol round-trip and 289-block native late-join smoke on Voxolve test.
