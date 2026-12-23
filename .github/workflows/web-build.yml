@@ -819,3 +819,5 @@ jobs:
 # Trigger: verify Web client EM_ASM object-literal parsing, registered spawn block ID, batched block apply, and world_snapshot protocol.
 
 # Trigger: verify monotonic world snapshot revision validation from vhie/test.
+
+# Trigger: validate strict world_snapshot revision monotonicity, coordinate bounds, duplicate-coordinate rejection and reconnect reset; VHIE test commit a2de229d396ac4a08d6479f3e598d093edfd50a2.
