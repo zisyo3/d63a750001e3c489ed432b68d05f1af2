@@ -858,3 +858,5 @@ jobs:
 # Trigger: rerun native smoke after separating the first full-AOI state snapshot from the later input delta assertion.
 
 # Diagnose exact native server smoke stage after the inventory replication update.
+
+# 2026-12-24: validate multiplayer join-stage diagnostics on test.
