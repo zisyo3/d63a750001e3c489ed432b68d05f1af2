@@ -868,3 +868,5 @@ jobs:
 # Trigger: validate bounded server-authoritative chunk generation and ordered chunk_data batches on test.
 
 # 2026-12-24: validate 28-message protocol registry compile fix on test.
+
+# Verify monotonic client packet sequence in two-client block removal smoke (sequence 4 after sequence 3).
