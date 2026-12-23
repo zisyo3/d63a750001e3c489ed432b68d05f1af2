@@ -1,3 +1,4 @@
+# Validate server-relayed WebSocket block-change packets and WebAssembly client integration on Voxolve test.
 # Validate RGBA8 alpha blending in PBR and unlit materials on Voxolve test.
 # Validate Voxolve browser main-thread stack sizing for Jolt initial voxel collision synchronization.
 # Voxolve network hardening verification: connection guard and yaw/pitch replication.
