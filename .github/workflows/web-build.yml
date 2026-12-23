@@ -707,3 +707,4 @@ jobs:
 # Re-run against VHIE main after fixing the previous native and wasm compile failures.
 
 # Trigger: verify server sequence handling and sequenced multiplayer test API fixes; 2026-12-23.
+# Rebuild trigger: multiplayer test two_pi fix 2026-12-23
