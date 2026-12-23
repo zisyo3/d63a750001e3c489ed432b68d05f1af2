@@ -853,3 +853,5 @@ jobs:
 # Trigger: recompile after promoting snapshot batch/base-block constants to server scope for welcome metadata.
 
 # Trigger: full rebuild after shared snapshot constants and fail-closed outbound batch handling fixes.
+
+# Trigger: rerun native smoke after separating the first full-AOI state snapshot from the later input delta assertion.
