@@ -709,3 +709,4 @@ jobs:
 # Trigger: verify server sequence handling and sequenced multiplayer test API fixes; 2026-12-23.
 # Rebuild trigger: multiplayer test two_pi fix 2026-12-23
 # Rebuild trigger: mob diagnostics discovered_nodes fix 2026-12-23
+# Rebuild trigger: fix inventory EM_ASM parsing and half-stack assertion 2026-12-23
