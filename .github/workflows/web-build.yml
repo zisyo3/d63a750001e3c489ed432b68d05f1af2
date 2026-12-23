@@ -787,3 +787,5 @@ jobs:
 # Trigger: verify initial authoritative loaded-world block delivery and spawn-platform join synchronization on Voxolve test.
 
 # Trigger: validate 99 remote-player Web transfer/render capacity on Voxolve test e7b763e3624cd33ec7f7d6ee2f11db0eb1e25948 and 97f21eab30818a29394b7366ed700c90e6e6a475
+
+# Trigger: verify full 289-block spawn snapshot delivery and 1024-entry client world-update queue.
