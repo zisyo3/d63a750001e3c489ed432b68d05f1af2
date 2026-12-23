@@ -1,0 +1,57 @@
+name: Deploy Cloudflare Global Game Server
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or tag in zisyo3/vhie to deploy"
+        required: true
+        default: "main"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Cloudflare Free Worker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/vhie
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.VHIE_REPO_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build and validate Worker without deploying
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
+
+  deploy:
+    name: Deploy Cloudflare Free Durable Object
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/vhie
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.VHIE_REPO_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy when Cloudflare credentials are configured
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: npx --yes wrangler@4 deploy --config wrangler.free.toml
