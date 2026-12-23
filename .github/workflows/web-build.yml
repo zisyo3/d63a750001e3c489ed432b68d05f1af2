@@ -829,3 +829,5 @@ jobs:
 # Trigger: verify chat-history replay, atomic combined world snapshots with air overrides, and full late-join batch integrity checks.
 
 # Trigger: verify idempotent air removals, combined late-join overlay batches, chat replay/rate limiting, and server reach validation.
+
+# Trigger: re-run native and WASM validation after block removal handling and strict metadata/coordinate smoke coverage.
