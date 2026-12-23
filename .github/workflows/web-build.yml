@@ -570,6 +570,8 @@ jobs:
           xmake-version: "2.9.8"
           package-cache: true
           package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
+          build-cache: true
+          build-cache-key: native-server-linux-xmake-2.9.8-release-websocketpp-jolt-5.7.0-v2
           project-path: .
 
       - name: Build dedicated server and networking tests
@@ -577,7 +579,7 @@ jobs:
         run: |
           set -euo pipefail
           xmake f -c -y -m release --with_client=n --with_web_frontend=n
-          xmake -y voxolve_server
+          xmake -j "$(nproc)" -y voxolve_server
           server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
           test -n "$server_binary"
           test -x "$server_binary"
@@ -593,8 +595,8 @@ jobs:
           export LD_LIBRARY_PATH="$(dirname "$tbb_proxy_library"):${LD_LIBRARY_PATH:-}"
           echo "Using oneTBB runtime libraries from: $(dirname "$tbb_proxy_library")"
           python3 scripts/server_smoke.py "$server_binary"
-          xmake -y voxolve_network_tests
-          xmake -y voxolve_multiplayer_tests
+          xmake -j "$(nproc)" -y voxolve_network_tests
+          xmake -j "$(nproc)" -y voxolve_multiplayer_tests
           xmake run voxolve_network_tests
           xmake run voxolve_multiplayer_tests
 
@@ -735,3 +737,5 @@ jobs:
 
 # Trigger: rebuild WebAssembly after fixing numeric peer IDs in the local multiplayer relay.
 # Trigger: validate Voxolve test-branch chunk frustum culling; source commit ef893f7cde3a5154d2352f6db97d8359c9659bc5
+
+# Trigger: enable native-server compiler build cache and explicit parallel builds.
