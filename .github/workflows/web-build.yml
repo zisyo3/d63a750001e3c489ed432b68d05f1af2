@@ -768,3 +768,5 @@ jobs:
 # Trigger: final culling cache cleanup; renderer commit 06daec204f7b6d72e75487ebdf8d34b3dec51855
 
 # Trigger: rebuild test branch after syncing the DroppedItem declaration and Inventory assignment fixes.
+
+# Trigger: validate in-game BroadcastChannel chat overlay and per-peer relay cooldown from VHIE test.
