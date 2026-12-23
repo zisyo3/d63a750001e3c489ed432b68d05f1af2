@@ -793,3 +793,5 @@ jobs:
 # Trigger: validate per-connection full/delta AOI snapshots, client-side merge/removal, and 100-client load probe on Voxolve test.
 
 # Trigger: validate idle-peer retention and shortest-path yaw interpolation after VHIE test f6054d7dd73368374d63ef96717ab4ab71d45193
+
+# Trigger: validate per-player authoritative block-edit rate limiting and cursor-based WebAssembly snapshot queue on Voxolve test.
