@@ -718,3 +718,5 @@ jobs:
 # VHIE main Jolt gravity regression rebuild 2026-12-23
 
 # Rebuild VHIE main after world-store atomic-write compile fix.
+
+# Trigger: collect exact WASM player settle state after Actions #306 exit code 8.
