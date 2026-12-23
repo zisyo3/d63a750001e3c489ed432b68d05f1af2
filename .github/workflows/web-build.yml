@@ -785,3 +785,5 @@ jobs:
 # Trigger: validate browser reconnect recovery when the bounded authoritative block-update queue overflows.
 
 # Trigger: verify initial authoritative loaded-world block delivery and spawn-platform join synchronization on Voxolve test.
+
+# Trigger: validate 99 remote-player Web transfer/render capacity on Voxolve test e7b763e3624cd33ec7f7d6ee2f11db0eb1e25948 and 97f21eab30818a29394b7366ed700c90e6e6a475
