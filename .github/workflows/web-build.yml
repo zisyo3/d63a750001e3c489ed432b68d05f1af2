@@ -815,3 +815,5 @@ jobs:
 
 # Trigger: revalidate native server snapshot after switching spawn fixture to registered voxolve.stone ID; include batched block apply and world_snapshot protocol tests.
 # Multiplayer client snapshot-batch validation trigger: contiguous indices, strict block schema, final-batch gate.
+
+# Trigger: verify Web client EM_ASM object-literal parsing, registered spawn block ID, batched block apply, and world_snapshot protocol.
