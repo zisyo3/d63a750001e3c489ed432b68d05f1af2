@@ -19,7 +19,7 @@
 # Trigger validation of Voxolve main after Jolt 5.7 and Emscripten port fixes.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
-run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'test' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }})"
+run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'test' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
 
 on:
   push:
@@ -82,9 +82,9 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ~/emsdk
-          key: emsdk-${{ runner.os }}-${{ runner.arch }}-wasm-core-7.0.3
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
           restore-keys: |
-            emsdk-${{ runner.os }}-${{ runner.arch }}-wasm-core-
+            emsdk-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Install or reuse Emscripten SDK
         shell: bash
@@ -272,19 +272,29 @@ jobs:
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
+        shell: bash
         run: |
-          sudo apt-get update
-          # Native host tools are downloaded from the matching official SDK;
-          # only the WebAssembly target is compiled in this job.
-          sudo apt-get install --yes cmake curl git ninja-build python3
+          set -euo pipefail
+          missing=()
+          for command_name in cmake curl git ninja python3 ldd nproc getconf; do
+            if ! command -v "$command_name" >/dev/null 2>&1; then
+              missing+=("$command_name")
+            fi
+          done
+          if (( ${#missing[@]} > 0 )); then
+            sudo apt-get update
+            sudo apt-get install --yes cmake curl git ninja-build python3
+          else
+            echo "Required Filament build tools are already installed; skipping APT."
+          fi
 
       - name: Restore Emscripten SDK cache
         uses: actions/cache@v6.1.0
         with:
           path: ~/emsdk
-          key: emsdk-${{ runner.os }}-${{ runner.arch }}-filament-7.0.3
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
           restore-keys: |
-            emsdk-${{ runner.os }}-${{ runner.arch }}-filament-
+            emsdk-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Install or reuse Emscripten SDK
         shell: bash
@@ -305,7 +315,7 @@ jobs:
           path: |
             .deps/filament/v1.82.0
             .deps/filament/source-v1.82.0-web
-          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-${{ hashFiles('scripts/download-filament.sh') }}
+          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-pthreads-atomics-v1-filament-source-build-v1
           restore-keys: |
             filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-
 
@@ -373,9 +383,9 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ~/emsdk
-          key: emsdk-${{ runner.os }}-${{ runner.arch }}-web-client-7.0.3
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
           restore-keys: |
-            emsdk-${{ runner.os }}-${{ runner.arch }}-web-client-
+            emsdk-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Install or reuse Emscripten SDK
         shell: bash
@@ -404,7 +414,7 @@ jobs:
       - name: Build Web client
         shell: bash
         env:
-          DEBUG_ON: ${{ github.event_name != 'workflow_dispatch' || inputs.debug_on }}
+          DEBUG_ON: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on }}
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
@@ -422,8 +432,12 @@ jobs:
             echo "WebAssembly diagnostics: OFF"
             diagnostics_args+=(--web_diagnostics=n)
           fi
-          # Always emit the Wasm name section, independent of diagnostics mode.
-          diagnostics_args+=(--web_symbols=y)
+          # Keep normal push builds lean. Opt-in diagnostic builds retain symbols.
+          if [[ "$DEBUG_ON" == "true" ]]; then
+            diagnostics_args+=(--web_symbols=y)
+          else
+            diagnostics_args+=(--web_symbols=n)
+          fi
 
           xmake f -c -y -p wasm -a wasm32 -m release \
             --wasm_core=y \
@@ -739,3 +753,5 @@ jobs:
 # Trigger: validate Voxolve test-branch chunk frustum culling; source commit ef893f7cde3a5154d2352f6db97d8359c9659bc5
 
 # Trigger: enable native-server compiler build cache and explicit parallel builds.
+
+# Trigger: share the pinned Emscripten SDK cache across jobs, preserve Filament cache across script edits, and make push builds release-fast by default.
