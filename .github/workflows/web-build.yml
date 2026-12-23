@@ -760,3 +760,4 @@ jobs:
 # Trigger: validate cached AABB frustum culling; renderer commit 88342014b3ec77110b69950f7b5a4af656ce5602
 
 # Trigger: verify cached per-camera frustum terms in Voxolve test chunk culling 23a0de3d8be71b3db9ab298112989810800fb06f
+# Trigger: final culling cache cleanup; renderer commit 06daec204f7b6d72e75487ebdf8d34b3dec51855
