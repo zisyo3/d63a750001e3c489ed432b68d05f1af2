@@ -870,3 +870,5 @@ jobs:
 # 2026-12-24: validate 28-message protocol registry compile fix on test.
 
 # Verify monotonic client packet sequence in two-client block removal smoke (sequence 4 after sequence 3).
+
+# Trigger: verify stale inventory revision rejection and authoritative snapshot refresh on Voxolve test; commits ed9a4bc/e87cb2a/98322d9.
