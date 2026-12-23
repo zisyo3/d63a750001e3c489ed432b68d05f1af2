@@ -729,3 +729,5 @@ jobs:
 # Trigger: validate browser-tab block mining and placement replication from Voxolve main.
 
 # Trigger: verify VHIE main Web client EM_ASM block-change array-to-heap fix e63c3974cde0ca09361ddbdb805c729020aa2232
+
+# Trigger: rebuild Voxolve Web after aligning all standard Lua content scripts with the registered Voxolve global API.
