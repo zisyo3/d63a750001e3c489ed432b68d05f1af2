@@ -720,3 +720,5 @@ jobs:
 # Rebuild VHIE main after world-store atomic-write compile fix.
 
 # Trigger: collect exact WASM player settle state after Actions #306 exit code 8.
+
+# Trigger: verify the corrected portable WebAssembly physics backend selection.
