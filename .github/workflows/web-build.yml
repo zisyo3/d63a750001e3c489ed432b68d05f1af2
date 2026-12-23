@@ -835,3 +835,5 @@ jobs:
 # Trigger: verify persistent edit-overlay load/save, graceful SIGTERM shutdown, restart replay, corrupt-file rejection, and integrated network smoke.
 
 # Trigger: verify 100-player distinct spawn allocation and smoke assertions.
+
+# Trigger: compile and run native server persistence tests after validated edits.json load/save, signal shutdown, and runtime-data ignore.
