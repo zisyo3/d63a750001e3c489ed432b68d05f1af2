@@ -715,3 +715,4 @@ jobs:
 # Trigger Web HUD coordinate and F6 debug overlay verification.
 
 # Trigger rebuild after chunk-streaming logger API fix.
+# VHIE main Jolt gravity regression rebuild 2026-12-23
