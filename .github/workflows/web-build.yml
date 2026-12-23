@@ -758,3 +758,5 @@ jobs:
 
 # Trigger: validate aggressive build-cache sharing, release-default diagnostics, and Filament source-cache fast path after vhie/test 9411eb5f81f396479423fbd1c67b1eddc7503b7f.
 # Trigger: validate cached AABB frustum culling; renderer commit 88342014b3ec77110b69950f7b5a4af656ce5602
+
+# Trigger: verify cached per-camera frustum terms in Voxolve test chunk culling 23a0de3d8be71b3db9ab298112989810800fb06f
