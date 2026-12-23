@@ -454,10 +454,15 @@ jobs:
           output_dir="$(dirname "$html_file")"
           mkdir -p dist/web
           cp "$output_dir"/voxolve_web_client.* dist/web/
+          # Include the same-origin multiplayer diagnostic page in the downloadable web-client ZIP.
+          mkdir -p dist/web/tools
+          cp tools/multiplayer-local.html dist/web/tools/multiplayer-local.html
+          test -f dist/web/tools/multiplayer-local.html
           test -f dist/web/voxolve_web_client.html
           test -f dist/web/voxolve_web_client.js
           test -f dist/web/voxolve_web_client.wasm
           test -f dist/web/voxolve_web_client.data
+          test -f dist/web/tools/multiplayer-local.html
 
           # Cloudflare Pages entry point and cross-origin isolation headers.
           cp dist/web/voxolve_web_client.html dist/web/index.html
