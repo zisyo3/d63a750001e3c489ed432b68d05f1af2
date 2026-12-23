@@ -775,3 +775,5 @@ jobs:
 # Trigger: validate in-game BroadcastChannel chat overlay and per-peer relay cooldown from VHIE test.
 
 # Validate WebAssembly WebSocket client input/look/chat integration against the authoritative server.
+
+# Trigger: validate bounded WebSocket block-edit snapshot replay for late joiners on Voxolve test.
