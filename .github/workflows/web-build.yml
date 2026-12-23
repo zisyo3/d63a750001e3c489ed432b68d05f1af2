@@ -825,3 +825,5 @@ jobs:
 # Trigger: validate combined base+overlay world_snapshot batches, explicit air overrides, chat history replay, and batched GameSession world application.
 
 # Trigger: validate integrated network cycle including snapshot overlay replay, explicit removals, bounded chat history, and chat/block rate limits.
+
+# Trigger: verify chat-history replay, atomic combined world snapshots with air overrides, and full late-join batch integrity checks.
