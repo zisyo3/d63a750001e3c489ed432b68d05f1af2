@@ -817,3 +817,5 @@ jobs:
 # Multiplayer client snapshot-batch validation trigger: contiguous indices, strict block schema, final-batch gate.
 
 # Trigger: verify Web client EM_ASM object-literal parsing, registered spawn block ID, batched block apply, and world_snapshot protocol.
+
+# Trigger: verify monotonic world snapshot revision validation from vhie/test.
