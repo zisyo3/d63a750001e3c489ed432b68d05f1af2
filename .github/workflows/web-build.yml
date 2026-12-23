@@ -795,3 +795,5 @@ jobs:
 # Trigger: validate idle-peer retention and shortest-path yaw interpolation after VHIE test f6054d7dd73368374d63ef96717ab4ab71d45193
 
 # Trigger: validate per-player authoritative block-edit rate limiting and cursor-based WebAssembly snapshot queue on Voxolve test.
+
+# Trigger: verify Voxolve test idle-player retention, yaw interpolation, and 99-peer rendering f6054d7dd73368374d63ef96717ab4ab71d45193
