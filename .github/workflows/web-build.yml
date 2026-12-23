@@ -821,3 +821,5 @@ jobs:
 # Trigger: verify monotonic world snapshot revision validation from vhie/test.
 
 # Trigger: validate strict world_snapshot revision monotonicity, coordinate bounds, duplicate-coordinate rejection and reconnect reset; VHIE test commit a2de229d396ac4a08d6479f3e598d093edfd50a2.
+
+# Trigger: validate combined base+overlay world_snapshot batches, explicit air overrides, chat history replay, and batched GameSession world application.
