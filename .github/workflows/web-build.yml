@@ -939,3 +939,5 @@ jobs:
 # Rebuild after removing voxel face/AO darkening.
 
 # Rebuild after RmlUi shared settings, Web backend, preset defaults, and exposure fix.
+
+# Rebuild after calibrating voxel material emission to Filament's camera exposure.
