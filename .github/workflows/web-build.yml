@@ -1,4 +1,4 @@
-# Verify tablet touch controls, responsive Web HUD, WebAssembly build, and multiplayer sync after Voxolve Main updates.
+# Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
 # Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
 # Validate PvE and PvP smoke with AI damage overlapping the same authoritative player health.
 # Validate final PvE snapshot schema, health feedback, moving-target attack, and multi-client synchronization.
