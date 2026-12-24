@@ -27,7 +27,7 @@ jobs:
   temporary-server:
     name: Build, publish endpoint, and host temporarily
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Validate inputs
         id: inputs
