@@ -88,6 +88,7 @@ jobs:
           echo "Native source commit: $(cat native-server/source-commit.txt)"
           file native-server/voxolve_server
           cat native-server/ldd.txt
+          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/native-server/lib:${ LD_LIBRARY_PATH:-}"
           if ldd native-server/voxolve_server | grep -q "not found"; then
             echo "::error::Downloaded server has unresolved shared-library dependencies"
             exit 1
