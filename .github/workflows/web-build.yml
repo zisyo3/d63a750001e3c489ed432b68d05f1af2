@@ -1,4 +1,4 @@
-# Trigger: validate nested MOD custom parameter arrays/objects and item-definition tests at Voxolve main 86bedf204f97d88f6cda91d86e3dc4f79db0a6a9.
+# Trigger: validate recursive MOD parameter tables and boundary tests at Voxolve main 3e3ddde9218290463b02a8eadbea794680fecab5.
 # Trigger: compile and execute the dedicated item-definition suite covering MOD custom parameters.
 # Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
 # Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
