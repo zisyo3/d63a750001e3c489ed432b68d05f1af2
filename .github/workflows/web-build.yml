@@ -1,3 +1,4 @@
+# Trigger: Xmake 3.0.7 adds package schemes (add_schemes); Xmake 2.9.8 cannot load current LLVM recipe.
 # Trigger: validate Voxolve main fix for invalid set_allowedplats call in RmlUi package recipe (2ffec171a3245c886e25c981a3e3a18af799a9fe).
 # Trigger: include final sea-level-aware terrain and biome cache identity correction; Voxolve main 33742b3bb0ecd8fb106a2cc6f7fb97714de74ab6.
 # Trigger: verify project-local RmlUi 6.3 repository resolution for WebAssembly after Voxolve main a9552cc9a702ce92ad4bbc20694fc71eb0c65fb6.
@@ -122,11 +123,11 @@ jobs:
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
-          xmake-version: "2.9.8"
+          xmake-version: "3.0.7"
           package-cache: true
           package-cache-key: wasm-core-wasm-eh-jolt-pthread-abi-v4-jolt-wasm
           build-cache: true
-          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-2.9.8-wasm-eh-jolt-v7-pool-and-test-fix
+          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-3.0.7-wasm-eh-jolt-v7-pool-and-test-fix
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
@@ -423,11 +424,11 @@ jobs:
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
-          xmake-version: "2.9.8"
+          xmake-version: "3.0.7"
           package-cache: true
           package-cache-key: web-client-full-pthread-abi-v21-jolt-pthread-abi-lua-sjlj-png-ports
           build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-2.9.8-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-3.0.7-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
           project-path: .
 
       # Validate the merged Voxolve main branch.
@@ -607,11 +608,11 @@ jobs:
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
-          xmake-version: "2.9.8"
+          xmake-version: "3.0.7"
           package-cache: true
           package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
           build-cache: true
-          build-cache-key: native-server-linux-xmake-2.9.8-release-websocketpp-jolt-5.7.0-v2
+          build-cache-key: native-server-linux-xmake-3.0.7-release-websocketpp-jolt-5.7.0-v2
           project-path: .
 
       - name: Build dedicated server and networking tests
