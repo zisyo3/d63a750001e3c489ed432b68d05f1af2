@@ -1,4 +1,4 @@
-# Trigger: validate recursive MOD parameter APIs, bulk lookup, and boundary tests at Voxolve main a1e4e8f2ad582693cc14023fe861e81ecd4571fe.
+# Trigger: validate recursive custom parameters on items, blocks, mobs, liquids, and recipes at Voxolve main 76cad5fa91e5af8a2bf315316ba2069b452ddec6.
 # Trigger: compile and execute the dedicated item-definition suite covering MOD custom parameters.
 # Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
 # Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
@@ -635,6 +635,8 @@ jobs:
           xmake -j "$(nproc)" -y voxolve_multiplayer_tests
           xmake -j "$(nproc)" -y voxolve_item_definition_tests
           xmake run voxolve_item_definition_tests
+          xmake -j "$(nproc)" -y voxolve_liquid_api_tests
+          xmake run voxolve_liquid_api_tests
           xmake run voxolve_network_tests
           xmake run voxolve_multiplayer_tests
 
