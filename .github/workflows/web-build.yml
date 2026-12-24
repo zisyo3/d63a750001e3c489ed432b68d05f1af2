@@ -25,6 +25,7 @@
 # Verify server-authoritative inventory snapshot, actions, Bot API acceptance, and smoke coverage on Voxolve test.
 # Verify 3D chunk subscriptions, authoritative block inventory, and server recipe validation on Voxolve main.
 # Re-run two-client replication after preserving queued chat replay before inventory packet waits.
+# Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
 run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
