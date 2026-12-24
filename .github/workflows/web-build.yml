@@ -1,4 +1,4 @@
-# Trigger: validate custom parameters across items, blocks, mobs, liquids, recipes, biomes, and worldgen features at Voxolve main 5143f5e2d7576b2316868190ddaaf974af317ab4.
+# Trigger: rerun custom parameter Lua regression suite after preserving fractional numeric values and updating stale assertions; Voxolve main 1a9aea768331167be8aac31dff5b38d51843a585.
 # Trigger: compile and execute the dedicated item-definition suite covering MOD custom parameters.
 # Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
 # Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
