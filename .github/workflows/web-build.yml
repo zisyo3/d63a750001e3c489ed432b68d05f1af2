@@ -1081,3 +1081,5 @@ jobs:
 # Trigger: validate latest Voxolve Main progression and skill-tree gameplay core.
 
 # Trigger: compile and smoke-test current Voxolve Main after progression gameplay integration.
+
+# Trigger: rebuild latest Voxolve main after ambient block-lighting material adjustment.
