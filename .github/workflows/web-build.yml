@@ -1,3 +1,4 @@
+# Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
 # Validate PvE and PvP smoke with AI damage overlapping the same authoritative player health.
 # Validate final PvE snapshot schema, health feedback, moving-target attack, and multi-client synchronization.
 # Revalidate current PvE implementation, including server-tick mob snapshots and moving-target damage smoke.
