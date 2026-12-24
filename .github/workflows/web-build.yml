@@ -877,3 +877,5 @@ jobs:
 # Trigger: verify stale inventory revision rejection and authoritative snapshot refresh on Voxolve test; commits ed9a4bc/e87cb2a/98322d9.
 
 # Trigger: validate VHIE main after protocol-test brace and spawn snapshot fixes 370940a13b199fba88c29fe4371555d79db84de1.
+
+# Voxolve main chunk-request rate-limit validation: bcb6a9a, b1158b5, 3350865.
