@@ -881,3 +881,5 @@ jobs:
 # Voxolve main chunk-request rate-limit validation: bcb6a9a, b1158b5, 3350865.
 
 # Re-run after correcting the chunk throttle smoke packet type.
+
+# Voxolve PvP initial slice validation: 15ffddab, 83d16ea, c07aed3.
