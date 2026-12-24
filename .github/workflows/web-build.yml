@@ -1,3 +1,4 @@
+# Trigger: verify project-local RmlUi 6.3 repository resolution for WebAssembly after Voxolve main a9552cc9a702ce92ad4bbc20694fc71eb0c65fb6.
 # Trigger: validate Voxolve main continental terrain, river carving, ocean fill, and terrain version 6 (source 1dd7ba76c68c0f777612e5b6ca932b1f4707bd4b).
 # Trigger: rerun custom parameter tests after restoring world-definition and worldgen registry headers; Voxolve main aaa930d49ebbdc9332e58c738b820ba311e66742.
 # Trigger: compile and execute the dedicated item-definition suite covering MOD custom parameters.
