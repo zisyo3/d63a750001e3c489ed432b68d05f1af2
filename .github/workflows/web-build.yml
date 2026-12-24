@@ -948,3 +948,5 @@ jobs:
 
 # Rebuild after calibrating voxel material emission to Filament's camera exposure.
 # Rebuild after enabling the shared RmlUi package for WebAssembly.
+
+# Trigger: register the Voxolve-owned xmake-repo alongside local dependency overrides (a74bf8e).
