@@ -883,3 +883,5 @@ jobs:
 # Re-run after correcting the chunk throttle smoke packet type.
 
 # Voxolve PvP initial slice validation: 15ffddab, 83d16ea, c07aed3.
+
+# Revalidate latest PvP defeated-player guard a303100765446627fbefca35e84a97e033b44c73.
