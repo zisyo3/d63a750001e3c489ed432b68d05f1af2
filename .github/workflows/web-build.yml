@@ -1,3 +1,4 @@
+# Trigger: compile Voxolve MOD custom parameter storage and Lua lookup; source main includes custom-parameter commits through 9234f10cd1e10afe0192059103e87e50c3b648ac.
 # Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
 # Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
 # Validate PvE and PvP smoke with AI damage overlapping the same authoritative player health.
