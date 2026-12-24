@@ -1079,3 +1079,5 @@ jobs:
 # Trigger: compile and validate platform-neutral player health, hunger, and stamina core from latest Voxolve Main.
 
 # Trigger: validate latest Voxolve Main progression and skill-tree gameplay core.
+
+# Trigger: compile and smoke-test current Voxolve Main after progression gameplay integration.
