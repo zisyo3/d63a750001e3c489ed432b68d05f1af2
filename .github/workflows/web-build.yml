@@ -1,3 +1,4 @@
+# Trigger: override NamedType legacy non-semver version for Xmake 3.0.7 compatibility; Voxolve main commit e06c3557382e2532fe2e56b2859a0c038865053f.
 # Trigger: Xmake 3.0.7 adds package schemes (add_schemes); Xmake 2.9.8 cannot load current LLVM recipe.
 # Trigger: validate Voxolve main fix for invalid set_allowedplats call in RmlUi package recipe (2ffec171a3245c886e25c981a3e3a18af799a9fe).
 # Trigger: include final sea-level-aware terrain and biome cache identity correction; Voxolve main 33742b3bb0ecd8fb106a2cc6f7fb97714de74ab6.
