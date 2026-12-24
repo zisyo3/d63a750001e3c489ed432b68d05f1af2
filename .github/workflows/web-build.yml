@@ -1085,3 +1085,5 @@ jobs:
 # Trigger: rebuild latest Voxolve main after ambient block-lighting material adjustment.
 
 # Triggered by source refresh: ambient shader fix 2026-12-24
+
+# Trigger build after correcting Filament emissive vec4 type
