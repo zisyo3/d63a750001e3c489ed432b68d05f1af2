@@ -42,6 +42,7 @@
 # Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
+# Trigger: remove redundant Xmake 3.0.7 configure flags rejected before compilation.
 run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
 
 on:
@@ -461,10 +462,8 @@ jobs:
             diagnostics_args+=(--web_symbols=n)
           fi
 
-          xmake f -c -y -p wasm -a wasm32 -m release \
-            --wasm_core=y \
-            --with_client=n \
-            --with_web_frontend=y \
+          # The wasm platform disables the native client automatically.
+          xmake f -c -y -p wasm -a wasm32 -m release --with_web_frontend=y \
             "${diagnostics_args[@]}" \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
