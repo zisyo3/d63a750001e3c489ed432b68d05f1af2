@@ -1,3 +1,4 @@
+# Trigger: validate Voxolve main fix for invalid set_allowedplats call in RmlUi package recipe (2ffec171a3245c886e25c981a3e3a18af799a9fe).
 # Trigger: include final sea-level-aware terrain and biome cache identity correction; Voxolve main 33742b3bb0ecd8fb106a2cc6f7fb97714de74ab6.
 # Trigger: verify project-local RmlUi 6.3 repository resolution for WebAssembly after Voxolve main a9552cc9a702ce92ad4bbc20694fc71eb0c65fb6.
 # Trigger: validate Voxolve main continental terrain, river carving, ocean fill, and terrain version 6 (source 1dd7ba76c68c0f777612e5b6ca932b1f4707bd4b).
