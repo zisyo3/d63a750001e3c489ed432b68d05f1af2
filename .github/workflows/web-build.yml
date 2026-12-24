@@ -1,3 +1,4 @@
+# Validate server-authoritative PvE: MobSystem startup, Mob state replication, Web rendering, and two-client smoke.
 # Validate the server-scope snapshot limits used by the welcome packet.
 # Validate uncapped player admission, dynamic Web roster storage, and 101-client smoke coverage on Voxolve test.
 # Verify reconnect cleanup of stale pending block events on Voxolve test.
