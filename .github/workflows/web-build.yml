@@ -1083,3 +1083,5 @@ jobs:
 # Trigger: compile and smoke-test current Voxolve Main after progression gameplay integration.
 
 # Trigger: rebuild latest Voxolve main after ambient block-lighting material adjustment.
+
+# Triggered by source refresh: ambient shader fix 2026-12-24
