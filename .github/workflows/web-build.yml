@@ -46,6 +46,21 @@ on:
         required: false
         default: true
         type: boolean
+      start_temporary_server:
+        description: "Start a temporary multiplayer server after the WebAssembly build succeeds"
+        required: false
+        default: false
+        type: boolean
+      server_duration_minutes:
+        description: "Temporary server uptime (1-30 minutes)"
+        required: false
+        default: "10"
+        type: string
+      server_port:
+        description: "Temporary server local port"
+        required: false
+        default: "8765"
+        type: string
 
 permissions:
   contents: read
@@ -652,6 +667,149 @@ jobs:
           path: dist/native-server/
           if-no-files-found: error
           retention-days: 30
+
+
+  temporary-server:
+    name: Start temporary multiplayer server
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.start_temporary_server }}
+    needs:
+      - wasm-core-tests
+      - web-client
+      - native-server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Validate temporary server settings
+        id: settings
+        shell: bash
+        env:
+          DURATION: ${{ inputs.server_duration_minutes }}
+          SERVER_PORT: ${{ inputs.server_port }}
+        run: |
+          set -euo pipefail
+          [[ "$DURATION" =~ ^[0-9]+$ ]] || { echo "::error::Duration must be an integer"; exit 1; }
+          (( DURATION >= 1 && DURATION <= 30 )) || { echo "::error::Duration must be between 1 and 30 minutes"; exit 1; }
+          [[ "$SERVER_PORT" =~ ^[0-9]+$ ]] || { echo "::error::Port must be an integer"; exit 1; }
+          (( SERVER_PORT >= 1024 && SERVER_PORT <= 65535 )) || { echo "::error::Port must be between 1024 and 65535"; exit 1; }
+          echo "duration=$DURATION" >> "$GITHUB_OUTPUT"
+          echo "port=$SERVER_PORT" >> "$GITHUB_OUTPUT"
+
+      - name: Download native server built by this workflow
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: voxolve-native-server-linux-x64
+          path: native-server
+
+      - name: Verify native server artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x native-server/voxolve_server
+          test -s native-server/source-commit.txt
+          test -d native-server/lib
+          chmod 0755 native-server/voxolve_server
+          echo "Native source commit: $(cat native-server/source-commit.txt)"
+          cat native-server/ldd.txt
+          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/native-server/lib:${LD_LIBRARY_PATH:-}"
+          if ldd native-server/voxolve_server | grep -q "not found"; then
+            echo "::error::Native server has unresolved shared-library dependencies"
+            exit 1
+          fi
+
+      - name: Install Cloudflare Tunnel client
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+            --output "$RUNNER_TEMP/cloudflared"
+          chmod 0755 "$RUNNER_TEMP/cloudflared"
+          "$RUNNER_TEMP/cloudflared" --version
+
+      - name: Run temporary multiplayer server and publish endpoint
+        shell: bash
+        env:
+          DURATION: ${{ steps.settings.outputs.duration }}
+          SERVER_PORT: ${{ steps.settings.outputs.port }}
+        run: |
+          set -euo pipefail
+          world_dir="$RUNNER_TEMP/voxolve-temporary-world"
+          server_log="$RUNNER_TEMP/voxolve-server.log"
+          tunnel_log="$RUNNER_TEMP/cloudflared.log"
+          mkdir -p "$world_dir"
+          export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/native-server/lib:${LD_LIBRARY_PATH:-}"
+          ./native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" > "$server_log" 2>&1 &
+          server_pid=$!
+          tunnel_pid=""
+          cleanup() {
+            if [[ -n "$tunnel_pid" ]]; then
+              kill "$tunnel_pid" 2>/dev/null || true
+              wait "$tunnel_pid" 2>/dev/null || true
+            fi
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT INT TERM
+
+          echo "Waiting for the native WebSocket listener..."
+          listening=0
+          for attempt in $(seq 1 60); do
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat "$server_log"
+              echo "::error::Native server exited before opening its port"
+              exit 1
+            fi
+            if ss -ltn | grep -Eq ":${SERVER_PORT}[[:space:]]"; then
+              listening=1
+              break
+            fi
+            sleep 1
+          done
+          (( listening == 1 )) || { cat "$server_log"; echo "::error::WebSocket listener did not become ready"; exit 1; }
+
+          "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" > "$tunnel_log" 2>&1 &
+          tunnel_pid=$!
+          tunnel_url=""
+          for attempt in $(seq 1 90); do
+            tunnel_url="$(grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' "$tunnel_log" | head -n 1 || true)"
+            [[ -n "$tunnel_url" ]] && break
+            if ! kill -0 "$tunnel_pid" 2>/dev/null; then
+              cat "$tunnel_log"
+              echo "::error::Cloudflare Tunnel exited before publishing an endpoint"
+              exit 1
+            fi
+            sleep 1
+          done
+          [[ -n "$tunnel_url" ]] || { cat "$tunnel_log"; echo "::error::Could not obtain a Quick Tunnel URL"; exit 1; }
+
+          ws_url="wss://${tunnel_url#https://}"
+          stop_at="$(date -u -d "+$DURATION minutes" '+%Y-%m-%d %H:%M:%S UTC')"
+          {
+            echo "## Voxolve temporary multiplayer server"
+            echo
+            echo "- **WebSocket endpoint:** `$ws_url`"
+            echo "- **Uptime:** $DURATION minutes"
+            echo "- **Scheduled stop:** $stop_at"
+            echo "- **Source commit:** $(cat native-server/source-commit.txt)"
+            echo
+            echo "Anyone with this endpoint may be able to connect. Do not share it publicly."
+            echo "The temporary world is deleted when this job ends."
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Voxolve WebSocket endpoint::$ws_url"
+          echo "Server is live for $DURATION minutes."
+          sleep "$(( DURATION * 60 ))"
+
+      - name: Print server and tunnel diagnostics
+        if: always()
+        shell: bash
+        run: |
+          for log_file in "$RUNNER_TEMP/voxolve-server.log" "$RUNNER_TEMP/cloudflared.log"; do
+            if [[ -f "$log_file" ]]; then
+              echo "::group::$(basename "$log_file")"
+              tail -n 160 "$log_file"
+              echo "::endgroup::"
+            fi
+          done
 
 # Trigger: build the fully merged Voxolve main branch after test-to-main merge.
 
