@@ -125,7 +125,7 @@ jobs:
         uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.0.7"
-          package-cache: true
+          package-cache: false
           package-cache-key: wasm-core-wasm-eh-jolt-pthread-abi-v4-jolt-wasm
           build-cache: true
           build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-3.0.7-wasm-eh-jolt-v7-pool-and-test-fix
@@ -426,7 +426,7 @@ jobs:
         uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.0.7"
-          package-cache: true
+          package-cache: false
           package-cache-key: web-client-full-pthread-abi-v21-jolt-pthread-abi-lua-sjlj-png-ports
           build-cache: true
           build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-3.0.7-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
@@ -610,7 +610,7 @@ jobs:
         uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.0.7"
-          package-cache: true
+          package-cache: false
           package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
           build-cache: true
           build-cache-key: native-server-linux-xmake-3.0.7-release-websocketpp-jolt-5.7.0-v2
