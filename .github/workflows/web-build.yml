@@ -950,3 +950,5 @@ jobs:
 # Rebuild after enabling the shared RmlUi package for WebAssembly.
 
 # Trigger: register the Voxolve-owned xmake-repo alongside local dependency overrides (a74bf8e).
+
+# Trigger: verify flat-terrain biome fixtures, project-scope Xmake HTTP import, and delta-only idle-peer load probe fixes from Voxolve main.
