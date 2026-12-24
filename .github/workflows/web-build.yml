@@ -628,6 +628,31 @@ jobs:
           xmake run voxolve_network_tests
           xmake run voxolve_multiplayer_tests
 
+      - name: Package native multiplayer server
+        shell: bash
+        run: |
+          set -euo pipefail
+          server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
+          test -n "$server_binary"
+          mkdir -p dist/native-server/lib
+          install -m 0755 "$server_binary" dist/native-server/voxolve_server
+          tbb_proxy_library="$(find "$HOME/.xmake/packages" -name 'libtbbmalloc_proxy.so.2' -print -quit)"
+          test -n "$tbb_proxy_library"
+          tbb_lib_dir="$(dirname "$tbb_proxy_library")"
+          cp -a "$tbb_lib_dir"/libtbb*.so* dist/native-server/lib/
+          git rev-parse HEAD > dist/native-server/source-commit.txt
+          git branch --show-current > dist/native-server/source-branch.txt
+          ldd dist/native-server/voxolve_server | tee dist/native-server/ldd.txt
+          echo "Packaged native server and oneTBB runtime libraries."
+
+      - name: Upload native multiplayer server
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: voxolve-native-server-linux-x64
+          path: dist/native-server/
+          if-no-files-found: error
+          retention-days: 30
+
 # Trigger: build the fully merged Voxolve main branch after test-to-main merge.
 
 # Trigger: validate Web client after correcting --wasm_diagnostics to --web_diagnostics.
