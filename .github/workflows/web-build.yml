@@ -1077,3 +1077,5 @@ jobs:
 # Revalidate latest PvP defeated-player guard a303100765446627fbefca35e84a97e033b44c73.
 
 # Trigger: compile and validate platform-neutral player health, hunger, and stamina core from latest Voxolve Main.
+
+# Trigger: validate latest Voxolve Main progression and skill-tree gameplay core.
