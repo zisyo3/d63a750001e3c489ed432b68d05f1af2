@@ -34,7 +34,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Branch or tag in zisyo3/vhie to build"
+        description: "Branch or tag in zisyo3/voxolve to build"
         required: true
         default: "main"
         type: string
@@ -62,7 +62,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7.0.1
         with:
-          repository: zisyo3/vhie
+          repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
@@ -273,7 +273,7 @@ jobs:
       - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
-          repository: zisyo3/vhie
+          repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
@@ -353,7 +353,7 @@ jobs:
       - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
-          repository: zisyo3/vhie
+          repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
@@ -585,7 +585,7 @@ jobs:
       - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
-          repository: zisyo3/vhie
+          repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
@@ -709,7 +709,7 @@ jobs:
       - name: Check out Voxolve source
         uses: actions/checkout@v7.0.1
         with:
-          repository: zisyo3/vhie
+          repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
