@@ -879,3 +879,5 @@ jobs:
 # Trigger: validate VHIE main after protocol-test brace and spawn snapshot fixes 370940a13b199fba88c29fe4371555d79db84de1.
 
 # Voxolve main chunk-request rate-limit validation: bcb6a9a, b1158b5, 3350865.
+
+# Re-run after correcting the chunk throttle smoke packet type.
