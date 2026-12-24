@@ -941,3 +941,4 @@ jobs:
 # Rebuild after RmlUi shared settings, Web backend, preset defaults, and exposure fix.
 
 # Rebuild after calibrating voxel material emission to Filament's camera exposure.
+# Rebuild after enabling the shared RmlUi package for WebAssembly.
