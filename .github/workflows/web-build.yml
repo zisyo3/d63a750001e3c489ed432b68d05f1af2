@@ -1,3 +1,4 @@
+# Validate PvE and PvP smoke with AI damage overlapping the same authoritative player health.
 # Validate final PvE snapshot schema, health feedback, moving-target attack, and multi-client synchronization.
 # Revalidate current PvE implementation, including server-tick mob snapshots and moving-target damage smoke.
 # Validate server-authoritative PvE: MobSystem startup, Mob state replication, Web rendering, and two-client smoke.
