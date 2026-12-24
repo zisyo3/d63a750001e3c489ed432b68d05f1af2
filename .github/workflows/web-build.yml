@@ -496,6 +496,7 @@ jobs:
 
           # Cloudflare Pages entry point and cross-origin isolation headers.
           cp dist/web/voxolve_web_client.html dist/web/index.html
+          cp assets/web/coi-serviceworker.js dist/web/coi-serviceworker.js
           cat > dist/web/_headers <<'HEADERS'
           /*
             Cross-Origin-Opener-Policy: same-origin
@@ -511,6 +512,108 @@ jobs:
           test -f dist/web/voxolve_web_client.js
           test -f dist/web/voxolve_web_client.wasm
           test -f dist/web/voxolve_web_client.data
+
+      - name: Run tablet touch browser smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python3 - <<'PY' >/tmp/voxolve-tablet-http.log 2>&1 &
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+          class CrossOriginIsolatedHandler(SimpleHTTPRequestHandler):
+              def __init__(self, *args, **kwargs):
+                  super().__init__(*args, directory="dist/web", **kwargs)
+
+              def end_headers(self):
+                  self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+                  self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
+                  self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+                  super().end_headers()
+
+          ThreadingHTTPServer(("127.0.0.1", 8000), CrossOriginIsolatedHandler).serve_forever()
+          PY
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:8000/index.html >/dev/null; then break; fi
+            sleep 0.5
+          done
+
+          xvfb-run -a node --input-type=module <<'NODE'
+          import { chromium } from "playwright";
+
+          const browser = await chromium.launch({
+            headless: false,
+            args: [
+              "--enable-webgl", "--ignore-gpu-blocklist",
+              "--use-gl=angle", "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader"
+            ]
+          });
+          try {
+            const context = await browser.newContext({
+              viewport: { width: 1024, height: 768 },
+              deviceScaleFactor: 1.5,
+              isMobile: true,
+              hasTouch: true,
+              acceptDownloads: true
+            });
+            const page = await context.newPage();
+            const errors = [];
+            page.on("pageerror", error => errors.push(error.message));
+            await page.goto("http://127.0.0.1:8000/index.html?perf_probe=1&workers=2", {
+              waitUntil: "domcontentloaded", timeout: 180000
+            });
+            await page.waitForSelector("#voxolve-web-hud", { timeout: 180000 });
+            await page.waitForFunction(() => {
+              const canvas = document.getElementById("canvas");
+              const status = document.getElementById("voxolve-web-status");
+              return canvas instanceof HTMLCanvasElement && canvas.width > 0 &&
+                canvas.height > 0 && status?.textContent?.trim() &&
+                !status.textContent.includes("Loading world");
+            }, undefined, { timeout: 180000 });
+            const environment = await page.evaluate(() => ({
+              coarsePointer: matchMedia("(pointer: coarse)").matches,
+              crossOriginIsolated: window.crossOriginIsolated,
+              sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined",
+              touchPadVisible: getComputedStyle(document.querySelector(".voxolve-touch-pad")).display !== "none",
+              actionButtonsVisible: getComputedStyle(document.querySelector(".voxolve-touch-actions")).display !== "none",
+              hotbarVisible: getComputedStyle(document.getElementById("voxolve-web-hotbar")).display !== "none",
+              webgl2: Boolean(document.getElementById("canvas")?.getContext("webgl2"))
+            }));
+            console.log("[voxolve-tablet-environment] " + JSON.stringify(environment));
+            if (!environment.coarsePointer || !environment.crossOriginIsolated ||
+                !environment.sharedArrayBuffer || !environment.touchPadVisible ||
+                !environment.actionButtonsVisible || !environment.hotbarVisible ||
+                !environment.webgl2) {
+              throw new Error("Tablet controls, WebGL2, or threaded WebAssembly prerequisites are unavailable.");
+            }
+
+            const start = await page.evaluate(() => window.__voxolvePlayerPosition ?? null);
+            const forward = page.locator("#voxolve-touch-forward");
+            await forward.hover();
+            await page.mouse.down();
+            try { await page.waitForTimeout(1800); }
+            finally { await page.mouse.up(); }
+            const end = await page.evaluate(() => window.__voxolvePlayerPosition ?? null);
+            if (!start || !end || Math.hypot(end.x - start.x, end.z - start.z) < 0.25) {
+              throw new Error("Tablet touch-pad input did not move the player.");
+            }
+
+            await page.locator("#voxolve-touch-inventory").click();
+            await page.waitForFunction(() => document.getElementById("voxolve-web-inventory")?.hidden === false);
+            await page.locator("#voxolve-touch-inventory").click();
+            await page.waitForFunction(() => document.getElementById("voxolve-web-inventory")?.hidden === true);
+            await page.locator("#voxolve-touch-mine").click();
+            await page.locator("#voxolve-touch-place").click();
+            if (errors.length) throw new Error("Browser runtime errors: " + errors.join("\\n"));
+            console.log("[voxolve-tablet-smoke] passed: touch HUD, forward movement, inventory toggle, mine/place controls");
+          } finally {
+            await browser.close();
+          }
+          NODE
 
       - name: Upload browser client
         uses: actions/upload-artifact@v7.0.2
