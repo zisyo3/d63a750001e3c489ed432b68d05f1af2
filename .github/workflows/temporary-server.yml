@@ -1,13 +1,8 @@
 name: Temporary Voxolve multiplayer server
-run-name: "Voxolve temporary server (${{ inputs.duration_minutes }} min, ref: ${{ inputs.ref }})"
+run-name: "Voxolve temporary server (${ inputs.duration_minutes } min)"
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: "Voxolve branch or tag to run"
-        required: true
-        default: "main"
-        type: string
       duration_minutes:
         description: "Server uptime in minutes (1-30)"
         required: true
@@ -19,13 +14,14 @@ on:
         default: "8765"
         type: string
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: voxolve-temporary-server
   cancel-in-progress: true
 jobs:
   temporary-server:
-    name: Build, publish endpoint, and host temporarily
+    name: Download latest native build and host temporarily
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -33,8 +29,8 @@ jobs:
         id: inputs
         shell: bash
         env:
-          DURATION: ${{ inputs.duration_minutes }}
-          SERVER_PORT: ${{ inputs.port }}
+          DURATION: ${ inputs.duration_minutes }
+          SERVER_PORT: ${ inputs.port }
         run: |
           set -euo pipefail
           [[ "$DURATION" =~ ^[0-9]+$ ]] || { echo "::error::duration_minutes must be an integer"; exit 1; }
@@ -43,31 +39,59 @@ jobs:
           (( SERVER_PORT >= 1024 && SERVER_PORT <= 65535 )) || { echo "::error::port must be between 1024 and 65535"; exit 1; }
           echo "duration=$DURATION" >> "$GITHUB_OUTPUT"
           echo "port=$SERVER_PORT" >> "$GITHUB_OUTPUT"
-      - name: Check out Voxolve source
-        uses: actions/checkout@v7.0.1
+      - name: Find newest successful native server artifact
+        id: latest
+        shell: bash
+        env:
+          GH_TOKEN: ${ github.token }
+          REPOSITORY: zisyo3/d63a750001e3c489ed432b68d05f1af2
+        run: |
+          set -euo pipefail
+          run_ids="$(gh api "repos/$REPOSITORY/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | select(.path == ".github/workflows/web-build.yml" and .status == "completed") | .id')"
+          selected_run=""
+          selected_artifact=""
+          for run_id in $run_ids; do
+            conclusion="$(gh api "repos/$REPOSITORY/actions/runs/$run_id/jobs?per_page=100" \
+              --jq '[.jobs[] | select(.name == "Native authoritative server build") | .conclusion][0] // ""')"
+            [[ "$conclusion" == "success" ]] || continue
+            artifact_id="$(gh api "repos/$REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
+              --jq '[.artifacts[] | select(.name == "voxolve-native-server-linux-x64" and .expired == false) | .id][0] // ""')"
+            [[ -n "$artifact_id" ]] || continue
+            selected_run="$run_id"
+            selected_artifact="$artifact_id"
+            break
+          done
+          [[ -n "$selected_run" ]] || {
+            echo "::error::No successful native server artifact found. Wait for the WebAssembly build workflow's native-server job to finish."
+            exit 1
+          }
+          echo "run_id=$selected_run" >> "$GITHUB_OUTPUT"
+          echo "artifact_id=$selected_artifact" >> "$GITHUB_OUTPUT"
+          echo "Using native server artifact $selected_artifact from workflow run $selected_run."
+      - name: Download prebuilt native server
+        uses: actions/download-artifact@v8.0.2
         with:
-          repository: zisyo3/voxolve
-          ref: ${{ inputs.ref }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: true
-          package-cache-key: temporary-server-native-websocketpp-boost-jolt-v1
-          build-cache: true
-          build-cache-key: temporary-server-native-release-xmake-2.9.8-v1
-          project-path: .
-      - name: Build authoritative native server
+          name: voxolve-native-server-linux-x64
+          repository: zisyo3/d63a750001e3c489ed432b68d05f1af2
+          run-id: ${ steps.latest.outputs.run_id }
+          github-token: ${ github.token }
+          path: native-server
+      - name: Verify downloaded executable and runtime libraries
         shell: bash
         run: |
           set -euo pipefail
-          xmake f -c -y -m release --with_client=n --with_web_frontend=n
-          xmake -j "$(nproc)" -y voxolve_server
-          server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$server_binary"
-          test -x "$server_binary"
-          echo "Built server binary: $server_binary"
+          test -x native-server/voxolve_server
+          test -s native-server/source-commit.txt
+          test -d native-server/lib
+          chmod 0755 native-server/voxolve_server
+          echo "Native source commit: $(cat native-server/source-commit.txt)"
+          file native-server/voxolve_server
+          cat native-server/ldd.txt
+          if ldd native-server/voxolve_server | grep -q "not found"; then
+            echo "::error::Downloaded server has unresolved shared-library dependencies"
+            exit 1
+          fi
       - name: Install Cloudflare Tunnel client
         shell: bash
         run: |
@@ -80,39 +104,45 @@ jobs:
       - name: Start temporary multiplayer server
         shell: bash
         env:
-          DURATION: ${{ steps.inputs.outputs.duration }}
-          SERVER_PORT: ${{ steps.inputs.outputs.port }}
+          DURATION: ${ steps.inputs.outputs.duration }
+          SERVER_PORT: ${ steps.inputs.outputs.port }
         run: |
           set -euo pipefail
           world_dir="$RUNNER_TEMP/voxolve-temporary-world"
           mkdir -p "$world_dir"
-          xmake run voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" \
+          export LD_LIBRARY_PATH="${ GITHUB_WORKSPACE }/native-server/lib:${ LD_LIBRARY_PATH:-}"
+          ./native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" \
             > "$RUNNER_TEMP/voxolve-server.log" 2>&1 &
           server_pid=$!
           tunnel_log="$RUNNER_TEMP/cloudflared.log"
-          "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" \
-            > "$tunnel_log" 2>&1 &
-          tunnel_pid=$!
+          tunnel_pid=""
           cleanup() {
-            kill "$tunnel_pid" "$server_pid" 2>/dev/null || true
-            wait "$tunnel_pid" "$server_pid" 2>/dev/null || true
+            if [[ -n "$tunnel_pid" ]]; then
+              kill "$tunnel_pid" 2>/dev/null || true
+              wait "$tunnel_pid" 2>/dev/null || true
+            fi
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
           }
           trap cleanup EXIT INT TERM
-          echo "Waiting for server health endpoint..."
-          healthy=0
+          echo "Waiting for native WebSocket listener..."
+          listening=0
           for attempt in $(seq 1 60); do
             if ! kill -0 "$server_pid" 2>/dev/null; then
               cat "$RUNNER_TEMP/voxolve-server.log"
-              echo "::error::Voxolve server exited before becoming healthy"
+              echo "::error::Voxolve server exited before opening its port"
               exit 1
             fi
-            if curl --fail --silent "http://127.0.0.1:$SERVER_PORT/health" >/dev/null; then
-              healthy=1
+            if ss -ltn | grep -Eq ":${ SERVER_PORT }[[:space:]]"; then
+              listening=1
               break
             fi
             sleep 1
           done
-          (( healthy == 1 )) || { cat "$RUNNER_TEMP/voxolve-server.log"; echo "::error::Server health check timed out"; exit 1; }
+          (( listening == 1 )) || { cat "$RUNNER_TEMP/voxolve-server.log"; echo "::error::WebSocket listener did not become ready"; exit 1; }
+          "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" \
+            > "$tunnel_log" 2>&1 &
+          tunnel_pid=$!
           echo "Waiting for Cloudflare Quick Tunnel URL..."
           tunnel_url=""
           for attempt in $(seq 1 90); do
@@ -126,19 +156,19 @@ jobs:
             sleep 1
           done
           [[ -n "$tunnel_url" ]] || { cat "$tunnel_log"; echo "::error::Could not obtain a Quick Tunnel URL"; exit 1; }
-          ws_url="wss://${tunnel_url#https://}"
+          ws_url="wss://${ tunnel_url#https://}"
           expires_at="$(date -u -d "+$DURATION minutes" '+%Y-%m-%d %H:%M:%S UTC')"
           {
             echo "## Voxolve temporary multiplayer server"
             echo
             echo "- **WebSocket endpoint:** \`$ws_url\`"
-            echo "- **Health check:** \`$tunnel_url/health\`"
             echo "- **Requested uptime:** $DURATION minutes"
             echo "- **Scheduled stop:** $expires_at"
-            echo "- **Source ref:** ${{ inputs.ref }}"
+            echo "- **Native build run:** ${ steps.latest.outputs.run_id }"
+            echo "- **Source commit:** $(cat native-server/source-commit.txt)"
             echo
-            echo "Anyone who obtains this endpoint may be able to join. Share it only with intended testers."
-            echo "The runner and temporary world are deleted when this job ends; world data is not persistent."
+            echo "This is a temporary test endpoint. Anyone who obtains it may be able to connect."
+            echo "The temporary world is deleted when the runner exits."
           } | tee -a "$GITHUB_STEP_SUMMARY"
           echo "::notice title=Voxolve WebSocket endpoint::$ws_url"
           echo "Server is live for $DURATION minutes."
