@@ -1089,3 +1089,5 @@ jobs:
 # Trigger build after correcting Filament emissive vec4 type
 
 # Rebuild after removing voxel face/AO darkening.
+
+# Rebuild after RmlUi shared settings, Web backend, preset defaults, and exposure fix.
