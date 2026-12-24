@@ -144,10 +144,10 @@ jobs:
           emcc --version
           # Clear stale settings and apply the complete cross-compilation
           # configuration atomically. Never configure once with host defaults.
-          xmake f -c -y -p wasm -a wasm32 -m release \
-            --wasm_core=y \
-            --with_client=n \
-            --with_web_frontend=n
+          # Platform detection in xmake.lua already selects the portable WASM
+          # core. Keep this headless configuration free of optional project
+          # switches; the Xmake CLI in the runner rejects those custom flags.
+          xmake f -c -y -p wasm -a wasm32 -m release
           # Xmake accepts one target per build invocation. Keep these separate;
           # the restored compiler cache makes the follow-up targets incremental.
           xmake -j "$(nproc)" -v -D -y voxolve_wasm_core_smoke
@@ -620,7 +620,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          xmake f -c -y -m release --with_client=n --with_web_frontend=n
+          # No Filament SDK is configured in this headless server job, so
+          # xmake.lua does not declare desktop/web client targets.
+          xmake f -c -y -m release
           xmake -j "$(nproc)" -y voxolve_server
           server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
           test -n "$server_binary"
