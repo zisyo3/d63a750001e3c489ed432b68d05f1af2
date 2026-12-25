@@ -1,3 +1,4 @@
+# Trigger: validate std-nature, std-structures, std-ocean, std-underground, and expanded std-military content in Voxolve main (source a7998349780b3c5432a0ba0ae9f7109c9b9708d1).
 # Trigger: rebuild Voxolve main after adding the missing Filament viewer archive to the Web SDK build recipe (source ee968ba28cec9e002a0e6433a7050418683c99d7).
 # Trigger: verify FreeType and Lua C archives are built with the Wasm SjLj ABI selected by -fwasm-exceptions; Voxolve commits 3c6c4121 and 0dec50f6.
 # Trigger: verify per-file filtering preserves libibl-lite.a when optional libibl.a is absent; Voxolve fix 95f9c9f01b96e5f1aa014837b0f5367fbbba1424.
