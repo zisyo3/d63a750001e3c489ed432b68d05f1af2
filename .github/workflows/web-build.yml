@@ -956,3 +956,5 @@ jobs:
 # Trigger: verify flat-terrain biome fixtures, project-scope Xmake HTTP import, and delta-only idle-peer load probe fixes from Voxolve main.
 
 # Trigger: revalidate Run 463 fixes for font staging and test fixtures.
+
+# Trigger: revalidate Run 464 fix for io.open shadowing in Xmake font staging.
