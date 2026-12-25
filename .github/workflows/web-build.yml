@@ -126,6 +126,17 @@ jobs:
           "$HOME/emsdk/emsdk" install 7.0.3
           "$HOME/emsdk/emsdk" activate 7.0.3
 
+      # Cache compiled WASM dependencies separately from Xmake's object cache.
+      # The setup action's package-cache integration remains disabled because its
+      # key probe previously failed; this exact-key cache avoids that integration.
+      - name: Restore Xmake WebAssembly package cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: xmake-wasm-packages-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-pthread-v1-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
