@@ -663,6 +663,10 @@ jobs:
           git rev-parse HEAD > dist/native-server/source-commit.txt
           git branch --show-current > dist/native-server/source-branch.txt
           ldd dist/native-server/voxolve_server | tee dist/native-server/ldd.txt
+          if grep -q "not found" dist/native-server/ldd.txt; then
+            echo "::error::Packaged native server has unresolved shared-library dependencies"
+            exit 1
+          fi
           echo "Packaged native server and oneTBB runtime libraries."
 
       - name: Upload native multiplayer server
