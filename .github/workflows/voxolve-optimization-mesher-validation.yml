@@ -1,3 +1,4 @@
+# Trigger: validate per-palette-ID tint caching during greedy and fallback meshing (Voxolve optimization b48f169a53509fe65935213bf6f13462f5278023).
 name: Voxolve optimization branch mesher validation
 
 on:
