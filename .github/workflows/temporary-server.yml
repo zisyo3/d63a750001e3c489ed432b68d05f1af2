@@ -70,11 +70,28 @@ jobs:
           run-id: ${{ steps.artifact.outputs.run_id }}
           github-token: ${{ github.token }}
 
+      - name: Read native server source revision
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s native-server/source-commit.txt
+          echo "commit=$(cat native-server/source-commit.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out matching Voxolve server mods
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ steps.source.outputs.commit }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          path: voxolve-source
+
       - name: Verify native server artifact
         shell: bash
         run: |
           set -euo pipefail
           test -s native-server/source-commit.txt
+          test -f voxolve-source/mods/std/init.lua
           test -d native-server/lib
           test -f native-server/voxolve_server
           chmod 0755 native-server/voxolve_server
@@ -110,7 +127,7 @@ jobs:
           tunnel_log="$RUNNER_TEMP/cloudflared.log"
           mkdir -p "$world_dir"
           export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/native-server/lib:${LD_LIBRARY_PATH:-}"
-          ./native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" > "$server_log" 2>&1 &
+          (cd voxolve-source && ../native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir") > "$server_log" 2>&1 &
           server_pid=$!
           tunnel_pid=""
           cleanup() {
