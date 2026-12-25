@@ -979,3 +979,5 @@ jobs:
 # Trigger: validate Voxolve binary16 chunk vertex upload layout and Web renderer compile after 08c0238b0d529fe2bd95887077ad56d13ab3b648.
 
 # Trigger: validate chunk streaming generation lookup optimization
+
+# Trigger: validate epoch-indexed O(1) ore replacement membership in terrain generation
