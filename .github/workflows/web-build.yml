@@ -48,7 +48,7 @@
 # Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
-# Trigger: validate standard climate calendar, seasonal sampling, and renderer integration in Voxolve main (source 86ffa32623afd71036ca43f6c2199f42bd75ee96).
+# Trigger: validate regional climate zones, location-specific weather, and removal of the universal four-season cycle in Voxolve main (source 66f89c2b07e5d0a8a6f8f424bf407b2eca1ab0c3).
 # Trigger: recheck Xmake project script-scope import correction in Voxolve.
 # Trigger: remove redundant Xmake 3.0.7 configure flags rejected before compilation.
 run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
