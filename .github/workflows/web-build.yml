@@ -1040,3 +1040,5 @@ jobs:
 # Trigger: use exact Filament CMake target filament-iblprefilter from Voxolve main d64192127bccb08770d3f67dfa0adbc32f802a94.
 
 # Rebuild after Voxolve Filament imagediff install fix.
+
+# Trigger: build actual Filament imagediff target before running CMake install; Voxolve main 7073c31f604a52ca7a0a78e619e0855f019b5890.
