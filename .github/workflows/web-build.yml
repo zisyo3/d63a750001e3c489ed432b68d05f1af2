@@ -966,3 +966,5 @@ jobs:
 # Trigger: verify anonymous Xmake net.http imports preserve io/os APIs after Run 465 scope review.
 
 # Trigger: validate Web client EM_ASM accent-color macro argument fix from Run 465.
+
+# Trigger: verify FreeType CMake build uses the same Wasm longjmp ABI as the Web client.
