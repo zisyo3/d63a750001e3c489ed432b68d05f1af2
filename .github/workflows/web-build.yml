@@ -342,7 +342,7 @@ jobs:
           path: |
             .deps/filament/v1.82.0
             .deps/filament/source-v1.82.0-web
-          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-pthreads-atomics-v1-filament-source-build-v1
+          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-pthreads-atomics-v1-filament-source-build-v2-minimal-web-libs
           restore-keys: |
             filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-
 
@@ -985,3 +985,5 @@ jobs:
 # Trigger: validate unified default Emscripten C SjLj ABI across Lua and FreeType
 
 # Trigger: share the validated WebAssembly compiler-cache namespace between Core and Web Client jobs.
+
+# Trigger: build only Filament libraries linked by Voxolve Web; skip unrelated SDK targets.
