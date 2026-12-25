@@ -1,3 +1,4 @@
+# Trigger: validate Mob axis-priority path following and matching WebAssembly SjLj final-link flags (Voxolve 71587742d5127592c1ed603b4a7c191544b725b9, 9c6948ab2f65e6854ad0631eda38bd9688d230d2).
 # Trigger: validate Voxolve Greedy Meshing sparse-row bitset traversal (source commit 9f256353a4898abd7ead312f2ece169de7d5a9cf).
 # Trigger: override NamedType legacy non-semver version for Xmake 3.0.7 compatibility; Voxolve main commit e06c3557382e2532fe2e56b2859a0c038865053f.
 # Trigger: Xmake 3.0.7 adds package schemes (add_schemes); Xmake 2.9.8 cannot load current LLVM recipe.
