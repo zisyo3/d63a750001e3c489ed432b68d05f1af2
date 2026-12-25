@@ -160,7 +160,7 @@ jobs:
           tunnel_pid=$!
           tunnel_url=""
           for attempt in $(seq 1 90); do
-            tunnel_url="$(grep -Eo 'https://[a-zA-Z0-9-]+\.trycloudflare\.com' "$tunnel_log" | head -n 1 || true)"
+            tunnel_url="$(grep -Eo 'https://[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.trycloudflare\.com' "$tunnel_log" | head -n 1 || true)"
             [[ -n "$tunnel_url" ]] && break
             if ! kill -0 "$tunnel_pid" 2>/dev/null; then
               cat "$tunnel_log"
