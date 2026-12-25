@@ -1003,3 +1003,4 @@ jobs:
 # Trigger: build only Filament libraries linked by Voxolve Web; skip unrelated SDK targets.
 
 # Trigger: validate corrected minimal Filament target invocation after shell line-break fix.
+# Trigger: urgent Voxolve terrain continuity regression fix and continuity tests; source commits 4a976bb51f39 and b720ee6a8712.
