@@ -1,4 +1,5 @@
 name: Voxolve chunk branch mesher validation
+# Trigger: validate precomputed face linear offsets (Voxolve chunk b0c02b22974c8240ebebd7a89322065b4f14a596).
 # Trigger: validate single-axis boundary fast path (Voxolve chunk ee7df21599dbdf3b952c02053f7a6280e9101036).
 # Trigger: validate cube-neighbor occlusion fast path (Voxolve chunk 88e291f2838034955c42e9a868702ec9567c4246).
 on:
