@@ -92,6 +92,8 @@ jobs:
           set -euo pipefail
           test -s native-server/source-commit.txt
           test -f voxolve-source/mods/std/init.lua
+          grep -Fq "set_validate_handler" voxolve-source/src/server/main.cpp
+          grep -Fq 'searchParams.set("room", room)' voxolve-source/src/client/web_main.cpp
           test -d native-server/lib
           test -f native-server/voxolve_server
           chmod 0755 native-server/voxolve_server
