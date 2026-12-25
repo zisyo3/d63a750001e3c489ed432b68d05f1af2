@@ -119,6 +119,7 @@ jobs:
         env:
           DURATION: ${{ steps.settings.outputs.duration }}
           SERVER_PORT: ${{ steps.settings.outputs.port }}
+          ROOM_NAME: voxolve-global
           BUILD_RUN_ID: ${{ steps.artifact.outputs.run_id }}
         run: |
           set -euo pipefail
@@ -127,7 +128,7 @@ jobs:
           tunnel_log="$RUNNER_TEMP/cloudflared.log"
           mkdir -p "$world_dir"
           export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/native-server/lib:${LD_LIBRARY_PATH:-}"
-          (cd voxolve-source && ../native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir") > "$server_log" 2>&1 &
+          (cd voxolve-source && ../native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" "$ROOM_NAME") > "$server_log" 2>&1 &
           server_pid=$!
           tunnel_pid=""
           cleanup() {
@@ -177,6 +178,7 @@ jobs:
             echo "## Voxolve temporary multiplayer server"
             echo
             printf '%s\n' "- **WebSocket endpoint:** $ws_url"
+            echo "- **Room:** $ROOM_NAME"
             echo "- **Uptime:** $DURATION minutes"
             echo "- **Scheduled stop:** $stop_at"
             echo "- **Build run:** https://github.com/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN_ID"
