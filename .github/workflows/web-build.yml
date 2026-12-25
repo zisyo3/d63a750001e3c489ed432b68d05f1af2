@@ -1,3 +1,4 @@
+# Trigger: validate Voxolve Greedy Meshing sparse-row bitset traversal (source commit 9f256353a4898abd7ead312f2ece169de7d5a9cf).
 # Trigger: override NamedType legacy non-semver version for Xmake 3.0.7 compatibility; Voxolve main commit e06c3557382e2532fe2e56b2859a0c038865053f.
 # Trigger: Xmake 3.0.7 adds package schemes (add_schemes); Xmake 2.9.8 cannot load current LLVM recipe.
 # Trigger: validate Voxolve main fix for invalid set_allowedplats call in RmlUi package recipe (2ffec171a3245c886e25c981a3e3a18af799a9fe).
