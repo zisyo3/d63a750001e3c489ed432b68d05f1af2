@@ -981,3 +981,5 @@ jobs:
 # Trigger: validate chunk streaming generation lookup optimization
 
 # Trigger: validate epoch-indexed O(1) ore replacement membership in terrain generation
+
+# Trigger: validate unified default Emscripten C SjLj ABI across Lua and FreeType
