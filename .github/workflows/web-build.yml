@@ -1,3 +1,4 @@
+# Trigger: validate corrected dependency manifests for the five new standard MOD packages in Voxolve main (source 807c087f1f53c5eeb4ebb00ad907a8c93eaea2b4).
 # Trigger: run MOD package, block-definition, and world-definition regression suites for Voxolve content packages (source 5d6a876d977efd43f5a9f5bf44734246463de7ec).
 # Trigger: revalidate MOD crafting graph corrections on Voxolve main (source 5d6a876d977efd43f5a9f5bf44734246463de7ec).
 # Trigger: validate std-nature, std-structures, std-ocean, std-underground, and expanded std-military content in Voxolve main (source a7998349780b3c5432a0ba0ae9f7109c9b9708d1).
