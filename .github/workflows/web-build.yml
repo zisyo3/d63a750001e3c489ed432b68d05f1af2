@@ -972,3 +972,5 @@ jobs:
 # Trigger: verify FreeType C compilation and CMake link probes use the complete Wasm SjLj ABI.
 
 # Trigger: verify FreeType receives the SjLj C flag as a standalone compiler argument.
+
+# Trigger: validate Voxolve binary16 chunk vertex upload layout and Web renderer compile after 08c0238b0d529fe2bd95887077ad56d13ab3b648.
