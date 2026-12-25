@@ -133,7 +133,7 @@ jobs:
           package-cache: false
           package-cache-key: wasm-core-wasm-eh-jolt-pthread-abi-v4-jolt-wasm
           build-cache: true
-          build-cache-key: wasm-core-wasm32-emsdk-7.0.3-xmake-3.0.7-wasm-eh-jolt-v7-pool-and-test-fix
+          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-3.0.7-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
@@ -983,3 +983,5 @@ jobs:
 # Trigger: validate epoch-indexed O(1) ore replacement membership in terrain generation
 
 # Trigger: validate unified default Emscripten C SjLj ABI across Lua and FreeType
+
+# Trigger: share the validated WebAssembly compiler-cache namespace between Core and Web Client jobs.
