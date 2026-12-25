@@ -968,3 +968,5 @@ jobs:
 # Trigger: validate Web client EM_ASM accent-color macro argument fix from Run 465.
 
 # Trigger: verify FreeType CMake build uses the same Wasm longjmp ABI as the Web client.
+
+# Trigger: verify FreeType C compilation and CMake link probes use the complete Wasm SjLj ABI.
