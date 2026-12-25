@@ -1,3 +1,4 @@
+# Trigger: verify per-file filtering preserves libibl-lite.a when optional libibl.a is absent; Voxolve fix 95f9c9f01b96e5f1aa014837b0f5367fbbba1424.
 # Trigger: validate FreeType WebAssembly longjmp ABI fix; remove package-level SUPPORT_LONGJMP override (Voxolve 4fbb31c262de1b533eb8300ce0da7c77edbb4c90).
 # Trigger: validate Mob axis-priority path following and matching WebAssembly SjLj final-link flags (Voxolve 71587742d5127592c1ed603b4a7c191544b725b9, 9c6948ab2f65e6854ad0631eda38bd9688d230d2).
 # Trigger: validate Voxolve Greedy Meshing sparse-row bitset traversal (source commit 9f256353a4898abd7ead312f2ece169de7d5a9cf).
