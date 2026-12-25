@@ -1,4 +1,5 @@
 name: Voxolve chunk branch mesher validation
+# Trigger: validate single-axis boundary fast path (Voxolve chunk ee7df21599dbdf3b952c02053f7a6280e9101036).
 # Trigger: validate cube-neighbor occlusion fast path (Voxolve chunk 88e291f2838034955c42e9a868702ec9567c4246).
 on:
   push:
