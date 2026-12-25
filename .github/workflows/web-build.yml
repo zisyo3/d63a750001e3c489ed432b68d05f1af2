@@ -964,3 +964,5 @@ jobs:
 # Trigger: revalidate Run 464 fix for io.open shadowing in Xmake font staging.
 
 # Trigger: verify anonymous Xmake net.http imports preserve io/os APIs after Run 465 scope review.
+
+# Trigger: validate Web client EM_ASM accent-color macro argument fix from Run 465.
