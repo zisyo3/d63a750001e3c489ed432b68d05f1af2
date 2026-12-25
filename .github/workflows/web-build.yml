@@ -987,3 +987,5 @@ jobs:
 # Trigger: share the validated WebAssembly compiler-cache namespace between Core and Web Client jobs.
 
 # Trigger: build only Filament libraries linked by Voxolve Web; skip unrelated SDK targets.
+
+# Trigger: validate corrected minimal Filament target invocation after shell line-break fix.
