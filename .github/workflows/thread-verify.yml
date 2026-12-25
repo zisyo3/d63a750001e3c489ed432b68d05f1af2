@@ -1,0 +1,59 @@
+name: Voxolve thread branch verification
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voxolve-thread-verification
+  cancel-in-progress: false
+
+jobs:
+  native-core:
+    name: Native core, physics, world and mesher
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out Voxolve thread branch
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: thread
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config libpng-dev
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.7"
+          package-cache: true
+          project-path: .
+
+      - name: Configure headless native build
+        run: xmake f -c -y -m release --with_client=n
+
+      - name: Build and run focused suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          for target in \
+            voxolve_core_tests \
+            voxolve_physics_world_tests \
+            voxolve_world_tests \
+            voxolve_mesher_tests \
+            voxolve_multiplayer_tests \
+            voxolve_network_tests; do
+            echo "===== build $target ====="
+            xmake -j "$(nproc)" -y "$target"
+            echo "===== run $target ====="
+            xmake run "$target"
+          done
