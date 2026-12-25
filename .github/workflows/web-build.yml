@@ -1004,3 +1004,4 @@ jobs:
 
 # Trigger: validate corrected minimal Filament target invocation after shell line-break fix.
 # Trigger: urgent Voxolve terrain continuity regression fix and continuity tests; source commits 4a976bb51f39 and b720ee6a8712.
+# Trigger: verify gameplay-loop streaming recovery patch fad9cb1ef5f84c638c696d6376bcbb0523f44493, ead5ed4587cec66b8092be522e09cec41034d806, 1d9f85780172b01715814b67e331283cd75fe7ca.
