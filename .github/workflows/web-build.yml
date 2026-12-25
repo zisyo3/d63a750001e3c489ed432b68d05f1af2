@@ -48,6 +48,7 @@
 # Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 # The main repository's free-tier build failures are not treated as source failures.
 name: WebAssembly core build
+# Trigger: validate standard climate calendar, seasonal sampling, and renderer integration in Voxolve main (source 885b465f601b9aa91eef6a355cf7ff4da2ea20a0).
 # Trigger: recheck Xmake project script-scope import correction in Voxolve.
 # Trigger: remove redundant Xmake 3.0.7 configure flags rejected before compilation.
 run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
@@ -181,6 +182,7 @@ jobs:
           xmake -j "$(nproc)" -v -D -y voxolve_world_tests
           xmake -j "$(nproc)" -v -D -y voxolve_mob_definition_tests
           xmake -j "$(nproc)" -v -D -y voxolve_mesher_tests
+          xmake -j "$(nproc)" -v -D -y voxolve_climate_tests
 
           output_file="$(find . -type f -name voxolve_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
@@ -214,6 +216,12 @@ jobs:
           cp "$network_test_file" "$network_test_wasm" dist/web-core/
           cp "$world_test_file" "$world_test_wasm" dist/web-core/
           cp "$mob_test_file" "$mob_test_wasm" dist/web-core/
+
+          climate_test_file="$(find . -type f -name voxolve_climate_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$climate_test_file"
+          climate_test_wasm="$(dirname "$climate_test_file")/voxolve_climate_tests.wasm"
+          test -f "$climate_test_wasm"
+          cp "$climate_test_file" "$climate_test_wasm" dist/web-core/
 
           mesher_test_file="$(find . -type f -name voxolve_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$mesher_test_file"
@@ -295,6 +303,7 @@ jobs:
           run_wasm_test voxolve_world_tests 120
           run_wasm_test voxolve_mob_definition_tests 120
           run_wasm_test voxolve_mesher_tests 120
+          run_wasm_test voxolve_climate_tests 60
           exit "$failed"
 
   filament-webgl:
