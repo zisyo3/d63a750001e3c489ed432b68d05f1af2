@@ -176,7 +176,7 @@ jobs:
           {
             echo "## Voxolve temporary multiplayer server"
             echo
-            printf '%s\n' "- **WebSocket endpoint:** `$ws_url`"
+            printf '%s\n' "- **WebSocket endpoint:** \\`$ws_url\\`"
             echo "- **Uptime:** $DURATION minutes"
             echo "- **Scheduled stop:** $stop_at"
             echo "- **Build run:** https://github.com/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN_ID"
