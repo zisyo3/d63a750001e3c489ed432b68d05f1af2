@@ -1,3 +1,4 @@
+# Trigger: verify FreeType and Lua C archives are built with the Wasm SjLj ABI selected by -fwasm-exceptions; Voxolve commits 3c6c4121 and 0dec50f6.
 # Trigger: verify per-file filtering preserves libibl-lite.a when optional libibl.a is absent; Voxolve fix 95f9c9f01b96e5f1aa014837b0f5367fbbba1424.
 # Trigger: verify Web client link uses Emscripten default SjLj for prebuilt C archives; Voxolve fix 623d092f5dcd63a75cec70c6cac371a1b3bf5f3e.
 # Trigger: validate FreeType WebAssembly longjmp ABI fix; remove package-level SUPPORT_LONGJMP override (Voxolve 4fbb31c262de1b533eb8300ce0da7c77edbb4c90).
