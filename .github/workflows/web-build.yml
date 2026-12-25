@@ -1027,3 +1027,4 @@ jobs:
 # Trigger: validate latest Web main-loop frame recovery and nonfatal save/action handling; Voxolve main b6ad9a4b16290c8e85a73d5a97bde4ed49276655.
 # Trigger: continuous bugfix / implementation / optimization cycle — validate Voxolve main e91737733b69772814a2866bda64d71764c22aa0.
 # Trigger: fix native server TBB runtime packaging across Xmake package directories and build missing Filament iblprefilter archive before install.
+# Trigger: validate Voxolve main Filament iblprefilter install fix 803c94363944001855aed7d20b51de21688d6d89 and native oneTBB runtime packaging fix.
