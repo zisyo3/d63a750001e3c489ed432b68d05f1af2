@@ -675,16 +675,32 @@ jobs:
           install -m 0755 "$server_binary" dist/native-server/voxolve_server
           tbb_proxy_library="$(find "$HOME/.xmake/packages" -name 'libtbbmalloc_proxy.so.2' -print -quit)"
           test -n "$tbb_proxy_library"
-          tbb_lib_dir="$(dirname "$tbb_proxy_library")"
-          cp -a "$tbb_lib_dir"/libtbb*.so* dist/native-server/lib/
+          # oneTBB may split its runtime libraries across different Xmake
+          # package directories. Copy every matching shared object, not only
+          # files adjacent to libtbbmalloc_proxy.so.2.
+          while IFS= read -r -d '' library; do
+            cp -Lf "$library" dist/native-server/lib/
+          done < <(find "$HOME/.xmake/packages" -name 'libtbb*.so*' -print0)
+          test -f dist/native-server/lib/libtbb.so.12
+          test -f dist/native-server/lib/libtbbmalloc_proxy.so.2
+          test -f dist/native-server/lib/libtbbmalloc.so.2
           git rev-parse HEAD > dist/native-server/source-commit.txt
           git branch --show-current > dist/native-server/source-branch.txt
-          ldd dist/native-server/voxolve_server | tee dist/native-server/ldd.txt
+          cat > dist/native-server/run-server.sh <<'LAUNCHER'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+          export LD_LIBRARY_PATH="$SCRIPT_DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          exec "$SCRIPT_DIR/voxolve_server" "$@"
+          LAUNCHER
+          chmod 0755 dist/native-server/run-server.sh
+          LD_LIBRARY_PATH="$PWD/dist/native-server/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+            ldd dist/native-server/voxolve_server | tee dist/native-server/ldd.txt
           if grep -q "not found" dist/native-server/ldd.txt; then
             echo "::error::Packaged native server has unresolved shared-library dependencies"
             exit 1
           fi
-          echo "Packaged native server and oneTBB runtime libraries."
+          echo "Packaged native server, launcher, and complete oneTBB runtime dependencies."
 
       - name: Upload native multiplayer server
         uses: actions/upload-artifact@v7.0.2
@@ -1010,3 +1026,4 @@ jobs:
 # Trigger: validate sandbox-compatible direct GNU Unifont mirror staging and gameplay/save recovery fixes; Voxolve main 4ad993c0defbc2254bd932dfa7185547604e9bc6, 00250551751afbb88b50abde89450842fe680d1f.
 # Trigger: validate latest Web main-loop frame recovery and nonfatal save/action handling; Voxolve main b6ad9a4b16290c8e85a73d5a97bde4ed49276655.
 # Trigger: continuous bugfix / implementation / optimization cycle — validate Voxolve main e91737733b69772814a2866bda64d71764c22aa0.
+# Trigger: fix native server TBB runtime packaging across Xmake package directories and build missing Filament iblprefilter archive before install.
