@@ -1,0 +1,75 @@
+name: Voxolve main C++ validation
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Voxolve branch, tag, or commit to validate
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voxolve-main-cpp-validation
+  cancel-in-progress: false
+
+jobs:
+  mesher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out Voxolve
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'push' && 'main' || inputs.ref }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+
+      - name: Restore Emscripten SDK
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
+          restore-keys: |
+            emsdk-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install or reuse Emscripten SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
+            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          fi
+          "$HOME/emsdk/emsdk" install 7.0.3
+          "$HOME/emsdk/emsdk" activate 7.0.3
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.7"
+          package-cache: false
+          build-cache: true
+          build-cache-key: voxolve-main-mesher-wasm-emsdk-7.0.3-xmake-3.0.7-v1
+
+      - name: Build and run mesher tests
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
+          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
+          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
+          emcc --version
+          xmake f -c -y -p wasm -a wasm32 -m release
+          xmake -j "$(nproc)" -v -D -y voxolve_mesher_tests
+          test_js="$(find . -type f -name voxolve_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$test_js"
+          test_wasm="$(dirname "$test_js")/voxolve_mesher_tests.wasm"
+          test -f "$test_wasm"
+          timeout --signal=TERM --kill-after=5s 180s node "$test_js"
