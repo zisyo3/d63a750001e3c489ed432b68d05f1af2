@@ -1028,3 +1028,4 @@ jobs:
 # Trigger: continuous bugfix / implementation / optimization cycle — validate Voxolve main e91737733b69772814a2866bda64d71764c22aa0.
 # Trigger: fix native server TBB runtime packaging across Xmake package directories and build missing Filament iblprefilter archive before install.
 # Trigger: validate Voxolve main Filament iblprefilter install fix 803c94363944001855aed7d20b51de21688d6d89 and native oneTBB runtime packaging fix.
+# Trigger: use exact Filament CMake target filament-iblprefilter from Voxolve main d64192127bccb08770d3f67dfa0adbc32f802a94.
