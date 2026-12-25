@@ -1,3 +1,4 @@
+# Trigger: run MOD package, block-definition, and world-definition regression suites for Voxolve content packages (source 5d6a876d977efd43f5a9f5bf44734246463de7ec).
 # Trigger: revalidate MOD crafting graph corrections on Voxolve main (source 5d6a876d977efd43f5a9f5bf44734246463de7ec).
 # Trigger: validate std-nature, std-structures, std-ocean, std-underground, and expanded std-military content in Voxolve main (source a7998349780b3c5432a0ba0ae9f7109c9b9708d1).
 # Trigger: rebuild Voxolve main after adding the missing Filament viewer archive to the Web SDK build recipe (source ee968ba28cec9e002a0e6433a7050418683c99d7).
@@ -677,6 +678,12 @@ jobs:
           xmake run voxolve_liquid_api_tests
           xmake run voxolve_network_tests
           xmake run voxolve_multiplayer_tests
+          xmake -j "$(nproc)" -y voxolve_mod_package_tests
+          xmake run voxolve_mod_package_tests
+          xmake -j "$(nproc)" -y voxolve_block_definition_tests
+          xmake run voxolve_block_definition_tests
+          xmake -j "$(nproc)" -y voxolve_world_definition_tests
+          xmake run voxolve_world_definition_tests
 
       - name: Package native multiplayer server
         shell: bash
