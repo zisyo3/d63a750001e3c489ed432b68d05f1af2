@@ -156,6 +156,7 @@ jobs:
           "$RUNNER_TEMP/cloudflared" --version
 
       - name: Run temporary multiplayer server and publish endpoint
+        id: server
         shell: bash
         env:
           DURATION: ${{ steps.settings.outputs.duration }}
@@ -197,6 +198,7 @@ jobs:
             sleep 1
           done
           (( listening == 1 )) || { cat "$server_log"; echo "::error::WebSocket listener did not become ready"; exit 1; }
+          echo "started=true" >> "$GITHUB_OUTPUT"
 
           "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" > "$tunnel_log" 2>&1 &
           tunnel_pid=$!
@@ -234,7 +236,7 @@ jobs:
 
       - name: Save world for the next server run
         id: save-world
-        if: always()
+        if: always() && steps.server.outputs.started == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: voxolve-world-save-${{ github.run_id }}
