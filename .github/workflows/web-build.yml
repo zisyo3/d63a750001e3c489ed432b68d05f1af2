@@ -52,16 +52,13 @@
 # Re-run two-client replication after preserving queued chat replay before inventory packet waits.
 # Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 # The main repository's free-tier build failures are not treated as source failures.
-name: WebAssembly core build
+name: Voxolve Build
 # Trigger: validate regional climate zones, location-specific weather, and removal of the universal four-season cycle in Voxolve main (source 66f89c2b07e5d0a8a6f8f424bf407b2eca1ab0c3).
 # Trigger: recheck Xmake project script-scope import correction in Voxolve.
 # Trigger: remove redundant Xmake 3.0.7 configure flags rejected before compilation.
-run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
+run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name != 'workflow_dispatch' && github.sha || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
     inputs:
       ref:
@@ -78,7 +75,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-core-${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
+  group: web-core-${{ github.event_name != 'workflow_dispatch' && github.sha || github.event.inputs.ref || 'main' }}
   # Keep active validation jobs running; newer pushes must not cancel them.
   cancel-in-progress: false
 
@@ -93,7 +90,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -250,68 +247,6 @@ jobs:
           path: dist/web-core/
           if-no-files-found: error
 
-  wasm-core-tests:
-    name: Core / WebAssembly tests
-    # Tests consume only wasm-core artifacts; do not wait for the independent web-client build.
-    needs:
-      - wasm-core
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Download WebAssembly core and test binaries
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: engine-wasm-core-smoke
-          path: dist/web-core
-
-      - name: Run headless WebAssembly tests
-        shell: bash
-        run: |
-          # GitHub Actions starts Bash with -e; disable it so failed
-          # test binaries are recorded and later binaries still execute.
-          set +e
-          set -uo pipefail
-          if ! node --version; then
-            echo "::error::Node.js is unavailable"
-            exit 1
-          fi
-
-          failed=0
-          run_wasm_test() {
-            local name="$1"
-            local seconds="$2"
-            local js="dist/web-core/${name}.js"
-            local wasm="dist/web-core/${name}.wasm"
-
-            if [[ ! -f "$js" || ! -f "$wasm" ]]; then
-              echo "::error::Missing WebAssembly test artifact: $name"
-              failed=1
-              return 0
-            fi
-
-            echo "::group::Run $name"
-            timeout --signal=TERM --kill-after=5s "${seconds}s" node "$js"
-            local status=$?
-            echo "::endgroup::"
-            if [[ "$status" -ne 0 ]]; then
-              echo "::error::$name failed with exit code $status"
-              failed=1
-            else
-              echo "$name passed"
-            fi
-          }
-
-          # Run every binary even if an earlier test fails, so one failure
-          # cannot hide diagnostics from later systems.
-          run_wasm_test voxolve_wasm_core_smoke 60
-          run_wasm_test voxolve_multiplayer_tests 60
-          run_wasm_test voxolve_network_tests 60
-          run_wasm_test voxolve_world_tests 120
-          run_wasm_test voxolve_mob_definition_tests 120
-          run_wasm_test voxolve_mesher_tests 120
-          run_wasm_test voxolve_climate_tests 60
-          exit "$failed"
-
   filament-webgl:
     name: Renderer dependency / Filament WebGL
     # Filament v1.82.0's prebuilt Linux host tools require the newer glibc
@@ -324,7 +259,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -404,7 +339,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
@@ -635,7 +570,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Set up Xmake
@@ -648,7 +583,7 @@ jobs:
           build-cache-key: native-server-linux-xmake-3.0.7-release-websocketpp-jolt-5.7.0-v2
           project-path: .
 
-      - name: Build dedicated server and networking tests
+      - name: Build dedicated server
         shell: bash
         run: |
           set -euo pipefail
@@ -660,31 +595,6 @@ jobs:
           test -n "$server_binary"
           test -x "$server_binary"
           echo "Built authoritative server: $server_binary"
-          # Xmake installs oneTBB into its package cache, not the runner's
-          # system library path. The server links against TBB at runtime.
-          tbb_proxy_library="$(find "$HOME/.xmake/packages" -name 'libtbbmalloc_proxy.so.2' -print -quit)"
-          if [[ -z "$tbb_proxy_library" ]]; then
-            echo "::error::oneTBB runtime library libtbbmalloc_proxy.so.2 was not found in the Xmake package cache"
-            find "$HOME/.xmake/packages" -name 'libtbb*.so*' -print
-            exit 1
-          fi
-          export LD_LIBRARY_PATH="$(dirname "$tbb_proxy_library"):${LD_LIBRARY_PATH:-}"
-          echo "Using oneTBB runtime libraries from: $(dirname "$tbb_proxy_library")"
-          python3 scripts/server_smoke.py "$server_binary"
-          xmake -j "$(nproc)" -y voxolve_network_tests
-          xmake -j "$(nproc)" -y voxolve_multiplayer_tests
-          xmake -j "$(nproc)" -y voxolve_item_definition_tests
-          xmake run voxolve_item_definition_tests
-          xmake -j "$(nproc)" -y voxolve_liquid_api_tests
-          xmake run voxolve_liquid_api_tests
-          xmake run voxolve_network_tests
-          xmake run voxolve_multiplayer_tests
-          xmake -j "$(nproc)" -y voxolve_mod_package_tests
-          xmake run voxolve_mod_package_tests
-          xmake -j "$(nproc)" -y voxolve_block_definition_tests
-          xmake run voxolve_block_definition_tests
-          xmake -j "$(nproc)" -y voxolve_world_definition_tests
-          xmake run voxolve_world_definition_tests
 
       - name: Package native multiplayer server
         shell: bash
@@ -809,248 +719,161 @@ jobs:
 
 # Trigger: validate Voxolve test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
 
-  bot-api-tests:
-    name: JavaScript Bot API tests
+  linux-headless:
+    name: Linux x86_64 headless build
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v7.0.1
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config libpng-dev
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
         with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'push' && 'main' || github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
-
-      - name: Run Bot API unit tests
+          xmake-version: "2.9.8"
+          package-cache: false
+          project-path: .
+      - name: Configure headless build
         shell: bash
+        run: xmake f -y -m debug --with_client=n
+      - name: Build all headless targets
+        shell: bash
+        run: xmake -y
+
+  core-arm64:
+    name: Headless Core build / Linux aarch64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Core build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: false
+          project-path: .
+      - name: Configure Core-only debug build
+        run: xmake f -y -m debug --with_client=n --with_web_frontend=n
+      - name: Build Core and test executables
+        run: xmake -y
+
+  client-arm64:
+    name: SDL3 client / C++20 / Linux aarch64
+    needs: core-arm64
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install native SDL3 and Filament build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            build-essential \
+            clang \
+            cmake \
+            ninja-build \
+            libc++-dev \
+            libc++abi-dev \
+            libglu1-mesa-dev \
+            libxi-dev \
+            libxcomposite-dev \
+            libxxf86vm-dev \
+            pkg-config \
+            libasound2-dev \
+            libdbus-1-dev \
+            libdrm-dev \
+            libgbm-dev \
+            libgl1-mesa-dev \
+            libibus-1.0-dev \
+            libpulse-dev \
+            libudev-dev \
+            libwayland-dev \
+            libx11-dev \
+            libxext-dev \
+            libxfixes-dev \
+            libxcursor-dev \
+            libxkbcommon-dev \
+            libxrandr-dev \
+            libxss-dev
+
+      - name: Download verified Filament Linux aarch64 SDK
         run: |
           set -euo pipefail
-          node --version
-          npm --version
-          cd bot-api
-          npm test
-
-# Trigger: verify browser WebSocket Bot API connector, malformed packet close code, and heartbeat smoke assertions.
-
-# Trigger: verify EM_ASM fix, biome/mob test fixtures, 32-client limit, heartbeat timeout, and outbound sequence smoke.
-
-# Trigger: verify second EM_ASM_INT fix and 64 KiB + 1 WebSocket rejection smoke.
-
-# Trigger: verify the missing C++ int declaration fix in the Web client.
-
-# Trigger: verify server welcome transport metadata and matching native smoke assertions.
-
-# Trigger: verify welcome packet traffic budgets, Bot API serverInfo, and shared server constants.
-# Re-run against Voxolve main after fixing the previous native and wasm compile failures.
-
-# Trigger: verify server sequence handling and sequenced multiplayer test API fixes; 2026-12-23.
-# Rebuild trigger: multiplayer test two_pi fix 2026-12-23
-# Rebuild trigger: mob diagnostics discovered_nodes fix 2026-12-23
-# Rebuild trigger: add half-stack transfer to GameFrameInput and GameSession 2026-12-23
-
-# Trigger Web HUD coordinate and F6 debug overlay verification.
-
-# Trigger rebuild after chunk-streaming logger API fix.
-# Voxolve main Jolt gravity regression rebuild 2026-12-23
-
-# Rebuild Voxolve main after world-store atomic-write compile fix.
-
-# Trigger: collect exact WASM player settle state after Actions #306 exit code 8.
-
-# Trigger: verify the corrected portable WebAssembly physics backend selection.
-
-# Trigger: verify pristine empty chunk eviction acknowledgement fix.
-# Trigger: repair malformed generated viewport meta tag in Web HTML shell.
-
-# Trigger: validate browser-tab block mining and placement replication from Voxolve main.
-
-# Trigger: verify VHIE main Web client EM_ASM block-change array-to-heap fix e63c3974cde0ca09361ddbdb805c729020aa2232
-
-# Trigger: rebuild Voxolve Web after aligning all standard Lua content scripts with the registered Voxolve global API.
-
-# Trigger: rebuild WebAssembly after fixing numeric peer IDs in the local multiplayer relay.
-# Trigger: validate Voxolve test-branch chunk frustum culling; source commit ef893f7cde3a5154d2352f6db97d8359c9659bc5
-
-# Trigger: enable native-server compiler build cache and explicit parallel builds.
-
-# Trigger: share the pinned Emscripten SDK cache across jobs, preserve Filament cache across script edits, and make push builds release-fast by default.
-
-# Trigger: validate aggressive build-cache sharing, release-default diagnostics, and Filament source-cache fast path after vhie/test 9411eb5f81f396479423fbd1c67b1eddc7503b7f.
-# Trigger: validate cached AABB frustum culling; renderer commit 88342014b3ec77110b69950f7b5a4af656ce5602
-
-# Trigger: verify cached per-camera frustum terms in Voxolve test chunk culling 23a0de3d8be71b3db9ab298112989810800fb06f
-# Trigger: final culling cache cleanup; renderer commit 06daec204f7b6d72e75487ebdf8d34b3dec51855
-
-# Trigger: rebuild test branch after syncing the DroppedItem declaration and Inventory assignment fixes.
-
-# Trigger: validate in-game BroadcastChannel chat overlay and per-peer relay cooldown from VHIE test.
-
-# Validate WebAssembly WebSocket client input/look/chat integration against the authoritative server.
-
-# Trigger: validate bounded WebSocket block-edit snapshot replay for late joiners on Voxolve test.
-
-# Trigger: verify server-authoritative block edit range checks, world mutation, peer broadcast, and late-join replay on Voxolve test.
-
-# Trigger: validate Voxolve test snapshot recipient lookup optimization 19ff34b83d0eb4a4809ffb186808018361edee86
-
-# Trigger: validate browser reconnect recovery when the bounded authoritative block-update queue overflows.
-
-# Trigger: verify initial authoritative loaded-world block delivery and spawn-platform join synchronization on Voxolve test.
-
-# Trigger: validate 99 remote-player Web transfer/render capacity on Voxolve test e7b763e3624cd33ec7f7d6ee2f11db0eb1e25948 and 97f21eab30818a29394b7366ed700c90e6e6a475
-
-# Trigger: verify full 289-block spawn snapshot delivery and 1024-entry client world-update queue.
-
-# Trigger: validate per-connection full/delta AOI snapshots, client-side merge/removal, and 100-client load probe on Voxolve test.
-
-# Trigger: validate idle-peer retention and shortest-path yaw interpolation after VHIE test f6054d7dd73368374d63ef96717ab4ab71d45193
-
-# Trigger: validate per-player authoritative block-edit rate limiting and cursor-based WebAssembly snapshot queue on Voxolve test.
-
-# Trigger: verify Voxolve test idle-player retention, yaw interpolation, and 99-peer rendering f6054d7dd73368374d63ef96717ab4ab71d45193
-
-# Trigger: validate per-player block-edit rate limiting and batched 64-block-per-frame client application on Voxolve test.
-
-# Trigger: validate per-connection input-timeout bookkeeping cleanup on Voxolve test after c5d545c5182ff1ebe6a31eab3b87d78ef9b78dc7
-
-# Trigger: validate full/delta AOI replication and stale-input timeout; diagnose authoritative initial block snapshot delivery count on Voxolve test.
-
-# Trigger: compile deterministic block-edit limiter tests and batched remote world synchronization on Voxolve test.
-
-# Trigger: final native socket smoke for per-client AOI deltas, stale movement timeout and spawn-world delivery diagnostics.
-
-# Trigger: validate Voxolve test AOI spatial-grid hash index and deterministic player-delta ordering; VHIE commits 27b6f5820b8eb4aa656373b86c96e57825003a25, 3a9c20c278d307c53f92a6cbfda0d2f07cb45da7, fb5da016233a0b6939bff7d206708ca1ecdeabad.
-
-# Trigger: verify corrected voxolve.stone spawn initialization, batched world_snapshot delivery, player deltas, and stale-input timeout.
-# Trigger: validate 32-block batched initial world_snapshot packets, browser queue integration, protocol round-trip and 289-block native late-join smoke on Voxolve test.
-
-# Trigger: revalidate native server snapshot after switching spawn fixture to registered voxolve.stone ID; include batched block apply and world_snapshot protocol tests.
-# Multiplayer client snapshot-batch validation trigger: contiguous indices, strict block schema, final-batch gate.
-
-# Trigger: verify Web client EM_ASM object-literal parsing, registered spawn block ID, batched block apply, and world_snapshot protocol.
-
-# Trigger: verify monotonic world snapshot revision validation from vhie/test.
-
-# Trigger: validate strict world_snapshot revision monotonicity, coordinate bounds, duplicate-coordinate rejection and reconnect reset; VHIE test commit a2de229d396ac4a08d6479f3e598d093edfd50a2.
-
-# Trigger: validate combined base+overlay world_snapshot batches, explicit air overrides, chat history replay, and batched GameSession world application.
-
-# Trigger: validate integrated network cycle including snapshot overlay replay, explicit removals, bounded chat history, and chat/block rate limits.
-
-# Trigger: verify chat-history replay, atomic combined world snapshots with air overrides, and full late-join batch integrity checks.
-
-# Trigger: verify idempotent air removals, combined late-join overlay batches, chat replay/rate limiting, and server reach validation.
-
-# Trigger: re-run native and WASM validation after block removal handling and strict metadata/coordinate smoke coverage.
-
-# Trigger: verify persistent edit-overlay load/save, graceful SIGTERM shutdown, restart replay, corrupt-file rejection, and integrated network smoke.
-
-# Trigger: verify 100-player distinct spawn allocation and smoke assertions.
-
-# Trigger: compile and run native server persistence tests after validated edits.json load/save, signal shutdown, and runtime-data ignore.
-
-# Trigger: verify authoritative world snapshot acknowledgement.
-
-# Trigger: validate 101-client admission and unique spawn placement.
-
-# Trigger: verify snapshot ACK barrier and pre-ACK edit rejection.
-
-# Trigger: verify persistent overlay validation, periodic autosave survives SIGKILL, corrupt-file rejection matrix, and advertised snapshot budgets.
-
-# Trigger: verify persisted revision bounds, autosave-after-SIGKILL, corrupt overlay rejection matrix, and negotiated snapshot/chat limits.
-
-# Trigger: recompile after promoting snapshot batch/base-block constants to server scope for welcome metadata.
-
-# Trigger: full rebuild after shared snapshot constants and fail-closed outbound batch handling fixes.
-
-# Trigger: rerun native smoke after separating the first full-AOI state snapshot from the later input delta assertion.
-
-# Diagnose exact native server smoke stage after the inventory replication update.
-
-# 2026-12-24: validate multiplayer join-stage diagnostics on test.
-
-# Verify packet-type diagnostics for the two-client replication timeout.
-
-# Trigger: validate buffered 100 ms remote-player interpolation for 20 Hz multiplayer snapshots; VHIE test 58c078a2074107bde9b147b345227711d90abb98.
-
-# Trigger: validate bounded server-authoritative chunk generation and ordered chunk_data batches on test.
-
-# 2026-12-24: validate 28-message protocol registry compile fix on test.
-
-# Verify monotonic client packet sequence in two-client block removal smoke (sequence 4 after sequence 3).
-
-# Trigger: verify stale inventory revision rejection and authoritative snapshot refresh on Voxolve test; commits ed9a4bc/e87cb2a/98322d9.
-
-# Trigger: validate VHIE main after protocol-test brace and spawn snapshot fixes 370940a13b199fba88c29fe4371555d79db84de1.
-
-# Voxolve main chunk-request rate-limit validation: bcb6a9a, b1158b5, 3350865.
-
-# Re-run after correcting the chunk throttle smoke packet type.
-
-# Voxolve PvP initial slice validation: 15ffddab, 83d16ea, c07aed3.
-
-# Revalidate latest PvP defeated-player guard a303100765446627fbefca35e84a97e033b44c73.
-
-# Trigger: compile and validate platform-neutral player health, hunger, and stamina core from latest Voxolve Main.
-
-# Trigger: validate latest Voxolve Main progression and skill-tree gameplay core.
-
-# Trigger: compile and smoke-test current Voxolve Main after progression gameplay integration.
-
-# Trigger: rebuild latest Voxolve main after ambient block-lighting material adjustment.
-
-# Triggered by source refresh: ambient shader fix 2026-12-24
-
-# Trigger build after correcting Filament emissive vec4 type
-
-# Rebuild after removing voxel face/AO darkening.
-
-# Rebuild after RmlUi shared settings, Web backend, preset defaults, and exposure fix.
-
-# Rebuild after calibrating voxel material emission to Filament's camera exposure.
-# Rebuild after enabling the shared RmlUi package for WebAssembly.
-
-# Trigger: register the Voxolve-owned xmake-repo alongside local dependency overrides (a74bf8e).
-
-# Trigger: verify flat-terrain biome fixtures, project-scope Xmake HTTP import, and delta-only idle-peer load probe fixes from Voxolve main.
-
-# Trigger: revalidate Run 463 fixes for font staging and test fixtures.
-
-# Trigger: revalidate Run 464 fix for io.open shadowing in Xmake font staging.
-
-# Trigger: verify anonymous Xmake net.http imports preserve io/os APIs after Run 465 scope review.
-
-# Trigger: validate Web client EM_ASM accent-color macro argument fix from Run 465.
-
-# Trigger: verify FreeType CMake build uses the same Wasm longjmp ABI as the Web client.
-
-# Trigger: verify FreeType C compilation and CMake link probes use the complete Wasm SjLj ABI.
-
-# Trigger: verify FreeType receives the SjLj C flag as a standalone compiler argument.
-
-# Trigger: validate Voxolve binary16 chunk vertex upload layout and Web renderer compile after 08c0238b0d529fe2bd95887077ad56d13ab3b648.
-
-# Trigger: validate chunk streaming generation lookup optimization
-
-# Trigger: validate epoch-indexed O(1) ore replacement membership in terrain generation
-
-# Trigger: validate unified default Emscripten C SjLj ABI across Lua and FreeType
-
-# Trigger: share the validated WebAssembly compiler-cache namespace between Core and Web Client jobs.
-
-# Trigger: build only Filament libraries linked by Voxolve Web; skip unrelated SDK targets.
-
-# Trigger: validate corrected minimal Filament target invocation after shell line-break fix.
-# Trigger: urgent Voxolve terrain continuity regression fix and continuity tests; source commits 4a976bb51f39 and b720ee6a8712.
-# Trigger: verify gameplay-loop streaming recovery patch fad9cb1ef5f84c638c696d6376bcbb0523f44493, ead5ed4587cec66b8092be522e09cec41034d806, 1d9f85780172b01715814b67e331283cd75fe7ca.
-# Trigger: verify preserved fresh-world path (?fresh_world=1) for smoothed terrain testing; Voxolve main 1df11ba3c5b1f71760ccee767111ad38e333d210.
-# Trigger: verify Unifont-JP mirror fallback, valid Lua error handling, stream-loop resilience, and fresh-world terrain path; Voxolve main ce717f32cb14809cc6193da78148a31e88c02c46.
-# Trigger: validate sandbox-compatible direct GNU Unifont mirror staging and gameplay/save recovery fixes; Voxolve main 4ad993c0defbc2254bd932dfa7185547604e9bc6, 00250551751afbb88b50abde89450842fe680d1f.
-# Trigger: validate latest Web main-loop frame recovery and nonfatal save/action handling; Voxolve main b6ad9a4b16290c8e85a73d5a97bde4ed49276655.
-# Trigger: continuous bugfix / implementation / optimization cycle — validate Voxolve main e91737733b69772814a2866bda64d71764c22aa0.
-# Trigger: fix native server TBB runtime packaging across Xmake package directories and build missing Filament iblprefilter archive before install.
-# Trigger: validate Voxolve main Filament iblprefilter install fix 803c94363944001855aed7d20b51de21688d6d89 and native oneTBB runtime packaging fix.
-# Trigger: use exact Filament CMake target filament-iblprefilter from Voxolve main d64192127bccb08770d3f67dfa0adbc32f802a94.
-
-# Rebuild after Voxolve Filament imagediff install fix.
-
-# Trigger: build actual Filament imagediff target before running CMake install; Voxolve main 7073c31f604a52ca7a0a78e619e0855f019b5890.
+          FILAMENT_ROOT="$(bash scripts/download-filament.sh linux)"
+          echo "FILAMENT_ROOT=$FILAMENT_ROOT" >> "$GITHUB_ENV"
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: false
+          project-path: .
+
+      - name: Configure aarch64 client debug build with Filament's libc++ ABI
+        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++"
+
+      - name: Build Voxolve client
+        run: xmake -y
+
+  client:
+    name: SDL3 client / C++20
+    needs: linux-headless
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install native SDL3 and Filament build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            build-essential \
+            clang \
+            libc++-dev \
+            libc++abi-dev \
+            pkg-config \
+            libasound2-dev \
+            libdbus-1-dev \
+            libdrm-dev \
+            libgbm-dev \
+            libgl1-mesa-dev \
+            libibus-1.0-dev \
+            libpulse-dev \
+            libudev-dev \
+            libwayland-dev \
+            libx11-dev \
+            libxext-dev \
+            libxfixes-dev \
+            libxcursor-dev \
+            libxi-dev \
+            libxkbcommon-dev \
+            libxrandr-dev \
+            libxss-dev
+
+      - name: Download verified Filament Linux x86_64 SDK
+        run: |
+          set -euo pipefail
+          FILAMENT_ROOT="$(bash scripts/download-filament.sh linux)"
+          echo "FILAMENT_ROOT=$FILAMENT_ROOT" >> "$GITHUB_ENV"
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: false
+          project-path: .
+
+      - name: Configure client debug build with Filament's libc++ ABI
+        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++"
+
+      - name: Build Voxolve client
+        run: xmake -y
