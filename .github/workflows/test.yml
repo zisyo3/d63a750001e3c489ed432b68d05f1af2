@@ -1,0 +1,349 @@
+name: Voxolve Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful build run ID
+        required: true
+        type: string
+      ref:
+        description: Source commit SHA
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: voxolve-tests-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  wasm-core-tests:
+    name: Core / WebAssembly tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download WebAssembly core and test binaries
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: engine-wasm-core-smoke
+          path: dist/web-core
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Run headless WebAssembly tests
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          node --version
+          failed=0
+          run_wasm_test() {
+            local name="$1"
+            local seconds="$2"
+            local js="dist/web-core/${name}.js"
+            local wasm="dist/web-core/${name}.wasm"
+            if [[ ! -f "$js" || ! -f "$wasm" ]]; then
+              echo "::error::Missing WebAssembly test artifact: $name"
+              failed=1
+              return 0
+            fi
+            echo "::group::Run $name"
+            timeout --signal=TERM --kill-after=5s "${seconds}s" node "$js"
+            local status=$?
+            echo "::endgroup::"
+            if [[ "$status" -ne 0 ]]; then
+              echo "::error::$name failed with exit code $status"
+              failed=1
+            else
+              echo "$name passed"
+            fi
+          }
+          run_wasm_test voxolve_wasm_core_smoke 60
+          run_wasm_test voxolve_multiplayer_tests 60
+          run_wasm_test voxolve_network_tests 60
+          run_wasm_test voxolve_world_tests 120
+          run_wasm_test voxolve_mob_definition_tests 120
+          run_wasm_test voxolve_mesher_tests 120
+          run_wasm_test voxolve_climate_tests 60
+          exit "$failed"
+
+  bot-api-tests:
+    name: JavaScript Bot API tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          repository: zisyo3/voxolve
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+      - name: Run Bot API unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          cd bot-api
+          npm test
+
+  native-server-tests:
+    name: Native server smoke and networking tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ inputs.ref }}
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.7"
+          package-cache: false
+          package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
+          build-cache: true
+          build-cache-key: native-server-linux-xmake-3.0.7-release-websocketpp-jolt-5.7.0-v2
+          project-path: .
+      - name: Build server and native test targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          xmake f -c -y -m release
+          for target in \
+            voxolve_server \
+            voxolve_network_tests \
+            voxolve_multiplayer_tests \
+            voxolve_item_definition_tests \
+            voxolve_liquid_api_tests \
+            voxolve_mod_package_tests \
+            voxolve_block_definition_tests \
+            voxolve_world_definition_tests; do
+            xmake -j "$(nproc)" -y "$target"
+          done
+      - name: Run server smoke and networking tests
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          failed=0
+          server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
+          if [[ -z "$server_binary" ]]; then
+            echo "::error::Native server binary is missing"
+            exit 1
+          fi
+          tbb_proxy_library="$(find "$HOME/.xmake/packages" -name 'libtbbmalloc_proxy.so.2' -print -quit)"
+          if [[ -z "$tbb_proxy_library" ]]; then
+            echo "::error::oneTBB runtime library libtbbmalloc_proxy.so.2 was not found"
+            find "$HOME/.xmake/packages" -name 'libtbb*.so*' -print
+            exit 1
+          fi
+          export LD_LIBRARY_PATH="$(dirname "$tbb_proxy_library"):${LD_LIBRARY_PATH:-}"
+          python3 scripts/server_smoke.py "$server_binary"
+          status=$?
+          if [[ "$status" -ne 0 ]]; then
+            echo "::error::Native server smoke failed with exit code $status"
+            failed=1
+          fi
+          for target in \
+            voxolve_item_definition_tests \
+            voxolve_liquid_api_tests \
+            voxolve_network_tests \
+            voxolve_multiplayer_tests \
+            voxolve_mod_package_tests \
+            voxolve_block_definition_tests \
+            voxolve_world_definition_tests; do
+            echo "::group::Run $target"
+            xmake run "$target"
+            status=$?
+            echo "::endgroup::"
+            if [[ "$status" -ne 0 ]]; then
+              echo "::error::$target failed with exit code $status"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+  linux-x86_64-tests:
+    name: Linux x86_64 headless tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ inputs.ref }}
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config libpng-dev
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: true
+          project-path: .
+      - name: Configure headless tests
+        run: xmake f -y -m debug --with_client=n
+      - name: Build test targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for target in \
+            voxolve_core_tests \
+            voxolve_multiplayer_tests \
+            voxolve_product_identity_tests \
+            voxolve_physics_world_tests \
+            voxolve_block_raycast_tests \
+            voxolve_dynamic_block_api_tests \
+            voxolve_liquid_api_tests \
+            voxolve_ui_api_tests \
+            voxolve_mob_definition_tests \
+            voxolve_item_definition_tests \
+            voxolve_block_definition_tests \
+            voxolve_obj_loader_tests \
+            voxolve_mod_package_tests \
+            voxolve_world_definition_tests \
+            voxolve_world_tests \
+            voxolve_climate_tests \
+            voxolve_world_store_tests \
+            voxolve_mesher_tests \
+            voxolve_profiler_tests \
+            voxolve_benchmark_tests \
+            voxolve_benchmark_preset_tests \
+            voxolve_benchmark_session_tests \
+            voxolve_network_tests; do
+            xmake -y "$target"
+          done
+      - name: Run test targets
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          failed=0
+          for target in \
+            voxolve_core_tests \
+            voxolve_multiplayer_tests \
+            voxolve_product_identity_tests \
+            voxolve_physics_world_tests \
+            voxolve_block_raycast_tests \
+            voxolve_dynamic_block_api_tests \
+            voxolve_liquid_api_tests \
+            voxolve_ui_api_tests \
+            voxolve_mob_definition_tests \
+            voxolve_item_definition_tests \
+            voxolve_block_definition_tests \
+            voxolve_obj_loader_tests \
+            voxolve_mod_package_tests \
+            voxolve_world_definition_tests \
+            voxolve_world_tests \
+            voxolve_climate_tests \
+            voxolve_world_store_tests \
+            voxolve_mesher_tests \
+            voxolve_profiler_tests \
+            voxolve_benchmark_tests \
+            voxolve_benchmark_preset_tests \
+            voxolve_benchmark_session_tests \
+            voxolve_network_tests; do
+            echo "::group::Run $target"
+            xmake run "$target"
+            status=$?
+            echo "::endgroup::"
+            if [[ "$status" -ne 0 ]]; then
+              echo "::error::$target failed with exit code $status"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+  linux-arm64-tests:
+    name: Linux aarch64 Core tests
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ inputs.ref }}
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.8"
+          package-cache: true
+          project-path: .
+      - name: Configure Core tests
+        run: xmake f -y -m debug --with_client=n --with_web_frontend=n
+      - name: Build test targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for target in \
+            voxolve_core_tests \
+            voxolve_product_identity_tests \
+            voxolve_physics_world_tests \
+            voxolve_block_raycast_tests \
+            voxolve_dynamic_block_api_tests \
+            voxolve_liquid_api_tests \
+            voxolve_ui_api_tests \
+            voxolve_mob_definition_tests \
+            voxolve_item_definition_tests \
+            voxolve_block_definition_tests \
+            voxolve_obj_loader_tests \
+            voxolve_mod_package_tests \
+            voxolve_world_definition_tests \
+            voxolve_world_tests \
+            voxolve_world_store_tests \
+            voxolve_mesher_tests \
+            voxolve_profiler_tests \
+            voxolve_benchmark_tests \
+            voxolve_benchmark_preset_tests \
+            voxolve_benchmark_session_tests; do
+            xmake -y "$target"
+          done
+      - name: Run test targets
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          failed=0
+          for target in \
+            voxolve_core_tests \
+            voxolve_product_identity_tests \
+            voxolve_physics_world_tests \
+            voxolve_block_raycast_tests \
+            voxolve_dynamic_block_api_tests \
+            voxolve_liquid_api_tests \
+            voxolve_ui_api_tests \
+            voxolve_mob_definition_tests \
+            voxolve_item_definition_tests \
+            voxolve_block_definition_tests \
+            voxolve_obj_loader_tests \
+            voxolve_mod_package_tests \
+            voxolve_world_definition_tests \
+            voxolve_world_tests \
+            voxolve_world_store_tests \
+            voxolve_mesher_tests \
+            voxolve_profiler_tests \
+            voxolve_benchmark_tests \
+            voxolve_benchmark_preset_tests \
+            voxolve_benchmark_session_tests; do
+            echo "::group::Run $target"
+            xmake run "$target"
+            status=$?
+            echo "::endgroup::"
+            if [[ "$status" -ne 0 ]]; then
+              echo "::error::$target failed with exit code $status"
+              failed=1
+            fi
+          done
+          exit "$failed"
