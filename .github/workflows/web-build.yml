@@ -59,6 +59,10 @@ name: Voxolve Build
 run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name != 'workflow_dispatch' && github.sha || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .build-trigger
   workflow_dispatch:
     inputs:
       ref:
@@ -90,7 +94,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
