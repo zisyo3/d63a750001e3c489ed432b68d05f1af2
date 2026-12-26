@@ -5,3 +5,6 @@ Fresh automatic repair cycle: 1798272588844
 Validate Voxolve main after font fallback and native compatibility fixes 76017984
 
 Validate Voxolve main f651647 (Web and native Filament fixes)
+
+Validate Voxolve main startup diagnostics, WebGL frame watchdog, silent packet-catch reporting, and Filament camera null guard.
+Source commits: d8876bd3001c3a9842a7681798b9fba0f5364418, 9ec40fd40cd3f375370c3c554c31a71ce2bad6a4
