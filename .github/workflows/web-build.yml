@@ -842,7 +842,7 @@ jobs:
   client:
     name: SDL3 client / C++20
     needs: linux-headless
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Check out Voxolve source
