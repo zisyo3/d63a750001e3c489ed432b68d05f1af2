@@ -263,7 +263,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -343,7 +343,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
@@ -574,7 +574,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Set up Xmake
@@ -741,7 +741,7 @@ jobs:
           project-path: .
       - name: Configure headless build
         shell: bash
-        run: xmake f -y -m debug --with_client=n
+        run: Voxolve_WITH_CLIENT=0 xmake f -y -m debug
       - name: Build all headless targets
         shell: bash
         run: xmake -y
@@ -763,7 +763,7 @@ jobs:
           package-cache: false
           project-path: .
       - name: Configure Core-only debug build
-        run: xmake f -y -m debug --with_client=n --with_web_frontend=n
+        run: Voxolve_WITH_CLIENT=0 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug
       - name: Build Core and test executables
         run: xmake -y
 
