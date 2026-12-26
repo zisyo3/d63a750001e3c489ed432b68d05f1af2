@@ -727,8 +727,12 @@ jobs:
     name: Linux x86_64 headless build
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out source
+      - name: Check out Voxolve source
         uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -741,7 +745,7 @@ jobs:
           project-path: .
       - name: Configure headless build
         shell: bash
-        run: Voxolve_WITH_CLIENT=0 xmake f -y -m debug
+        run: xmake f -y -m debug --with_client=n
       - name: Build all headless targets
         shell: bash
         run: xmake -y
@@ -750,8 +754,12 @@ jobs:
     name: Headless Core build / Linux aarch64
     runs-on: ubuntu-24.04-arm
     steps:
-      - name: Check out source
+      - name: Check out Voxolve source
         uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
       - name: Install Core build tools
         run: |
           sudo apt-get update
@@ -763,7 +771,7 @@ jobs:
           package-cache: false
           project-path: .
       - name: Configure Core-only debug build
-        run: Voxolve_WITH_CLIENT=0 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug
+        run: xmake f -y -m debug --with_client=n --with_web_frontend=n
       - name: Build Core and test executables
         run: xmake -y
 
@@ -773,8 +781,12 @@ jobs:
     runs-on: ubuntu-24.04-arm
 
     steps:
-      - name: Check out source
+      - name: Check out Voxolve source
         uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install native SDL3 and Filament build dependencies
         run: |
@@ -833,8 +845,12 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Check out source
+      - name: Check out Voxolve source
         uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
       - name: Install native SDL3 and Filament build dependencies
         run: |
