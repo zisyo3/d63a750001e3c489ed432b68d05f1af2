@@ -24,3 +24,5 @@ Validate Voxolve main explosion radius/power unification and Lua world-explosion
 Validate Voxolve multi-bot battle royale example and Bot API packet acceptance: 7124fd6c002f75bcf28c66af8bf9bd416a228e3e
 
 Validate latest Voxolve Bot API battle royale implementation: 57e793643eca57be369c236978095fe658559dfb
+
+Revalidate Bot API after correcting inventory revision validation, targeting boundary handling, and malformed team test source: a23835fdf65c236d198f2c0a9ba8ce4e2d365e53
