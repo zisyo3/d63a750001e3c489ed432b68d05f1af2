@@ -32,3 +32,5 @@ Validate persistent multi-bot combat example without winner/elimination logic: c
 Validate Voxolve bot navigation danger-level route costs and tests: b1ac16b649f39f9828c7f159798c1b6beb8514c7
 
 Validate standard MOD cleanup, recipe loop corrections and duplicate ownership: 1e99f279e3c2686b3f171711f5b8b4639b2c45f4
+
+Revalidate MOD cleanup with completed danger-aware navigation fix: db5e421d6cb80d3e6c10f462d5bf25de1c8c6985
