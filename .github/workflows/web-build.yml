@@ -1006,7 +1006,7 @@ jobs:
           project-path: .
 
       - name: Configure client debug build with Filament's libc++ ABI
-        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++"
+        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++" --policies=build.ccache:y
 
       - name: Build Voxolve client
         run: xmake -y
