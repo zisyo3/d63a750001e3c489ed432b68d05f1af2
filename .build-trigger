@@ -18,3 +18,5 @@ Recursive EM_ASM/EM_ASM_INT comma regression scan across all C/C++ files: Voxolv
 
 
 Validate Xmake cache reuse improvements: dynamic cache keys with restore prefixes, shared source-aware compiler cache, and dependency package cache for native x64/ARM64 plus Web targets. Workflow commit 2cd84b9b76b8990cd58afebce14b10c4d1b46c9d, 41d59c03fcec0fc1728de84fcdd7ce56daf28816
+
+Validate Voxolve main explosion radius/power unification and Lua world-explosion binding: a25707a730863913b37d58de07c0a51168db9b42
