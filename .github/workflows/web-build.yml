@@ -548,6 +548,36 @@ jobs:
           path: dist/web/
           if-no-files-found: error
 
+      - name: Publish browser client to demo
+        shell: bash
+        env:
+          DEMO_TOKEN: ${{ secrets.VOXOLVE_REPO_TOKEN }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test -n "$DEMO_TOKEN"
+          workdir="$(mktemp -d)"
+          trap 'rm -rf "$workdir"' EXIT
+          auth="$(printf 'x-access-token:%s' "$DEMO_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          git clone --depth 1 --branch main https://github.com/zisyo3/demo.git "$workdir/repo"
+          unset DEMO_TOKEN auth
+          mkdir -p "$workdir/repo"
+          rsync -a --delete --exclude='.git/' dist/web/ "$workdir/repo/"
+          cd "$workdir/repo"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Demo already up to date"
+            exit 0
+          fi
+          git commit -m "Deploy web client from $SOURCE_SHA"
+          git push origin HEAD:main
+          unset GIT_CONFIG_VALUE_0
+
 # Trigger: Voxolve test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
 
 # Trigger: fix Emscripten pthread pool linker argument f263c4e6a41727c4876250651888ac8a39d78bfd
