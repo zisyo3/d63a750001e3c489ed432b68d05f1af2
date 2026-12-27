@@ -95,7 +95,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Check all EM_ASM macro argument commas
         shell: bash
@@ -212,7 +212,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
         shell: bash
@@ -306,7 +306,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
         shell: bash
@@ -385,7 +385,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
         uses: actions/download-artifact@v8.0.2
@@ -638,7 +638,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Restore native-server Xmake build cache
         uses: actions/cache@v6.1.0
@@ -810,7 +810,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -853,7 +853,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
       - name: Install Core build tools
         run: |
           sudo apt-get update
@@ -896,7 +896,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install native SDL3 and Filament build dependencies
         run: |
@@ -976,7 +976,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install native SDL3 and Filament build dependencies
         run: |
