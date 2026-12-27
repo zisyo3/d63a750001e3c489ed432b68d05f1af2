@@ -156,8 +156,13 @@ jobs:
       - name: Restore wasm-core Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: wasm-core-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             wasm-core-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
@@ -439,8 +444,13 @@ jobs:
       - name: Restore web-client Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Restore web-client Xmake dependency packages
@@ -673,8 +683,13 @@ jobs:
       - name: Restore native-server Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Restore native-server Xmake dependency packages
@@ -848,8 +863,13 @@ jobs:
       - name: Restore linux-headless Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Restore linux-headless Xmake dependency packages
@@ -891,8 +911,13 @@ jobs:
       - name: Restore core-arm64 Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: core-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             core-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Restore core-arm64 Xmake dependency packages
@@ -969,8 +994,13 @@ jobs:
       - name: Restore client-arm64 Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: client-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             client-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Restore client-arm64 Xmake dependency packages
@@ -1044,8 +1074,13 @@ jobs:
       - name: Restore client-x64 Xmake build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: client-x64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          save-always: true
           restore-keys: |
             client-x64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Restore client-x64 Xmake dependency packages
