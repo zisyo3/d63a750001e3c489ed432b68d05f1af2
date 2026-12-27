@@ -36,3 +36,5 @@ Validate standard MOD cleanup, recipe loop corrections and duplicate ownership: 
 Revalidate MOD cleanup with completed danger-aware navigation fix: db5e421d6cb80d3e6c10f462d5bf25de1c8c6985
 
 Confirm standard MOD cleanup and Bot API danger-path tests after waypoint-count correction: bb9e7cc33e93095641b064bc443873dde4cbe9b3
+
+Validate precious metal worldgen and std MOD cleanup: dadd91beadd8234d467cca8178d5dff505d9ab8d
