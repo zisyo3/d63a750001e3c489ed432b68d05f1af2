@@ -169,85 +169,25 @@ jobs:
           build-cache: false
           project-path: .
 
-      - name: Configure and build WebAssembly core and test binaries
+      - name: Configure and build WebAssembly core
         timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
-          # Jolt is configured by its upstream CMake package recipe, not by
-          # Voxolve target flags. CMake reads these on its first configure.
           export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
           export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
           emcc --version
-          # Clear stale settings and apply the complete cross-compilation
-          # configuration atomically. Never configure once with host defaults.
-          # Platform detection in xmake.lua already selects the portable WASM
-          # core. Keep this headless configuration free of optional project
-          # switches; the Xmake CLI in the runner rejects those custom flags.
           xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
-          # Xmake accepts one target per build invocation. Keep these separate;
-          # the restored compiler cache makes the follow-up targets incremental.
           xmake -j "$(nproc)" -v -D -y voxolve_wasm_core_smoke
-          xmake -j "$(nproc)" -v -D -y voxolve_multiplayer_tests
-          xmake -j "$(nproc)" -v -D -y voxolve_network_tests
-          # The world suite creates eight concurrent readers; xmake configures
-          # an eight-worker pthread pool specifically for this target. C++
-          # exception handling uses native Wasm EH in both compilation and link.
-          # The Xmake target comment uses Lua syntax; this workflow remains YAML-only.
-          # World-system tests were updated for current world namespaces and Hotbar span API.
-          # Temporary trace markers isolate a wasm runtime crash in the COW test path.
-          xmake -j "$(nproc)" -v -D -y voxolve_world_tests
-          xmake -j "$(nproc)" -v -D -y voxolve_mob_definition_tests
-          xmake -j "$(nproc)" -v -D -y voxolve_mesher_tests
-          xmake -j "$(nproc)" -v -D -y voxolve_climate_tests
           xmake -j "$(nproc)" -v -D -y voxolve_game_streamer_compile
 
           output_file="$(find . -type f -name voxolve_wasm_core_smoke.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$output_file"
           output_dir="$(dirname "$output_file")"
-          wasm_file="$output_dir/voxolve_wasm_core_smoke.wasm"
-          test -f "$wasm_file"
-
-          multiplayer_test_file="$(find . -type f -name voxolve_multiplayer_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$multiplayer_test_file"
-          multiplayer_test_wasm="$(dirname "$multiplayer_test_file")/voxolve_multiplayer_tests.wasm"
-          test -f "$multiplayer_test_wasm"
-
-          network_test_file="$(find . -type f -name voxolve_network_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$network_test_file"
-          network_test_wasm="$(dirname "$network_test_file")/voxolve_network_tests.wasm"
-          test -f "$network_test_wasm"
-
-          world_test_file="$(find . -type f -name voxolve_world_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$world_test_file"
-          world_test_wasm="$(dirname "$world_test_file")/voxolve_world_tests.wasm"
-          test -f "$world_test_wasm"
-
-          mob_test_file="$(find . -type f -name voxolve_mob_definition_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$mob_test_file"
-          mob_test_wasm="$(dirname "$mob_test_file")/voxolve_mob_definition_tests.wasm"
-          test -f "$mob_test_wasm"
-
+          test -f "$output_dir/voxolve_wasm_core_smoke.wasm"
           mkdir -p dist/web-core
-          cp "$output_file" "$wasm_file" dist/web-core/
-          cp "$multiplayer_test_file" "$multiplayer_test_wasm" dist/web-core/
-          cp "$network_test_file" "$network_test_wasm" dist/web-core/
-          cp "$world_test_file" "$world_test_wasm" dist/web-core/
-          cp "$mob_test_file" "$mob_test_wasm" dist/web-core/
-
-          climate_test_file="$(find . -type f -name voxolve_climate_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$climate_test_file"
-          climate_test_wasm="$(dirname "$climate_test_file")/voxolve_climate_tests.wasm"
-          test -f "$climate_test_wasm"
-          cp "$climate_test_file" "$climate_test_wasm" dist/web-core/
-
-          mesher_test_file="$(find . -type f -name voxolve_mesher_tests.js -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$mesher_test_file"
-          mesher_test_wasm="$(dirname "$mesher_test_file")/voxolve_mesher_tests.wasm"
-          test -f "$mesher_test_wasm"
-          cp "$mesher_test_file" "$mesher_test_wasm" dist/web-core/
-
+          cp "$output_file" "$output_dir/voxolve_wasm_core_smoke.wasm" dist/web-core/
       - name: Print Xmake package failure diagnostics
         if: failure()
         shell: bash
@@ -262,6 +202,96 @@ jobs:
           name: engine-wasm-core-smoke
           path: dist/web-core/
           if-no-files-found: error
+
+  wasm-tests:
+    name: WebAssembly test compilation
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+
+      - name: Install build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake ninja-build python3
+
+      - name: Restore Emscripten SDK cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
+          restore-keys: |
+            emsdk-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install or reuse Emscripten SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
+            rm -rf "$HOME/emsdk"
+            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          fi
+          "$HOME/emsdk/emsdk" install 7.0.3
+          "$HOME/emsdk/emsdk" activate 7.0.3
+
+      - name: Restore WebAssembly test dependency cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: wasm-tests-packages-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-pthread-v1-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            wasm-tests-packages-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Restore WebAssembly test build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: wasm-tests-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**') }}
+          restore-keys: |
+            wasm-tests-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.7"
+          package-cache: false
+          build-cache: false
+          project-path: .
+
+      - name: Compile WebAssembly test targets
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
+          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
+          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
+          xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
+          for target in \
+            voxolve_multiplayer_tests \
+            voxolve_network_tests \
+            voxolve_world_tests \
+            voxolve_mob_definition_tests \
+            voxolve_mesher_tests \
+            voxolve_climate_tests; do
+            xmake -j "$(nproc)" -v -D -y "$target"
+          done
+
+      - name: Print Xmake package failure diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          if [[ -d "$HOME/.xmake/cache/packages" ]]; then
+            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 220 {} \;
+          fi
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
@@ -346,7 +376,6 @@ jobs:
   web-client:
     name: Build Voxolve Web client
     needs:
-      - wasm-core
       - filament-webgl
     runs-on: ubuntu-26.04
     timeout-minutes: 30
