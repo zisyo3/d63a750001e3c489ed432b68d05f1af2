@@ -565,7 +565,7 @@ jobs:
           git clone --depth 1 --branch main https://github.com/zisyo3/demo.git "$workdir/repo"
           unset DEMO_TOKEN auth
           mkdir -p "$workdir/repo"
-          rsync -a --delete --exclude='.git/' dist/web/ "$workdir/repo/"
+          rsync -a --exclude='.git/' dist/web/ "$workdir/repo/"
           cd "$workdir/repo"
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
