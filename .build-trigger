@@ -8,3 +8,6 @@ Validate Voxolve main f651647 (Web and native Filament fixes)
 
 Validate Voxolve main startup diagnostics, WebGL frame watchdog, silent packet-catch reporting, and Filament camera null guard.
 Source commits: d8876bd3001c3a9842a7681798b9fba0f5364418, 9ec40fd40cd3f375370c3c554c31a71ce2bad6a4
+
+Web EM_ASM macro comma fix + regression lint: 4cda283739df14a40477f23c8a24ba146a40f94b, b729f2ed0ec2611f27f03c39065b927efa9aca44
+Workflow lint step: 52ea61538d2884f3ad81f4083ee6667dd12d6e52
