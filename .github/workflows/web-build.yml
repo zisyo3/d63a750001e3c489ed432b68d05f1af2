@@ -97,6 +97,12 @@ jobs:
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
+      - name: Check all EM_ASM macro argument commas
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_em_asm_commas.py
+
       - name: Install build tools
         shell: bash
         run: |
