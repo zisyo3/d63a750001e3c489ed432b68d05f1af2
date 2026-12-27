@@ -362,7 +362,7 @@ jobs:
           path: |
             .deps/filament/v1.82.0
             .deps/filament/source-v1.82.0-web
-          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-pthreads-atomics-v1-filament-source-build-v2-minimal-web-libs
+          key: filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-pthreads-atomics-v1-filament-source-build-v3-minimal-web-libs
           restore-keys: |
             filament-web-${{ runner.os }}-${{ runner.arch }}-v1.82.0-
 
