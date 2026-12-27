@@ -406,6 +406,12 @@ jobs:
           project-path: .
 
       # Validate the merged Voxolve main branch.
+      - name: Check Emscripten EM_ASM macro comma safety
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_em_asm_commas.py src/client/web_main.cpp
+
       - name: Build Web client
         shell: bash
         env:
