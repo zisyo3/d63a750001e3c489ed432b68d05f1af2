@@ -153,14 +153,20 @@ jobs:
             ~/.xmake/cache/packages
           key: xmake-wasm-packages-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-pthread-v1-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
 
+      - name: Restore wasm-core Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: wasm-core-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            wasm-core-build-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.0.7"
           package-cache: false
           package-cache-key: wasm-core-wasm-eh-jolt-pthread-abi-v4-jolt-wasm
-          build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-3.0.7-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
+          build-cache: false
           project-path: .
 
       - name: Configure and build WebAssembly core and test binaries
@@ -179,7 +185,7 @@ jobs:
           # Platform detection in xmake.lua already selects the portable WASM
           # core. Keep this headless configuration free of optional project
           # switches; the Xmake CLI in the runner rejects those custom flags.
-          xmake f -c -y -p wasm -a wasm32 -m release
+          xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
           # Xmake accepts one target per build invocation. Keep these separate;
           # the restored compiler cache makes the follow-up targets incremental.
           xmake -j "$(nproc)" -v -D -y voxolve_wasm_core_smoke
@@ -401,14 +407,29 @@ jobs:
           "$HOME/emsdk/emsdk" install 7.0.3
           "$HOME/emsdk/emsdk" activate 7.0.3
 
+      - name: Restore web-client Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+      - name: Restore web-client Xmake dependency packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: web-client-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            web-client-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.0.7"
           package-cache: false
           package-cache-key: web-client-full-pthread-abi-v21-jolt-pthread-abi-lua-sjlj-png-ports
-          build-cache: true
-          build-cache-key: web-client-wasm32-emsdk-7.0.3-xmake-3.0.7-pthread-v21-lua-sjlj-skip-wasm-probe-png-ports-filament-1.82.0
+          build-cache: false
           project-path: .
 
       # Validate the merged Voxolve main branch.
@@ -448,7 +469,7 @@ jobs:
           fi
 
           # The wasm platform disables the native client automatically.
-          xmake f -c -y -p wasm -a wasm32 -m release --with_web_frontend=y \
+          xmake f -c -y -p wasm -a wasm32 -m release --with_web_frontend=y --policies=build.ccache:y \
             "${diagnostics_args[@]}" \
             --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
 
@@ -590,14 +611,29 @@ jobs:
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
           token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
 
+      - name: Restore native-server Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+      - name: Restore native-server Xmake dependency packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: native-server-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            native-server-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.0.7"
           package-cache: false
           package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
-          build-cache: true
-          build-cache-key: native-server-linux-xmake-3.0.7-release-websocketpp-jolt-5.7.0-v2
+          build-cache: false
           project-path: .
 
       - name: Build dedicated server
@@ -606,7 +642,7 @@ jobs:
           set -euo pipefail
           # No Filament SDK is configured in this headless server job, so
           # xmake.lua does not declare desktop/web client targets.
-          xmake f -c -y -m release
+          xmake f -c -y -m release --policies=build.ccache:y
           xmake -j "$(nproc)" -y voxolve_server
           server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
           test -n "$server_binary"
@@ -750,6 +786,22 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes build-essential pkg-config libpng-dev
+      - name: Restore linux-headless Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+      - name: Restore linux-headless Xmake dependency packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: linux-headless-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            linux-headless-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
@@ -758,7 +810,7 @@ jobs:
           project-path: .
       - name: Configure headless build
         shell: bash
-        run: xmake f -y -m debug --with_client=n
+        run: xmake f -y -m debug --with_client=n --policies=build.ccache:y
       - name: Build all headless targets
         shell: bash
         run: xmake -y
@@ -777,6 +829,22 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes build-essential pkg-config
+      - name: Restore core-arm64 Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: core-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            core-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+      - name: Restore core-arm64 Xmake dependency packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: core-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            core-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
@@ -784,7 +852,7 @@ jobs:
           package-cache: false
           project-path: .
       - name: Configure Core-only debug build
-        run: xmake f -y -m debug --with_client=n --with_web_frontend=n
+        run: xmake f -y -m debug --with_client=n --with_web_frontend=n --policies=build.ccache:y
       - name: Build Core and test executables
         run: xmake -y
 
@@ -839,6 +907,22 @@ jobs:
           FILAMENT_ROOT="$(bash scripts/download-filament.sh linux)"
           echo "FILAMENT_ROOT=$FILAMENT_ROOT" >> "$GITHUB_ENV"
 
+      - name: Restore client-arm64 Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: client-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            client-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+      - name: Restore client-arm64 Xmake dependency packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: client-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            client-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
@@ -847,7 +931,7 @@ jobs:
           project-path: .
 
       - name: Configure aarch64 client debug build with Filament's libc++ ABI
-        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++"
+        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++" --policies=build.ccache:y
 
       - name: Build Voxolve client
         run: xmake -y
@@ -898,6 +982,22 @@ jobs:
           FILAMENT_ROOT="$(bash scripts/download-filament.sh linux)"
           echo "FILAMENT_ROOT=$FILAMENT_ROOT" >> "$GITHUB_ENV"
 
+      - name: Restore client-x64 Xmake build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: build/.build_cache
+          key: client-x64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          restore-keys: |
+            client-x64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
+      - name: Restore client-x64 Xmake dependency packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: client-x64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
+          restore-keys: |
+            client-x64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
       - name: Set up Xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:
