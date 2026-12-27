@@ -411,6 +411,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/check_em_asm_commas.py src/client/web_main.cpp
+          python3 scripts/check_em_asm_commas.py src/client/web_hud.cpp
 
       - name: Build Web client
         shell: bash
