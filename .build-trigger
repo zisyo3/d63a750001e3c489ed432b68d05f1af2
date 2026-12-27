@@ -11,3 +11,5 @@ Source commits: d8876bd3001c3a9842a7681798b9fba0f5364418, 9ec40fd40cd3f375370c3c
 
 Web EM_ASM macro comma fix + regression lint: 4cda283739df14a40477f23c8a24ba146a40f94b, b729f2ed0ec2611f27f03c39065b927efa9aca44
 Workflow lint step: 52ea61538d2884f3ad81f4083ee6667dd12d6e52
+
+Web HUD EM_ASM IIFE fix and checker coverage: 3ed909d8ac0c86113b99e8c63fc6b93cb34cb047, 6ff1d41a96163e68fcdc906e1ad9a349f469a302
