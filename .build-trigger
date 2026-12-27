@@ -38,3 +38,5 @@ Revalidate MOD cleanup with completed danger-aware navigation fix: db5e421d6cb80
 Confirm standard MOD cleanup and Bot API danger-path tests after waypoint-count correction: bb9e7cc33e93095641b064bc443873dde4cbe9b3
 
 Validate precious metal worldgen and std MOD cleanup: dadd91beadd8234d467cca8178d5dff505d9ab8d
+
+Validate standard core coal/copper and precious metal worldgen additions: 950edfdb50a8a09aea60cce96a317767072f9b98
