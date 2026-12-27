@@ -1,0 +1,40 @@
+name: Voxolve Bot API tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .build-trigger
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag, or commit in zisyo3/voxolve"
+        required: true
+        default: "main"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  bot-api-tests:
+    name: JavaScript Bot API tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || 'main' }}
+          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run syntax and unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          cd bot-api
+          npm test

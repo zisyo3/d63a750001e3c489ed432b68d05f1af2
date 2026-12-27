@@ -22,3 +22,5 @@ Validate Xmake cache reuse improvements: dynamic cache keys with restore prefixe
 Validate Voxolve main explosion radius/power unification and Lua world-explosion binding: a25707a730863913b37d58de07c0a51168db9b42
 
 Validate Voxolve multi-bot battle royale example and Bot API packet acceptance: 7124fd6c002f75bcf28c66af8bf9bd416a228e3e
+
+Validate latest Voxolve Bot API battle royale implementation: 57e793643eca57be369c236978095fe658559dfb
