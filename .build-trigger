@@ -30,3 +30,5 @@ Revalidate Bot API after correcting inventory revision validation, targeting bou
 Validate persistent multi-bot combat example without winner/elimination logic: c98782ec3194dcb93a515f17666844894d88aa05
 
 Validate Voxolve bot navigation danger-level route costs and tests: b1ac16b649f39f9828c7f159798c1b6beb8514c7
+
+Validate standard MOD cleanup, recipe loop corrections and duplicate ownership: 1e99f279e3c2686b3f171711f5b8b4639b2c45f4
