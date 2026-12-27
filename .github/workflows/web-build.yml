@@ -258,8 +258,13 @@ jobs:
       - name: Restore WebAssembly test build cache
         uses: actions/cache@v6.1.0
         with:
-          path: build/.build_cache
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
           key: wasm-tests-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**') }}
+          save-always: true
           restore-keys: |
             wasm-tests-build-${{ runner.os }}-${{ runner.arch }}-xmake-
 
