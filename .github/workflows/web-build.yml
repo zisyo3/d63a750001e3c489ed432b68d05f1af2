@@ -564,7 +564,7 @@ jobs:
           archive_path = pathlib.Path(sys.argv[1])
           web_root = pathlib.Path(sys.argv[2])
           required = {
-              "package/eruda.min.js": web_root / "vendor/eruda/eruda.min.js",
+              "package/eruda.js": web_root / "vendor/eruda/eruda.js",
               "package/LICENSE": web_root / "licenses/eruda-MIT.txt",
           }
           with tarfile.open(archive_path, "r:gz") as archive:
@@ -594,7 +594,7 @@ jobs:
             } catch (_) {}
             if (!enabled) return;
             var script = document.createElement("script");
-            script.src = new URL("vendor/eruda/eruda.min.js", document.baseURI).href;
+            script.src = new URL("vendor/eruda/eruda.js", document.baseURI).href;
             script.onload = function () {
               if (window.eruda && typeof window.eruda.init === "function") window.eruda.init();
             };
