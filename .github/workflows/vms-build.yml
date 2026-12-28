@@ -58,10 +58,10 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: |
-            tools/mod-studio/build/.build_cache
-            tools/mod-studio/build/.objs
-            tools/mod-studio/build/.deps
-            tools/mod-studio/build/linux
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/linux
             .build/ui/fonts
           key: vms-linux-build-${{ runner.os }}-${{ runner.arch }}-xmake-3.0.7-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'tools/mod-studio/**', 'src/client/rmlui_backend/**', 'scripts/ui_font.lua') }}
           save-always: true
@@ -82,7 +82,7 @@ jobs:
           set -euo pipefail
           xmake f -c -y -p linux -a x86_64 -m release --policies=build.ccache:y -P tools/mod-studio
           xmake -P tools/mod-studio -j "$(nproc)" -v -D -y mod_studio
-          executable="$(find tools/mod-studio -type f -name mod_studio -not -path '*/.git/*' -print -quit)"
+          executable="$(find build/linux/x86_64/release -maxdepth 1 -type f -name mod_studio -not -path '*/.git/*' -print -quit)"
           test -n "$executable"
           test -x "$executable"
           mkdir -p dist/vms-linux/assets dist/vms-linux/.build/ui/fonts
@@ -160,10 +160,10 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: |
-            tools/mod-studio/build/.build_cache
-            tools/mod-studio/build/.objs
-            tools/mod-studio/build/.deps
-            tools/mod-studio/build/wasm
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
             .build/ui/fonts
           key: vms-wasm-build-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'tools/mod-studio/**', 'src/client/rmlui_backend/**', 'scripts/ui_font.lua') }}
           save-always: true
@@ -188,7 +188,7 @@ jobs:
           emcc --version
           xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y -P tools/mod-studio
           xmake -P tools/mod-studio -j "$(nproc)" -v -D -y mod_studio
-          html="$(find tools/mod-studio -type f -name 'mod_studio.html' -not -path '*/.git/*' -print -quit)"
+          html="$(find build/wasm/wasm32/release -type f -name 'mod_studio.html' -not -path '*/.git/*' -print -quit)"
           test -n "$html"
           output_dir="$(dirname "$html")"
           test -f "$output_dir/mod_studio.js"
