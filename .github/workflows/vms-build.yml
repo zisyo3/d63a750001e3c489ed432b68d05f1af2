@@ -39,9 +39,9 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --yes build-essential clang pkg-config cmake ninja-build \\
-            libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \\
-            libxfixes-dev libxss-dev libxkbcommon-dev libwayland-dev libasound2-dev \\
+          sudo apt-get install --yes build-essential clang pkg-config cmake ninja-build \
+            libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \
+            libxfixes-dev libxss-dev libxkbcommon-dev libwayland-dev libasound2-dev \
             libpulse-dev libudev-dev libdbus-1-dev libdrm-dev libgbm-dev libibus-1.0-dev
 
       - name: Restore VMS Xmake dependency cache
@@ -90,7 +90,7 @@ jobs:
           cp -a tools/mod-studio/assets/. dist/vms-linux/assets/
           cp .build/ui/fonts/Unifont-JP.otf .build/ui/fonts/OFL-1.1.txt dist/vms-linux/.build/ui/fonts/
           git rev-parse HEAD > dist/vms-linux/source-commit.txt
-          printf '%s\\n' "Run ./mod_studio from this directory." > dist/vms-linux/README.txt
+          printf '%s\n' "Run ./mod_studio from this directory." > dist/vms-linux/README.txt
           tar -C dist -czf dist/voxolve-mod-studio-linux-x86_64.tar.gz vms-linux
 
       - name: Upload Linux VMS
