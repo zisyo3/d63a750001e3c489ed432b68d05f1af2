@@ -1,3 +1,3 @@
-Voxolve source commit: 5a15b968cbb9681c58c604d2fc3a26682468286e
-Triggered at: 2026-12-28T03:05:00Z
-Reason: Publish Voxolve Mod Studio alongside the latest Web client.
+Voxolve source commit: 869af1d81a2d7b653f447fbc10664a8c2ed4536b
+Triggered at: 2026-12-28T03:35:00Z
+Reason: Publish the Lua-first Mod Studio with VMS project save/load and MOD ZIP export.
