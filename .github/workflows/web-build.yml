@@ -544,6 +544,85 @@ jobs:
             Cross-Origin-Embedder-Policy: require-corp
           HEADERS
 
+      # Eruda is bundled locally but loaded only when explicitly enabled with
+      # ?eruda=true or localStorage["active-eruda"] = "true".
+      - name: Integrate optional Eruda mobile debugger
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v npm >/dev/null 2>&1 || { echo "::error::npm is required to package Eruda"; exit 1; }
+          package_dir="$(mktemp -d)"
+          trap 'rm -rf "$package_dir"' EXIT
+          npm pack eruda@3.4.3 --ignore-scripts --json --pack-destination "$package_dir" > "$package_dir/pack.json"
+          tarball="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))[0]["filename"])' "$package_dir/pack.json")"
+          mkdir -p dist/web/vendor/eruda dist/web/licenses
+          python3 - "$package_dir/$tarball" dist/web <<'PY'
+          import pathlib
+          import sys
+          import tarfile
+
+          archive_path = pathlib.Path(sys.argv[1])
+          web_root = pathlib.Path(sys.argv[2])
+          required = {
+              "package/eruda.min.js": web_root / "vendor/eruda/eruda.min.js",
+              "package/LICENSE": web_root / "licenses/eruda-MIT.txt",
+          }
+          with tarfile.open(archive_path, "r:gz") as archive:
+              for member_name, destination in required.items():
+                  member = archive.getmember(member_name)
+                  if not member.isfile() or member.size <= 0 or member.size > 5_000_000:
+                      raise SystemExit(f"Invalid Eruda package member: {member_name}")
+                  source = archive.extractfile(member)
+                  if source is None:
+                      raise SystemExit(f"Cannot read Eruda package member: {member_name}")
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  destination.write_bytes(source.read())
+          PY
+          python3 - dist/web <<'PY'
+          import pathlib
+          import sys
+
+          web_root = pathlib.Path(sys.argv[1])
+          marker = "/* VOXOLVE_OPTIONAL_ERUDA_LOADER */"
+          loader = """<script>
+          /* VOXOLVE_OPTIONAL_ERUDA_LOADER */
+          (function () {
+            var enabled = false;
+            try {
+              enabled = new URLSearchParams(window.location.search).get("eruda") === "true" ||
+                window.localStorage.getItem("active-eruda") === "true";
+            } catch (_) {}
+            if (!enabled) return;
+            var script = document.createElement("script");
+            script.src = new URL("vendor/eruda/eruda.min.js", document.baseURI).href;
+            script.onload = function () {
+              if (window.eruda && typeof window.eruda.init === "function") window.eruda.init();
+            };
+            script.onerror = function () { console.warn("Voxolve: Eruda failed to load."); };
+            document.head.appendChild(script);
+          })();
+          </script>"""
+          documents = [
+              web_root / "voxolve_web_client.html",
+              web_root / "index.html",
+          ]
+          for document in documents:
+              html = document.read_text(encoding="utf-8")
+              if marker in html:
+                  continue
+              if "</body>" in html:
+                  html = html.replace("</body>", loader + "\\n</body>", 1)
+              elif "</html>" in html:
+                  html = html.replace("</html>", loader + "\\n</html>", 1)
+              else:
+                  html += "\\n" + loader + "\\n"
+              document.write_text(html, encoding="utf-8")
+          PY
+          test -s dist/web/vendor/eruda/eruda.min.js
+          test -s dist/web/licenses/eruda-MIT.txt
+          grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/index.html
+          grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/voxolve_web_client.html
+
       - name: Verify Pages document root
         shell: bash
         run: |
