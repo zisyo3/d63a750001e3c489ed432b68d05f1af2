@@ -1,0 +1,52 @@
+<rml>
+<head><title>Voxolve Mod Studio</title><link type="text/rcss" href="mod_studio.rcss"/></head>
+<body><div id="studio-window">
+<div id="studio-toolbar"><div class="studio-tool-group"><button id="studio-graph-undo">Undo</button><button id="studio-graph-redo">Redo</button><span class="studio-tool-separator"></span><button id="studio-group-nodes">Group</button><button id="studio-ungroup-nodes">Ungroup</button><button id="studio-create-frame">Create frame</button><button id="studio-remove-frame">Remove frame</button><button id="studio-copy-nodes">Copy</button><button id="studio-paste-nodes">Paste</button><button id="studio-clear-selection">Clear selection</button></div><div class="studio-tool-group studio-view-tools"><span id="studio-selection-count">0 selected</span><button id="studio-zoom-out">−</button><button id="studio-zoom-reset">100%</button><button id="studio-zoom-in">+</button></div><div class="studio-tool-spacer"></div><div class="studio-tool-group"><button id="studio-new">New</button><button id="studio-open">Open</button><button id="studio-save">Save</button><button id="studio-export-zip">Export ZIP</button></div></div>
+<div id="studio-metadata"><label><span id="studio-label-id">MOD ID</span><input id="studio-meta-id" value="my_mod"/></label><label><span id="studio-label-name">Name</span><input id="studio-meta-name" value="My Mod"/></label><label><span id="studio-label-version">Version</span><input id="studio-meta-version" value="1.0.0"/></label><label><span id="studio-label-description">Description</span><input id="studio-meta-description" value="A Voxolve MOD."/></label></div>
+<div id="studio-workspace"><aside id="studio-sidebar"><h2 id="studio-visual-title">Node palette</h2><button id="studio-add-block">+ Block</button><button id="studio-add-item">+ Item</button><button id="studio-add-mob">+ Mob</button><button id="studio-add-recipe">+ Recipe</button><button id="studio-add-liquid">+ Liquid</button><button id="studio-add-effect">+ Effect</button><p>Select an item or block output, then click a recipe input to connect it. Ctrl-click adds or removes nodes from the selection. Drag any selected node to move the whole selection. Middle-drag to pan; use the wheel or the zoom controls to zoom. The toolbar shows the selection count. Copy and paste keeps links between copied nodes.</p></aside>
+<main id="studio-editor"><div id="studio-visual"><div id="studio-entry-list"></div></div></main>
+<aside id="studio-inspector"><div id="studio-active-file">Select a node</div>
+<label id="studio-entry-id-label">Identifier</label><input id="studio-entry-id" value="example"/>
+<label id="studio-entry-name-label">Name</label><input id="studio-entry-name" value="Example"/>
+<label id="studio-entry-image-label">Texture path</label><input id="studio-entry-image" value="textures/example.png"/>
+<label id="studio-entry-value-label">Hardness / Health</label><input id="studio-entry-value" type="number" value="1"/>
+<label id="studio-entry-speed-label">Speed</label><input id="studio-entry-speed" type="number" value="1"/>
+<label id="studio-entry-item-kind-label">Item category (material/food/tool/weapon/throwable)</label><input id="studio-entry-item-kind" value="material"/>
+<label id="studio-entry-rarity-label">Rarity</label><input id="studio-entry-rarity" type="number" value="1"/>
+<label id="studio-entry-model-label">3D model (.obj)</label><input id="studio-entry-model" value=""/>
+<label id="studio-entry-motion-idle-label">Idle animation ID</label><input id="studio-entry-motion-idle" value=""/>
+<label id="studio-entry-motion-attack-label">Attack animation ID</label><input id="studio-entry-motion-attack" value=""/>
+<label id="studio-entry-motion-mining-label">Mining animation ID</label><input id="studio-entry-motion-mining" value=""/>
+<label id="studio-entry-motion-place-label">Place animation ID</label><input id="studio-entry-motion-place" value=""/>
+<div id="studio-mob-options" style="display:none">
+<button id="studio-mob-spawn-toggle" class="studio-inspector-section-toggle">+ Spawn conditions</button>
+<div id="studio-mob-spawn-body" style="display:none">
+<label id="studio-mob-spawn-weight-label">Natural spawn frequency (0 disables)</label><input id="studio-mob-spawn-weight" type="number" value="0"/>
+<label id="studio-mob-spawn-interval-label">Spawn check interval (seconds)</label><input id="studio-mob-spawn-interval" type="number" value="3"/>
+<label id="studio-mob-spawn-maximum-label">Maximum nearby population</label><input id="studio-mob-spawn-maximum" type="number" value="16"/>
+<label id="studio-mob-spawn-min-light-label">Minimum light (0–15)</label><input id="studio-mob-spawn-min-light" type="number" value="0"/>
+<label id="studio-mob-spawn-max-light-label">Maximum light (0–15)</label><input id="studio-mob-spawn-max-light" type="number" value="15"/>
+<label id="studio-mob-spawn-biomes-label">Allowed biomes (optional, comma-separated IDs)</label><input id="studio-mob-spawn-biomes" value="" placeholder="forest, plains"/>
+<label id="studio-mob-spawn-ground-label">Allowed ground blocks (optional, IDs)</label><input id="studio-mob-spawn-ground" value="" placeholder="grass, dirt"/>
+<label id="studio-mob-spawn-liquids-label">Required liquids (optional, IDs)</label><input id="studio-mob-spawn-liquids" value="" placeholder="water"/>
+</div>
+<button id="studio-mob-behavior-toggle" class="studio-inspector-section-toggle">+ Summoning &amp; AI</button>
+<div id="studio-mob-behavior-body" style="display:none">
+<label id="studio-mob-summon-mob-label">Mob to summon with this one (local node ID)</label><input id="studio-mob-summon-mob" value=""/>
+<label id="studio-mob-summon-count-label">Summon count (1–32)</label><input id="studio-mob-summon-count" type="number" value="1"/>
+<label id="studio-mob-summon-radius-label">Summon radius</label><input id="studio-mob-summon-radius" type="number" value="4"/>
+<label id="studio-mob-detection-range-label">Target detection range</label><input id="studio-mob-detection-range" type="number" value="16"/>
+<label id="studio-mob-wander-radius-label">Wander radius</label><input id="studio-mob-wander-radius" type="number" value="8"/>
+<label id="studio-mob-wander-interval-label">Wander interval (seconds)</label><input id="studio-mob-wander-interval" type="number" value="3"/>
+</div></div>
+<label id="studio-entry-extra1-label">Advanced 1</label><input id="studio-entry-extra1" value="cube"/>
+<label id="studio-entry-extra2-label">Advanced 2</label><input id="studio-entry-extra2" value="hand"/>
+<label id="studio-entry-extra3-label">Advanced 3</label><input id="studio-entry-extra3" value="0"/>
+<label id="studio-entry-effect-statuses-label">Statuses (comma-separated)</label><input id="studio-entry-effect-statuses" value=""/>
+<label id="studio-entry-extra4-label">Advanced 4</label><input id="studio-entry-extra4" value="0"/>
+<label id="studio-entry-ingredient-label">Ingredient ID</label><input id="studio-entry-ingredient" value="std.wooden_plank"/>
+<label id="studio-entry-count-label">Ingredient count</label><input id="studio-entry-count" type="number" value="1"/>
+<label id="studio-entry-result-label">Result ID</label><input id="studio-entry-result" value="my_mod.example"/>
+<label id="studio-entry-output-count-label">Result count</label><input id="studio-entry-output-count" type="number" value="1"/>
+<button id="studio-duplicate-entry">Duplicate node</button><button id="studio-apply-entry">Apply</button><button id="studio-remove-entry">Remove node</button></aside></div>
+<div id="studio-statusbar"><span id="studio-status">Ready</span></div></div></body></rml>
