@@ -110,7 +110,7 @@ jobs:
           fi
 
   publish:
-    name: Publish VMS to vms
+    name: Publish VMS to vms (root WebAssembly entrypoint)
     needs: [linux, web]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -134,20 +134,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p publish-repo/vms/linux publish-repo/vms/web
+          mkdir -p publish-repo/vms/linux
           linux_archive="$(find dist/artifacts/voxolve-mod-studio-linux-x86_64 -maxdepth 1 -type f -name '*.tar.gz' -print -quit)"
           web_archive="$(find dist/artifacts/voxolve-mod-studio-web -maxdepth 1 -type f -name '*.tar.gz' -print -quit)"
           test -n "$linux_archive"
           test -n "$web_archive"
-          rm -rf publish-repo/vms/linux publish-repo/vms/web
-          mkdir -p publish-repo/vms/linux publish-repo/vms/web
+          rm -rf publish-repo/vms/linux
+          mkdir -p publish-repo/vms/linux
           tar -xzf "$linux_archive" -C publish-repo/vms/linux --strip-components=1
-          tar -xzf "$web_archive" -C publish-repo/vms/web --strip-components=1
+          tar -xzf "$web_archive" -C publish-repo/vms --strip-components=1
+          test -f publish-repo/vms/mod_studio.html
+          cp publish-repo/vms/mod_studio.html publish-repo/vms/index.html
           cat > publish-repo/vms/README.md <<'INFO'
           # Voxolve Mod Studio builds
 
           - `linux/`: Linux x86_64 native distribution.
-          - `web/`: WebAssembly distribution; serve this directory over HTTP(S) and open `mod_studio.html`.
+          - `index.html` and its adjacent `mod_studio.js` / `mod_studio.wasm`: WebAssembly editor entrypoint (serve this directory over HTTP(S)).
 
           Each distribution contains `source-commit.txt` identifying the Voxolve source revision used to build it.
           INFO
