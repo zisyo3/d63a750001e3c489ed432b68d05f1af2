@@ -623,6 +623,16 @@ jobs:
           grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/index.html
           grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/voxolve_web_client.html
 
+      # Publish the standalone browser-based MOD editor beside the game client.
+      - name: Package Voxolve Mod Studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s tools/mod-studio/index.html
+          mkdir -p dist/web/mod-studio
+          cp tools/mod-studio/index.html dist/web/mod-studio/index.html
+          test -s dist/web/mod-studio/index.html
+
       - name: Verify Pages document root
         shell: bash
         run: |
