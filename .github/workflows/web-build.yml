@@ -611,11 +611,11 @@ jobs:
               if marker in html:
                   continue
               if "</body>" in html:
-                  html = html.replace("</body>", loader + "\\n</body>", 1)
+                  html = html.replace("</body>", loader + "\n</body>", 1)
               elif "</html>" in html:
-                  html = html.replace("</html>", loader + "\\n</html>", 1)
+                  html = html.replace("</html>", loader + "\n</html>", 1)
               else:
-                  html += "\\n" + loader + "\\n"
+                  html += "\n" + loader + "\n"
               document.write_text(html, encoding="utf-8")
           PY
           test -s dist/web/vendor/eruda/eruda.min.js
