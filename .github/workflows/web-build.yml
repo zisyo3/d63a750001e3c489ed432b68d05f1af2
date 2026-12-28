@@ -611,8 +611,6 @@ jobs:
           license_path.parent.mkdir(parents=True, exist_ok=True)
           license_path.write_text(license_text, encoding="utf-8")
           PY
-ce.read())
-          PY
           python3 - dist/web <<'PY'
           import pathlib
           import sys
