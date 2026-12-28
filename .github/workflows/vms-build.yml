@@ -140,7 +140,7 @@ jobs:
           test -n "$linux_archive"
           test -n "$web_archive"
           rm -rf publish-repo/vms/linux publish-repo/vms/web
-          mkdir -p publish-repo/demo/vms/linux publish-repo/demo/vms/web
+          mkdir -p publish-repo/vms/linux publish-repo/vms/web
           tar -xzf "$linux_archive" -C publish-repo/vms/linux --strip-components=1
           tar -xzf "$web_archive" -C publish-repo/vms/web --strip-components=1
           cat > publish-repo/vms/README.md <<'INFO'
