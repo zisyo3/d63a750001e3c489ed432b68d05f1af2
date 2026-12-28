@@ -557,26 +557,61 @@ jobs:
           tarball="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))[0]["filename"])' "$package_dir/pack.json")"
           mkdir -p dist/web/vendor/eruda dist/web/licenses
           python3 - "$package_dir/$tarball" dist/web <<'PY'
+          import json
           import pathlib
           import sys
           import tarfile
 
           archive_path = pathlib.Path(sys.argv[1])
           web_root = pathlib.Path(sys.argv[2])
-          required = {
-              "package/eruda.js": web_root / "vendor/eruda/eruda.js",
-              "package/LICENSE": web_root / "licenses/eruda-MIT.txt",
-          }
           with tarfile.open(archive_path, "r:gz") as archive:
-              for member_name, destination in required.items():
-                  member = archive.getmember(member_name)
-                  if not member.isfile() or member.size <= 0 or member.size > 5_000_000:
-                      raise SystemExit(f"Invalid Eruda package member: {member_name}")
-                  source = archive.extractfile(member)
-                  if source is None:
-                      raise SystemExit(f"Cannot read Eruda package member: {member_name}")
-                  destination.parent.mkdir(parents=True, exist_ok=True)
-                  destination.write_bytes(source.read())
+              metadata_member = archive.getmember("package/package.json")
+              metadata_file = archive.extractfile(metadata_member)
+              if metadata_file is None:
+                  raise SystemExit("Cannot read Eruda package metadata")
+              metadata = json.load(metadata_file)
+              if (metadata.get("name"), metadata.get("version"), metadata.get("license")) != ("eruda", "3.4.3", "MIT"):
+                  raise SystemExit(f"Unexpected Eruda package metadata: {metadata!r}")
+
+              member = archive.getmember("package/eruda.js")
+              if not member.isfile() or member.size <= 0 or member.size > 5_000_000:
+                  raise SystemExit("Invalid Eruda package member: package/eruda.js")
+              source = archive.extractfile(member)
+              if source is None:
+                  raise SystemExit("Cannot read package/eruda.js")
+              destination = web_root / "vendor/eruda/eruda.js"
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes(source.read())
+
+          # The npm tarball omits LICENSE. Keep the exact license from the
+          # upstream v3.4.3 tag alongside the vendored distribution.
+          license_text = """The MIT License (MIT)
+
+          Copyright (c) 2016-present liriliri
+
+          Permission is hereby granted, free of charge, to any person obtaining a copy
+          of this software and associated documentation files (the "Software"), to deal
+          in the Software without restriction, including without limitation the rights
+          to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+          copies of the Software, and to permit persons to whom the Software is
+          furnished to do so, subject to the following conditions:
+
+          The above copyright notice and this permission notice shall be included in all
+          copies or substantial portions of the Software.
+
+          THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+          IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+          FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+          AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+          OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+          SOFTWARE.
+          """
+          license_path = web_root / "licenses/eruda-MIT.txt"
+          license_path.parent.mkdir(parents=True, exist_ok=True)
+          license_path.write_text(license_text, encoding="utf-8")
+          PY
+ce.read())
           PY
           python3 - dist/web <<'PY'
           import pathlib
@@ -618,7 +653,7 @@ jobs:
                   html += "\n" + loader + "\n"
               document.write_text(html, encoding="utf-8")
           PY
-          test -s dist/web/vendor/eruda/eruda.min.js
+          test -s dist/web/vendor/eruda/eruda.js
           test -s dist/web/licenses/eruda-MIT.txt
           grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/index.html
           grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/voxolve_web_client.html
