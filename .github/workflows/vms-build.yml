@@ -106,7 +106,7 @@ jobs:
         shell: bash
         run: |
           if [[ -d "$HOME/.xmake/cache/packages" ]]; then
-            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 160 {} \\;
+            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 160 {} \;
           fi
 
   web:
@@ -215,5 +215,5 @@ jobs:
         shell: bash
         run: |
           if [[ -d "$HOME/.xmake/cache/packages" ]]; then
-            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 160 {} \\;
+            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 160 {} \;
           fi
