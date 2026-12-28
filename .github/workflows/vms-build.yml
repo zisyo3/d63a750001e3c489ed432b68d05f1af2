@@ -1,0 +1,219 @@
+name: Voxolve Mod Studio Build
+run-name: "VMS build (source: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || 'main' }})"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .vms-build-trigger
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag, or commit in zisyo3/voxolve"
+        required: true
+        default: "main"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vms-build-${{ github.event_name == 'workflow_dispatch' && inputs.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    name: VMS / Linux x86_64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || 'main' }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+
+      - name: Install native build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes build-essential clang pkg-config cmake ninja-build \\
+            libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \\
+            libxfixes-dev libxss-dev libxkbcommon-dev libwayland-dev libasound2-dev \\
+            libpulse-dev libudev-dev libdbus-1-dev libdrm-dev libgbm-dev libibus-1.0-dev
+
+      - name: Restore VMS Xmake dependency cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: vms-linux-packages-${{ runner.os }}-${{ runner.arch }}-xmake-3.0.7-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'tools/mod-studio/xmake.lua') }}
+          restore-keys: |
+            vms-linux-packages-${{ runner.os }}-${{ runner.arch }}-xmake-3.0.7-
+
+      - name: Restore VMS incremental build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/linux
+            .build/ui/fonts
+          key: vms-linux-build-${{ runner.os }}-${{ runner.arch }}-xmake-3.0.7-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'tools/mod-studio/**', 'src/client/rmlui_backend/**', 'scripts/ui_font.lua') }}
+          save-always: true
+          restore-keys: |
+            vms-linux-build-${{ runner.os }}-${{ runner.arch }}-xmake-3.0.7-
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.7"
+          package-cache: false
+          build-cache: false
+          project-path: .
+
+      - name: Configure and build VMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          xmake f -c -y -p linux -a x86_64 -m release --policies=build.ccache:y -P tools/mod-studio
+          xmake -P tools/mod-studio -j "$(nproc)" -v -D -y mod_studio
+          executable="$(find tools/mod-studio -type f -name mod_studio -not -path '*/.git/*' -print -quit)"
+          test -n "$executable"
+          test -x "$executable"
+          mkdir -p dist/vms-linux/assets dist/vms-linux/.build/ui/fonts
+          install -m 0755 "$executable" dist/vms-linux/mod_studio
+          cp -a tools/mod-studio/assets/. dist/vms-linux/assets/
+          cp .build/ui/fonts/Unifont-JP.otf .build/ui/fonts/OFL-1.1.txt dist/vms-linux/.build/ui/fonts/
+          git rev-parse HEAD > dist/vms-linux/source-commit.txt
+          printf '%s\\n' "Run ./mod_studio from this directory." > dist/vms-linux/README.txt
+          tar -C dist -czf dist/voxolve-mod-studio-linux-x86_64.tar.gz vms-linux
+
+      - name: Upload Linux VMS
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: voxolve-mod-studio-linux-x86_64
+          path: dist/voxolve-mod-studio-linux-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Print Xmake dependency diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          if [[ -d "$HOME/.xmake/cache/packages" ]]; then
+            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 160 {} \\;
+          fi
+
+  web:
+    name: VMS / WebAssembly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || 'main' }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+
+      - name: Install host build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake ninja-build python3
+
+      - name: Restore Emscripten SDK
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
+          restore-keys: |
+            emsdk-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install or reuse Emscripten 7.0.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
+            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          fi
+          "$HOME/emsdk/emsdk" install 7.0.3
+          "$HOME/emsdk/emsdk" activate 7.0.3
+
+      - name: Restore VMS WebAssembly dependency cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.xmake/packages
+            ~/.xmake/cache/packages
+          key: vms-wasm-packages-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'tools/mod-studio/xmake.lua') }}
+          restore-keys: |
+            vms-wasm-packages-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-
+
+      - name: Restore VMS WebAssembly incremental build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            build/.build_cache
+            build/.objs
+            build/.deps
+            build/wasm
+            .build/ui/fonts
+          key: vms-wasm-build-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'tools/mod-studio/**', 'src/client/rmlui_backend/**', 'scripts/ui_font.lua') }}
+          save-always: true
+          restore-keys: |
+            vms-wasm-build-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-
+
+      - name: Set up Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.7"
+          package-cache: false
+          build-cache: false
+          project-path: .
+
+      - name: Configure and build VMS WebAssembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
+          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
+          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
+          emcc --version
+          xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y -P tools/mod-studio
+          xmake -P tools/mod-studio -j "$(nproc)" -v -D -y mod_studio
+          html="$(find tools/mod-studio -type f -name 'mod_studio.html' -not -path '*/.git/*' -print -quit)"
+          test -n "$html"
+          output_dir="$(dirname "$html")"
+          test -f "$output_dir/mod_studio.js"
+          test -f "$output_dir/mod_studio.wasm"
+          mkdir -p dist/vms-web
+          cp "$output_dir"/mod_studio.* dist/vms-web/
+          git rev-parse HEAD > dist/vms-web/source-commit.txt
+          cat > dist/vms-web/README.txt <<'INFO'
+          Serve this directory over HTTP(S), then open mod_studio.html.
+          The editor loads its UI, font, and license from the generated preload data.
+          INFO
+          tar -C dist -czf dist/voxolve-mod-studio-web.tar.gz vms-web
+
+      - name: Upload WebAssembly VMS
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: voxolve-mod-studio-web
+          path: dist/voxolve-mod-studio-web.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Print Xmake dependency diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          if [[ -d "$HOME/.xmake/cache/packages" ]]; then
+            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 160 {} \\;
+          fi
