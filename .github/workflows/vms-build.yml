@@ -115,10 +115,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Check out build repository
+      - name: Check out demo repository
         uses: actions/checkout@v7.0.1
         with:
+          repository: zisyo3/demo
           ref: main
+          token: ${{ secrets.DEMO_REPO_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
           path: publish-repo
 
       - name: Download Linux and WebAssembly build outputs
