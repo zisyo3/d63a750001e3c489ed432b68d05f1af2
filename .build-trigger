@@ -1,3 +1,3 @@
-Voxolve source commit: 869af1d81a2d7b653f447fbc10664a8c2ed4536b
-Triggered at: 2026-12-28T03:35:00Z
-Reason: Publish the Lua-first Mod Studio with VMS project save/load and MOD ZIP export.
+Voxolve source commit: bfa01964114ce10ca3b1353738175c8c449e739a
+Triggered at: 2026-12-28T20:00:00+09:00
+Reason: Build the latest Voxolve main including Mod Studio Mob inspector usability updates; fix Eruda bundle path in build workflow.
