@@ -34,3 +34,6 @@ Reason: Add direct mouse-release hit-test fallback for title Start and Settings 
 
 Voxolve source commit: 2616807a590c873fad1fc1c95bbd76a3e7eba3f6
 Reason: Capture browser Canvas pointerup coordinates directly and provide a post-SDL hit-test fallback for title Start and Settings.
+
+Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
+Reason: Expand Mod Studio into a typed data-flow graph with Boolean/Logic nodes, type-safe connections, cycle validation, dependency auto-layout, and non-overlapping node placement.
