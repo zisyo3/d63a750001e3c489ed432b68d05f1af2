@@ -1,3 +1,3 @@
-Voxolve source commit: c77af19f258dd42b7966adcea0069d4bacb6bbb1
-Triggered at: 2026-12-29T01:01:36.537Z
-Reason: Rebuild the current Voxolve main HEAD after native SDL3 EM_ASM platform-guard fix; ensure all platform jobs use the exact current source revision.
+Voxolve source commit: a0b95bac43a14c7460f2e234b4d1b7a6dfbdab24
+Triggered at: 2026-12-29T01:04:46.580Z
+Reason: Validate native SDL EM_ASM isolation and canonical Hotbar slot_count implementation on exact current main.
