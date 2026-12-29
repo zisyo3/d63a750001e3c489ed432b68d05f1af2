@@ -25,3 +25,6 @@ Voxolve source commit: 28ae486726fde31d9cda677d725b5548b07ce148
 Reason: Hide gameplay HUD before Start and reveal it only after successful game session initialization.
 Voxolve source commit: fd1349a1b74ec79aa1c4518c9b49c4fd492ce7ee
 Reason: Treat transient chunk streaming failures as recoverable during startup and gameplay.
+
+Voxolve source commit: c7bb0d309e9fdd5a9e9acccff0cd2911d448b160
+Reason: Convert SDL pointer coordinates into RmlUi drawable pixels so title Start and Settings hit-testing works with high-DPI browser/native windows.
