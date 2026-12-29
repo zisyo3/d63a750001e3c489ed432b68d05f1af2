@@ -1,5 +1,4 @@
-Voxolve source commit: d533352b1ada8451fc857eb821ebf9292205b869
-VMS C++: typed number, math, and set graph nodes
-VMS UI: processing node palette and socket wiring
+Voxolve source commit: ae332a83f2c8b953104245e3c61b6044ec671429
+VMS: typed number/math/set graph nodes, inspector controls, graph ownership and paste-link fixes
 Triggered at: 2026-12-29
-Reason: Build and verify the typed Mod Studio graph implementation.
+Reason: Rebuild after correcting the C++ graph-node rename scope and completing graph-link handling.
