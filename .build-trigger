@@ -15,3 +15,6 @@ Reason: Verify cached validated animation sampling and allocation-free EffectSys
 Voxolve source commit: ac92bd4aae1ba87a7f7013b75a1b667ffaa0c9f6
 Triggered at: 2026-12-29T12:37:22Z
 Reason: Verify pose scratch reuse, cached animation clip selection, remote player deduplication, and execute focused EffectSystem/animation tests.
+Voxolve source commit: be4976d9fb4446e329ad6e91be2117259ab7d546
+Triggered at: 2026-12-29T12:41:54Z
+Reason: Revalidate pose scratch reuse, shared mob animation clock, loop sampling fast path, remote player deduplication, and rerun focused EffectSystem/animation tests after correcting bounded-tick test timing.
