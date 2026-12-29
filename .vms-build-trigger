@@ -1,4 +1,4 @@
-Voxolve source commit: bba95591b400410f531062eb872c19f645c6bf52
-VMS: block_event nodes generating on_hit/on_break/on_place Lua callbacks
+Voxolve source commit: 2d387707cb816814dbc823c8e5ab08789fdbcbba
+VMS: block event callback nodes and inspector cleanup
 Triggered at: 2026-12-29
-Reason: Compile and publish the new block behavior callback node implementation.
+Reason: Verify final block behavior node UI and Lua callback generation on Linux and WebAssembly.
