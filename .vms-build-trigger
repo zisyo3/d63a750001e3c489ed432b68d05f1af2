@@ -1,4 +1,4 @@
-Voxolve source commit: 4052dec4c4aaf83f9571c22f934d80fc4b0a79cb
-VMS: add Replace block action nodes connected to on_update events; validate target blocks and generate context.set_block callbacks
-Triggered at: 2026-12-29
-Reason: Compile and publish the expanded event-action graph on Linux and WebAssembly.
+Voxolve source commit: 0ac93f5d26c66945ce3239028b8e52ddc6ff2a51
+VMS: prevent button labels from overflowing by enabling wrapping, auto-height controls, and wrapping action groups.
+Triggered at: 2026-12-30
+Reason: Compile and publish the VMS button layout correction.
