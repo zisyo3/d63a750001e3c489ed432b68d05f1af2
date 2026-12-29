@@ -1,4 +1,4 @@
-Voxolve source commit: 3a2bca811bf99eea4163b783ed69355aeb334765
-VMS: timed on_update event nodes, dynamic block registration, optional context.set_block replacement, interval normalization and validation
+Voxolve source commit: d1be9d66a76426f070f9dfdf4177886a96491ab4
+VMS: timed on_update block events and fix typed node sockets for math/compare/select/set
 Triggered at: 2026-12-29
-Reason: Build and publish the complete timed block event node implementation for Linux and WebAssembly.
+Reason: Verify all graph socket connections and timed block event generation on Linux and WebAssembly.
