@@ -1,3 +1,3 @@
 Voxolve source commit: main
-Triggered at: 2026-12-28T22:53:23.781Z
-Reason: Publish VMS artifacts to zisyo3/demo using corrected publish repository checkout.
+Triggered at: 2026-12-29T00:59:23.256Z
+Reason: Build Voxolve Mod Studio for Linux x86_64 and WebAssembly, then publish to zisyo3/demo/vms/.
