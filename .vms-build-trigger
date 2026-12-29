@@ -1,4 +1,4 @@
-Voxolve source commit: 2d387707cb816814dbc823c8e5ab08789fdbcbba
-VMS: block event callback nodes and inspector cleanup
+Voxolve source commit: e111cdd5c809f32e02278861855b6bd5ed257388
+VMS: add timed on_update block event nodes using VOXOLVE.add_dynamic_block, update_interval and optional context.set_block replacement
 Triggered at: 2026-12-29
-Reason: Verify final block behavior node UI and Lua callback generation on Linux and WebAssembly.
+Reason: Compile and publish timed block event node support on Linux and WebAssembly.
