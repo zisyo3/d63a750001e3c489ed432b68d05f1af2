@@ -43,3 +43,6 @@ Reason: Rebuild after adding a dedicated Mod Studio WebAssembly build and publis
 
 Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
 Reason: Retry dedicated VMS build after fixing Xmake project selection to explicitly target tools/mod-studio.
+
+Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
+Reason: Rebuild with the compiled Mod Studio entry point preserved; the previous legacy packaging step would overwrite it. Verify all VMS JS/WASM/data assets in the Pages artifact.
