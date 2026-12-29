@@ -55,3 +55,6 @@ Reason: Re-run after moving VMS output checks to Pages verification, after the V
 
 Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
 Reason: Retry VMS build with Xmake's documented -P . override applied after config command and during target build, from tools/mod-studio.
+
+Voxolve source commit: 0fc753722343d733f32b1b930e73bc728630e5b7
+Reason: Rebuild the VMS typed graph after correcting the socket compatibility expression's parenthesis balance; compile the updated source.
