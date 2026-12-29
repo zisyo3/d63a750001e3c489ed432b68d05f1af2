@@ -1,3 +1,3 @@
-Voxolve source commit: 7c287356ac899a66bd815b50bf02a4c4a2e055de
-Triggered at: 2026-12-29T10:00:00Z
-Reason: Rebuild Mod Studio after fixing the desktop inspector property-field layout.
+Voxolve source commit: 784a641aee71fc5f9e245d887e3cceef46da4c1a
+Triggered at: 2026-12-29T10:05:00Z
+Reason: Rebuild Mod Studio after adding the compact node-creation dropdown.
