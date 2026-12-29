@@ -1,3 +1,3 @@
 Voxolve source commit: main
 Triggered at: 2026-12-29T00:00:00Z
-Reason: Build and publish Voxolve Web client with always-visible Eruda and detailed loading diagnostics.
+Reason: Rebuild Voxolve Web client with always-visible Eruda and corrected resource diagnostics.
