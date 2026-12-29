@@ -159,13 +159,17 @@ jobs:
               const output = document.getElementById("output");
               if (output) { output.value += message + "\\n"; output.scrollTop = output.scrollHeight; }
             };
-            try {
-              if (window.eruda) {
-                eruda.init({ tool: ["console", "network", "resources", "info", "sources"] });
-                eruda.show();
-                report("debugger", "Eruda initialized and forced visible");
-              } else report("debugger", "Eruda script did not load");
-            } catch (error) { report("debugger-init-error", error.stack || error); }
+            const initDebugger = () => {
+              try {
+                if (window.eruda) {
+                  eruda.init({ tool: ["console", "network", "resources", "info", "sources"] });
+                  eruda.show();
+                  report("debugger", "Eruda initialized and forced visible");
+                } else report("debugger", "Eruda script did not load");
+              } catch (error) { report("debugger-init-error", error.stack || error); }
+            };
+            if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initDebugger, { once: true });
+            else initDebugger();
             window.addEventListener("error", event => {
               const target = event.target;
               if (target && target !== window) {
