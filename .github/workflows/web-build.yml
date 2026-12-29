@@ -533,6 +533,10 @@ jobs:
           test -f dist/web/voxolve_web_client.js
           test -f dist/web/voxolve_web_client.wasm
           test -f dist/web/voxolve_web_client.data
+          test -f dist/web/mod-studio/index.html
+          test -f dist/web/mod-studio/mod_studio.js
+          test -f dist/web/mod-studio/mod_studio.wasm
+          test -f dist/web/mod-studio/mod_studio.data
           test -f dist/web/tools/multiplayer-local.html
 
           # Cloudflare Pages entry point and cross-origin isolation headers.
@@ -757,15 +761,16 @@ jobs:
           grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/index.html
           grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/voxolve_web_client.html
 
-      # Publish the standalone browser-based MOD editor beside the game client.
+      # Verify the compiled Mod Studio application; do not overwrite its
+      # Emscripten entry point with the legacy static editor shell.
       - name: Package Voxolve Mod Studio
         shell: bash
         run: |
           set -euo pipefail
-          test -s tools/mod-studio/index.html
-          mkdir -p dist/web/mod-studio
-          cp tools/mod-studio/index.html dist/web/mod-studio/index.html
           test -s dist/web/mod-studio/index.html
+          test -s dist/web/mod-studio/mod_studio.js
+          test -s dist/web/mod-studio/mod_studio.wasm
+          test -s dist/web/mod-studio/mod_studio.data
 
       - name: Verify Pages document root
         shell: bash
