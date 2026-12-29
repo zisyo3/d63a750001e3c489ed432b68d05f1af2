@@ -1,3 +1,6 @@
 Voxolve source commit: 8854b9b48e4953f83f607b8e4c932cae867c4124
 Triggered at: 2026-12-29T09:00:00Z
 Reason: Build title screen virtual cursor, deferred Web game startup, responsive UI, and WebGL scene flicker fixes.
+Voxolve source commit: f1a6642c1e32e81c8525e85db502b4471ab0d171
+Triggered at: 2026-12-29T12:20:00Z
+Reason: Clear preserved WebGL backbuffer for UI-only frames and present loading state before synchronous game initialization.
