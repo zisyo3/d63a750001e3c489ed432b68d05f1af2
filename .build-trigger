@@ -1,3 +1,3 @@
-Voxolve source commit: bfa01964114ce10ca3b1353738175c8c449e739a
-Triggered at: 2026-12-28T20:00:00+09:00
-Reason: Build the latest Voxolve main including Mod Studio Mob inspector usability updates; fix Eruda bundle path in build workflow.
+Voxolve source commit: 8dc7203de957bc6551782ffe408fc7fb73547a81
+Triggered at: 2026-12-29T08:00:00+09:00
+Reason: Build latest Voxolve main after sky brightness, damage flash, and mobile touch controls updates.
