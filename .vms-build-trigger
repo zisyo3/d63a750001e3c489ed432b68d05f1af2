@@ -1,4 +1,4 @@
-Voxolve source commit: d1be9d66a76426f070f9dfdf4177886a96491ab4
-VMS: timed on_update block events and fix typed node sockets for math/compare/select/set
+Voxolve source commit: f87b2885b02fcd54ce887ece0e3755e7e4b039be
+VMS: add Log action nodes connected to Block event nodes, including inspector, typed event socket, callback code generation and docs
 Triggered at: 2026-12-29
-Reason: Verify all graph socket connections and timed block event generation on Linux and WebAssembly.
+Reason: Compile and publish connected event-action graph support on Linux and WebAssembly.
