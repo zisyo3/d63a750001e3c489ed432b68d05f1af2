@@ -76,3 +76,7 @@ Reason: Rebuild the inventory GUI direct pointer-release fallback after finalizi
 Voxolve source commit: 1399ad1d09f971dfa198fbac2fd5e99b20a382e8
 Triggered at: 2026-12-30T18:08:00+09:00
 Reason: Verify inventory pointer-release fallback and ensure handled GUI clicks never leak into mining/placement gameplay input.
+
+
+Voxolve source commit: 1e14071fbbfbf886db03c69923eab5b26b952f73
+Reason: Fix the inventory GUI click interception root cause by making the topmost virtual cursor ignore pointer events; rebuild and publish the updated web client.
