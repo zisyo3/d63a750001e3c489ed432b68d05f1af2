@@ -555,9 +555,11 @@ jobs:
           source "$HOME/emsdk/emsdk_env.sh"
           export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
           export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
-          xmake -P tools/mod-studio f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
-          xmake -P tools/mod-studio -j "$(nproc)" -v -D -y mod_studio
-          html_file="$(find tools/mod-studio -type f -name mod_studio.html -not -path '*/.git/*' -not -path '*/.deps/*' -print -quit)"
+          unset XMAKE_PROJECT_DIR
+          cd tools/mod-studio
+          xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
+          xmake -j "$(nproc)" -v -D -y mod_studio
+          html_file="$(find . -type f -name mod_studio.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
           test -n "$html_file"
           output_dir="$(dirname "$html_file")"
           destination="$GITHUB_WORKSPACE/dist/web/mod-studio"
