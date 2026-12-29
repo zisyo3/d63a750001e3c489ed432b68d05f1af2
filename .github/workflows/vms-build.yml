@@ -155,7 +155,7 @@ jobs:
             const stamp = () => new Date().toISOString();
             const report = (kind, detail) => {
               const message = "[VMS " + stamp() + "] " + kind + ": " + detail;
-              console.error(message);
+              if (kind.includes("error") || kind.includes("failed")) console.error(message); else if (kind.includes("warning")) console.warn(message); else console.info(message);
               const output = document.getElementById("output");
               if (output) { output.value += message + "\\n"; output.scrollTop = output.scrollHeight; }
             };
