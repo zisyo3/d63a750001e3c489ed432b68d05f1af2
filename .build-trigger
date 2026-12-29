@@ -23,3 +23,5 @@ Triggered at: 2026-12-29T12:45:09Z
 Reason: Re-run cached animation sampling, allocation-free remote player deduplication, and focused EffectSystem/animation regression tests after correcting animation test time expectations.
 Voxolve source commit: 28ae486726fde31d9cda677d725b5548b07ce148
 Reason: Hide gameplay HUD before Start and reveal it only after successful game session initialization.
+Voxolve source commit: fd1349a1b74ec79aa1c4518c9b49c4fd492ce7ee
+Reason: Treat transient chunk streaming failures as recoverable during startup and gameplay.
