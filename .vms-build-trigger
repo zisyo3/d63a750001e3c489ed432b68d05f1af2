@@ -1,4 +1,4 @@
-Voxolve source commit: ae332a83f2c8b953104245e3c61b6044ec671429
-VMS: typed number/math/set graph nodes, inspector controls, graph ownership and paste-link fixes
+Voxolve source commit: 0bedf2001e22f6a10476fadd02f51402b887bc4b
+VMS: typed processing graph nodes, cycle guard, output validation, localized graph help
 Triggered at: 2026-12-29
-Reason: Rebuild after correcting the C++ graph-node rename scope and completing graph-link handling.
+Reason: Verify the latest graph connection safety and inspector/UI follow-ups on Linux and WebAssembly.
