@@ -52,3 +52,6 @@ Reason: Retry Mod Studio build after unsetting XMAKE_PROJECT_DIR before entering
 
 Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
 Reason: Re-run after moving VMS output checks to Pages verification, after the VMS build step instead of before it.
+
+Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
+Reason: Retry VMS build with Xmake's documented -P . override applied after config command and during target build, from tools/mod-studio.
