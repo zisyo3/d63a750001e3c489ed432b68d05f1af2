@@ -1,4 +1,4 @@
-Voxolve source commit: 0bedf2001e22f6a10476fadd02f51402b887bc4b
-VMS: typed processing graph nodes, cycle guard, output validation, localized graph help
+Voxolve source commit: aabd3d936cb31c007d72d8f0fd2c4483467fb8dd
+VMS: typed number/math/compare/select/set graph, conditional evaluation and inspector controls
 Triggered at: 2026-12-29
-Reason: Verify the latest graph connection safety and inspector/UI follow-ups on Linux and WebAssembly.
+Reason: Compile and publish the expanded conditional graph node palette on Linux and WebAssembly.
