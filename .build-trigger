@@ -66,3 +66,8 @@ Reason: Fix shared SDL3/RmlUi click hit-testing by synchronizing the pointer fro
 Voxolve source commit: 126a44fcd77797d069b5fd2d4dae3009ef8873c9
 Triggered at: 2026-12-30T18:00:00+09:00
 Reason: Verify the inventory GUI direct pointer-release fallback for opening, closing, slot selection, and slot swaps in the WebAssembly client.
+
+
+Voxolve source commit: 7d4648326eb2d0fa42590084141705bfb19f0493
+Triggered at: 2026-12-30T18:05:00+09:00
+Reason: Rebuild the inventory GUI direct pointer-release fallback after finalizing the source change.
