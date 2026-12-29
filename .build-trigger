@@ -58,3 +58,6 @@ Reason: Retry VMS build with Xmake's documented -P . override applied after conf
 
 Voxolve source commit: 0fc753722343d733f32b1b930e73bc728630e5b7
 Reason: Rebuild the VMS typed graph after correcting the socket compatibility expression's parenthesis balance; compile the updated source.
+
+Voxolve source commit: 6d060f65d94d5953f57a73ed567e2f9cc9b38611
+Reason: Fix shared SDL3/RmlUi click hit-testing by synchronizing the pointer from mouse button event coordinates before down/up processing; validate native and VMS WebAssembly builds and publish the updated editor.
