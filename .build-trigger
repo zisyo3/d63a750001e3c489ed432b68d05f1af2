@@ -1,3 +1,3 @@
-Voxolve source commit: b5df6343be49dca72adbc1172c2a693f9a153911
-Triggered at: 2026-12-29T00:00:00Z
-Reason: Rebuild Voxolve Web client after fixing the COEP service-worker controllerchange reload race for crossOriginIsolated / SharedArrayBuffer startup.
+Voxolve source commit: 8854b9b48e4953f83f607b8e4c932cae867c4124
+Triggered at: 2026-12-29T09:00:00Z
+Reason: Build title screen virtual cursor, deferred Web game startup, responsive UI, and WebGL scene flicker fixes.
