@@ -12,3 +12,6 @@ Reason: Hit-test title clicks from SDL mouse-button coordinates rather than rely
 Voxolve source commit: e1be9e0f8442fc6a658c738b79cc0ba12fee5e37
 Triggered at: 2026-12-29T12:29:00Z
 Reason: Verify cached validated animation sampling and allocation-free EffectSystem/AnimationRegistry lookups.
+Voxolve source commit: ac92bd4aae1ba87a7f7013b75a1b667ffaa0c9f6
+Triggered at: 2026-12-29T12:37:22Z
+Reason: Verify pose scratch reuse, cached animation clip selection, remote player deduplication, and execute focused EffectSystem/animation tests.
