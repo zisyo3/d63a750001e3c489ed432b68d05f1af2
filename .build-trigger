@@ -4,3 +4,6 @@ Reason: Build title screen virtual cursor, deferred Web game startup, responsive
 Voxolve source commit: f1a6642c1e32e81c8525e85db502b4471ab0d171
 Triggered at: 2026-12-29T12:20:00Z
 Reason: Clear preserved WebGL backbuffer for UI-only frames and present loading state before synchronous game initialization.
+Voxolve source commit: bf12cb2d04915e075489839557a91576feb9ce33
+Triggered at: 2026-12-29T12:24:00Z
+Reason: Verify allocation-free heterogeneous EffectSystem definition lookup and string_view regression coverage.
