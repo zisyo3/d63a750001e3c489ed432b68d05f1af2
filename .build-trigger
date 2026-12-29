@@ -40,3 +40,6 @@ Reason: Expand Mod Studio into a typed data-flow graph with Boolean/Logic nodes,
 
 Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
 Reason: Rebuild after adding a dedicated Mod Studio WebAssembly build and publishing it under /mod-studio/; validate the typed graph editor separately from the game client.
+
+Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
+Reason: Retry dedicated VMS build after fixing Xmake project selection to explicitly target tools/mod-studio.
