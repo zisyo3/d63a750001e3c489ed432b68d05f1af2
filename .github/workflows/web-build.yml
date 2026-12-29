@@ -544,6 +544,28 @@ jobs:
             Cross-Origin-Embedder-Policy: require-corp
           HEADERS
 
+      - name: Build Mod Studio WebAssembly editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$HOME/emsdk/emsdk_env.sh"
+          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
+          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
+          cd tools/mod-studio
+          xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
+          xmake -j "$(nproc)" -v -D -y mod_studio
+          html_file="$(find . -type f -name mod_studio.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
+          test -n "$html_file"
+          output_dir="$(dirname "$html_file")"
+          destination="$GITHUB_WORKSPACE/dist/web/mod-studio"
+          mkdir -p "$destination"
+          cp "$output_dir"/mod_studio.* "$destination/"
+          cp "$html_file" "$destination/index.html"
+          test -s "$destination/index.html"
+          test -s "$destination/mod_studio.js"
+          test -s "$destination/mod_studio.wasm"
+          test -s "$destination/mod_studio.data"
+
       # Eruda is bundled locally but loaded only when explicitly enabled with
       # ?eruda=true or localStorage["active-eruda"] = "true".
       - name: Integrate optional Eruda mobile debugger
