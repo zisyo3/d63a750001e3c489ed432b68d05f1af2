@@ -1,5 +1,5 @@
-Voxolve source commit: cfdbb1bd43f3e0d63e37728bd597de1b4f26f72a
-Related RML: 2634f8356cc69f816165a8bf76ec3e5091f3ff59
-Related CSS: 475a31003f35e5274a78833941d2d9d85ef0dd86
-Triggered at: 2026-12-29T11:40:00Z
-Reason: Rebuild Mod Studio after introducing per-block isolated canvases.
+Voxolve source commit: d533352b1ada8451fc857eb821ebf9292205b869
+VMS C++: typed number, math, and set graph nodes
+VMS UI: processing node palette and socket wiring
+Triggered at: 2026-12-29
+Reason: Build and verify the typed Mod Studio graph implementation.
