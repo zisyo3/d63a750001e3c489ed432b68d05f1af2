@@ -1,3 +1,3 @@
-Voxolve source commit: a0b95bac43a14c7460f2e234b4d1b7a6dfbdab24
-Triggered at: 2026-12-29T01:04:46.580Z
-Reason: Validate native SDL EM_ASM isolation and canonical Hotbar slot_count implementation on exact current main.
+Voxolve source commit: main
+Triggered at: 2026-12-29T00:00:00Z
+Reason: Build and publish Voxolve Web client with always-visible Eruda and detailed loading diagnostics.
