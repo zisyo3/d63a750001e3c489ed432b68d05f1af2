@@ -623,14 +623,17 @@ jobs:
             var startedAt = performance.now();
             function report(kind, detail) {
               var line = "[VOXOLVE " + new Date().toISOString() + "] " + kind + ": " + detail;
-              console.error(line);
+              if (/(?:^|[-_])(error|failed|abort|rejection|lost)(?:$|[-_])/i.test(kind)) {
+                console.error(line);
+              } else if (/(?:^|[-_])warning(?:$|[-_])/i.test(kind)) {
+                console.warn(line);
+              } else {
+                console.info(line);
+              }
               var output = document.getElementById("output");
               if (output) {
                 output.value += line + "\n";
                 output.scrollTop = output.scrollHeight;
-              }
-              if (window.eruda && window.eruda.get) {
-                try { window.eruda.get("console").log(line); } catch (_) {}
               }
             }
             window.addEventListener("error", function (event) {
