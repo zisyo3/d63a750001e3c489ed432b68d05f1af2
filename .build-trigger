@@ -37,3 +37,6 @@ Reason: Capture browser Canvas pointerup coordinates directly and provide a post
 
 Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
 Reason: Expand Mod Studio into a typed data-flow graph with Boolean/Logic nodes, type-safe connections, cycle validation, dependency auto-layout, and non-overlapping node placement.
+
+Voxolve source commit: d0146b7fee2b041ac1e0c683db38ddb62d5505c4
+Reason: Rebuild after adding a dedicated Mod Studio WebAssembly build and publishing it under /mod-studio/; validate the typed graph editor separately from the game client.
