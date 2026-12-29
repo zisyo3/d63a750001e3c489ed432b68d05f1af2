@@ -533,10 +533,6 @@ jobs:
           test -f dist/web/voxolve_web_client.js
           test -f dist/web/voxolve_web_client.wasm
           test -f dist/web/voxolve_web_client.data
-          test -f dist/web/mod-studio/index.html
-          test -f dist/web/mod-studio/mod_studio.js
-          test -f dist/web/mod-studio/mod_studio.wasm
-          test -f dist/web/mod-studio/mod_studio.data
           test -f dist/web/tools/multiplayer-local.html
 
           # Cloudflare Pages entry point and cross-origin isolation headers.
@@ -783,6 +779,10 @@ jobs:
           test -f dist/web/voxolve_web_client.js
           test -f dist/web/voxolve_web_client.wasm
           test -f dist/web/voxolve_web_client.data
+          test -f dist/web/mod-studio/index.html
+          test -f dist/web/mod-studio/mod_studio.js
+          test -f dist/web/mod-studio/mod_studio.wasm
+          test -f dist/web/mod-studio/mod_studio.data
 
       - name: Upload browser client
         uses: actions/upload-artifact@v7.0.2
