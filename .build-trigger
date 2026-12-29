@@ -71,3 +71,8 @@ Reason: Verify the inventory GUI direct pointer-release fallback for opening, cl
 Voxolve source commit: 7d4648326eb2d0fa42590084141705bfb19f0493
 Triggered at: 2026-12-30T18:05:00+09:00
 Reason: Rebuild the inventory GUI direct pointer-release fallback after finalizing the source change.
+
+
+Voxolve source commit: 1399ad1d09f971dfa198fbac2fd5e99b20a382e8
+Triggered at: 2026-12-30T18:08:00+09:00
+Reason: Verify inventory pointer-release fallback and ensure handled GUI clicks never leak into mining/placement gameplay input.
