@@ -626,7 +626,7 @@ jobs:
               console.error(line);
               var output = document.getElementById("output");
               if (output) {
-                output.value += line + "\\n";
+                output.value += line + "\n";
                 output.scrollTop = output.scrollHeight;
               }
               if (window.eruda && window.eruda.get) {
@@ -699,7 +699,7 @@ jobs:
               var text = status && status.textContent || "";
               if (/Downloading|Preparing/i.test(text)) {
                 var resources = performance.getEntriesByType("resource")
-                  .filter(function (entry) { return /voxolve_web_client\\.(js|wasm|data)/i.test(entry.name); })
+                  .filter(function (entry) { return /voxolve_web_client\.(js|wasm|data)/i.test(entry.name); })
                   .map(function (entry) {
                     return entry.name + " duration=" + Math.round(entry.duration) +
                       "ms transfer=" + (entry.transferSize || 0) +
