@@ -31,3 +31,6 @@ Reason: Convert SDL pointer coordinates into RmlUi drawable pixels so title Star
 
 Voxolve source commit: a2b671fe7caa10d05c3f08baf9c68a4737a06f0d
 Reason: Add direct mouse-release hit-test fallback for title Start and Settings when RmlUi click listeners do not fire.
+
+Voxolve source commit: 2616807a590c873fad1fc1c95bbd76a3e7eba3f6
+Reason: Capture browser Canvas pointerup coordinates directly and provide a post-SDL hit-test fallback for title Start and Settings.
