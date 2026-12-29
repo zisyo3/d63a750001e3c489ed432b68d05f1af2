@@ -122,7 +122,7 @@ jobs:
         with:
           repository: zisyo3/voxolve
           ref: ${{ steps.source.outputs.commit }}
-          token: ${{ secrets.VHIE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
           path: voxolve-source
 
       - name: Verify native server artifact
