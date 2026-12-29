@@ -1,3 +1,5 @@
-Voxolve source commit: 784a641aee71fc5f9e245d887e3cceef46da4c1a
-Triggered at: 2026-12-29T10:05:00Z
-Reason: Rebuild Mod Studio after adding the compact node-creation dropdown.
+Voxolve source commit: 539159842f190d41946428dba5a62669c474e3fb
+Voxolve graph UI CSS commit: 660ba2cd537579780e445e17b4e87c6e7e2ce930
+VMS workflow commit: e5c258e219dbf418712fa599a999bf0e443f6ec6
+Triggered at: 2026-12-29T11:20:00Z
+Reason: Rebuild Mod Studio after fixing node click selection, adding visible connection sockets, and correcting diagnostic console severity.
