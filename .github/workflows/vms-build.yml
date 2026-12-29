@@ -145,6 +145,68 @@ jobs:
           tar -xzf "$web_archive" -C publish-repo/vms --strip-components=1
           test -f publish-repo/vms/mod_studio.html
           cp publish-repo/vms/mod_studio.html publish-repo/vms/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path("publish-repo/vms/index.html")
+          html = page.read_text()
+          bootstrap = r"""<script src="./eruda.min.js"></script>
+          <script>
+          (() => {
+            const stamp = () => new Date().toISOString();
+            const report = (kind, detail) => {
+              const message = "[VMS " + stamp() + "] " + kind + ": " + detail;
+              console.error(message);
+              const output = document.getElementById("output");
+              if (output) { output.value += message + "\\n"; output.scrollTop = output.scrollHeight; }
+            };
+            try {
+              if (window.eruda) {
+                eruda.init({ tool: ["console", "network", "resources", "info", "sources"] });
+                eruda.show();
+                report("debugger", "Eruda initialized and forced visible");
+              } else report("debugger", "Eruda script did not load");
+            } catch (error) { report("debugger-init-error", error.stack || error); }
+            window.addEventListener("error", event => {
+              const target = event.target;
+              if (target && target !== window) {
+                report("resource-error", (target.tagName || "resource") + " " + (target.src || target.href || "unknown URL"));
+              } else report("javascript-error", (event.message || "unknown") + " @ " + (event.filename || "") + ":" + (event.lineno || 0) + ":" + (event.colno || 0));
+            }, true);
+            window.addEventListener("unhandledrejection", event => report("unhandled-rejection", event.reason && (event.reason.stack || event.reason.message) || String(event.reason)));
+            const originalFetch = window.fetch;
+            window.fetch = function(input, init) {
+              const url = typeof input === "string" ? input : input && input.url || String(input);
+              const started = performance.now();
+              report("fetch-start", url);
+              return originalFetch.apply(this, arguments).then(response => {
+                report("fetch-end", url + " status=" + response.status + " bytes=" + (response.headers.get("content-length") || "unknown") + " elapsed=" + Math.round(performance.now() - started) + "ms");
+                return response;
+              }, error => { report("fetch-failed", url + " " + (error.stack || error)); throw error; });
+            };
+            const status = document.getElementById("status");
+            if (status) {
+              let previous = "";
+              new MutationObserver(() => {
+                const value = status.textContent || "";
+                if (value && value !== previous) { previous = value; report("emscripten-status", value); }
+              }).observe(status, { childList: true, subtree: true, characterData: true });
+            }
+            setInterval(() => {
+              const text = status && status.textContent || "";
+              if (/Downloading|Preparing/i.test(text)) {
+                const resources = performance.getEntriesByType("resource").filter(entry => /mod_studio\\.(js|wasm|data)/i.test(entry.name)).map(entry => entry.name + " " + Math.round(entry.duration) + "ms transfer=" + (entry.transferSize || 0)).join(" | ");
+                report("loading-watch", text + "; resources=" + (resources || "no completed mod_studio resource entries"));
+              }
+            }, 15000);
+          })();
+          </script>"""
+          if "</head>" not in html:
+              raise SystemExit("Generated Emscripten HTML has no </head> insertion point")
+          html = html.replace("</head>", bootstrap + "</head>", 1)
+          page.write_text(html)
+          PY
+          test -s publish-repo/vms/eruda.min.js
+          grep -q 'eruda.init' publish-repo/vms/index.html
           cat > publish-repo/vms/README.md <<'INFO'
           # Voxolve Mod Studio builds
 
@@ -250,6 +312,8 @@ jobs:
           test -f "$output_dir/mod_studio.wasm"
           mkdir -p dist/vms-web
           cp "$output_dir"/mod_studio.* dist/vms-web/
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.jsdelivr.net/npm/eruda@3.4.3/eruda.min.js -o dist/vms-web/eruda.min.js
+          test -s dist/vms-web/eruda.min.js
           git rev-parse HEAD > dist/vms-web/source-commit.txt
           cat > dist/vms-web/README.txt <<'INFO'
           Serve this directory over HTTP(S), then open mod_studio.html.
