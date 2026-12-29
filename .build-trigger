@@ -7,3 +7,5 @@ Reason: Clear preserved WebGL backbuffer for UI-only frames and present loading 
 Voxolve source commit: bf12cb2d04915e075489839557a91576feb9ce33
 Triggered at: 2026-12-29T12:24:00Z
 Reason: Verify allocation-free heterogeneous EffectSystem definition lookup and string_view regression coverage.
+Voxolve source commit: cd5deaf99f6cc037c8bc4f066ca7e992264435d5
+Reason: Hit-test title clicks from SDL mouse-button coordinates rather than relying on a preceding mouse-motion event.
