@@ -1100,6 +1100,12 @@ jobs:
       - name: Build all headless targets
         shell: bash
         run: xmake -y
+      - name: Run focused EffectSystem and animation regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          xmake run -y voxolve_effect_tests
+          xmake run -y voxolve_animation_tests
 
   core-arm64:
     name: Headless Core build / Linux aarch64
