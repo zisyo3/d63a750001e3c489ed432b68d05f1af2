@@ -616,23 +616,100 @@ jobs:
           import sys
 
           web_root = pathlib.Path(sys.argv[1])
-          marker = "/* VOXOLVE_OPTIONAL_ERUDA_LOADER */"
-          loader = """<script>
-          /* VOXOLVE_OPTIONAL_ERUDA_LOADER */
+          marker = "VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS"
+          loader = r"""<script>
+          /* VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS */
           (function () {
-            var enabled = false;
-            try {
-              enabled = new URLSearchParams(window.location.search).get("eruda") === "true" ||
-                window.localStorage.getItem("active-eruda") === "true";
-            } catch (_) {}
-            if (!enabled) return;
+            var startedAt = performance.now();
+            function report(kind, detail) {
+              var line = "[VOXOLVE " + new Date().toISOString() + "] " + kind + ": " + detail;
+              console.error(line);
+              var output = document.getElementById("output");
+              if (output) {
+                output.value += line + "\\n";
+                output.scrollTop = output.scrollHeight;
+              }
+              if (window.eruda && window.eruda.get) {
+                try { window.eruda.get("console").log(line); } catch (_) {}
+              }
+            }
+            window.addEventListener("error", function (event) {
+              var target = event.target;
+              if (target && target !== window) {
+                report("resource-error", (target.tagName || "resource") + " " +
+                  (target.src || target.href || "unknown URL"));
+              } else {
+                report("javascript-error", (event.message || "unknown") + " @ " +
+                  (event.filename || "") + ":" + (event.lineno || 0) + ":" + (event.colno || 0));
+              }
+            }, true);
+            window.addEventListener("unhandledrejection", function (event) {
+              var reason = event.reason;
+              report("unhandled-rejection", reason && (reason.stack || reason.message) || String(reason));
+            });
+            var originalFetch = window.fetch;
+            if (typeof originalFetch === "function") {
+              window.fetch = function (input, init) {
+                var url = typeof input === "string" ? input : input && input.url || String(input);
+                var at = performance.now();
+                report("fetch-start", url);
+                return originalFetch.apply(this, arguments).then(function (response) {
+                  report("fetch-end", url + " status=" + response.status +
+                    " bytes=" + (response.headers.get("content-length") || "unknown") +
+                    " elapsed=" + Math.round(performance.now() - at) + "ms");
+                  return response;
+                }, function (error) {
+                  report("fetch-failed", url + " " + (error.stack || error));
+                  throw error;
+                });
+              };
+            }
             var script = document.createElement("script");
             script.src = new URL("vendor/eruda/eruda.js", document.baseURI).href;
             script.onload = function () {
-              if (window.eruda && typeof window.eruda.init === "function") window.eruda.init();
+              try {
+                if (!window.eruda || typeof window.eruda.init !== "function") {
+                  report("eruda-error", "Eruda script loaded without an initializer");
+                  return;
+                }
+                window.eruda.init({ tool: ["console", "network", "resources", "info", "sources"] });
+                window.eruda.show();
+                report("eruda", "initialized and forced visible");
+              } catch (error) { report("eruda-init-error", error.stack || error); }
             };
-            script.onerror = function () { console.warn("Voxolve: Eruda failed to load."); };
+            script.onerror = function () {
+              report("eruda-load-error", "Could not load " + script.src);
+            };
             document.head.appendChild(script);
+
+            var lastStatus = "";
+            var observeStatus = function () {
+              var status = document.getElementById("status");
+              if (status && status.textContent && status.textContent !== lastStatus) {
+                lastStatus = status.textContent;
+                report("emscripten-status", lastStatus);
+              }
+            };
+            new MutationObserver(observeStatus).observe(document.documentElement, {
+              childList: true, subtree: true, characterData: true
+            });
+            setInterval(function () {
+              observeStatus();
+              var status = document.getElementById("status");
+              var text = status && status.textContent || "";
+              if (/Downloading|Preparing/i.test(text)) {
+                var resources = performance.getEntriesByType("resource")
+                  .filter(function (entry) { return /voxolve_web_client\\.(js|wasm|data)/i.test(entry.name); })
+                  .map(function (entry) {
+                    return entry.name + " duration=" + Math.round(entry.duration) +
+                      "ms transfer=" + (entry.transferSize || 0) +
+                      " encoded=" + (entry.encodedBodySize || 0);
+                  }).join(" | ");
+                report("loading-watch", text + " elapsed=" +
+                  Math.round(performance.now() - startedAt) + "ms resources=" +
+                  (resources || "no completed game resource entries"));
+              }
+            }, 10000);
           })();
           </script>"""
           documents = [
@@ -643,18 +720,18 @@ jobs:
               html = document.read_text(encoding="utf-8")
               if marker in html:
                   continue
-              if "</body>" in html:
-                  html = html.replace("</body>", loader + "\n</body>", 1)
-              elif "</html>" in html:
-                  html = html.replace("</html>", loader + "\n</html>", 1)
+              if "</head>" in html:
+                  html = html.replace("</head>", loader + "\\n</head>", 1)
+              elif "</body>" in html:
+                  html = html.replace("</body>", loader + "\\n</body>", 1)
               else:
-                  html += "\n" + loader + "\n"
+                  html += "\\n" + loader + "\\n"
               document.write_text(html, encoding="utf-8")
           PY
           test -s dist/web/vendor/eruda/eruda.js
           test -s dist/web/licenses/eruda-MIT.txt
-          grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/index.html
-          grep -Fq 'VOXOLVE_OPTIONAL_ERUDA_LOADER' dist/web/voxolve_web_client.html
+          grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/index.html
+          grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/voxolve_web_client.html
 
       # Publish the standalone browser-based MOD editor beside the game client.
       - name: Package Voxolve Mod Studio
