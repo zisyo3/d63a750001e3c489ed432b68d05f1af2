@@ -488,7 +488,7 @@ jobs:
           set -euo pipefail
           if ! command -v oiiotool >/dev/null 2>&1; then
             sudo apt-get update
-            sudo apt-get install --yes libopenimageio-tools
+            sudo apt-get install --yes openimageio-tools
           fi
           bash scripts/prepare_milkyway.sh
 
