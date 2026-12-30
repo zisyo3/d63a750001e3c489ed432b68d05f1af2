@@ -108,3 +108,8 @@ Reason: Make generated Japan-region L0 pressure systems and fronts advect west-t
 Voxolve source commit: c5abee386061ac1ae06d4a2ca86478f8d566e8e4
 Triggered at: 2026-12-30T10:20:00+09:00
 Reason: Detect a best-effort browser country from timezone/locale and apply country-based seasonal climate profiles driven only by WorldTime; add northern/southern/tropical seasonal tests.
+
+
+Voxolve source commit: 2a1c079f63edf4a0df3727892ad626c5987b4d28
+Triggered at: 2026-12-30T10:27:00+09:00
+Reason: Wrap the browser country detection EM_ASM JavaScript in an IIFE so the workflow's macro-comma validator accepts its timezone mapping object.
