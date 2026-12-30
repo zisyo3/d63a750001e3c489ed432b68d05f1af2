@@ -286,3 +286,7 @@ Reason: Add the first bounded CPU L2 weather-region prototype, fixed-step WorldT
 Voxolve source commit: 8df5edfa5875c6dc43e19e5f84fb43eded6c8c17
 Triggered at: 2026-12-31T09:10:00+09:00
 Reason: Fix the C++20 compile error in the L2 region initialization default argument discovered by the WebAssembly test-compilation job.
+
+Voxolve source commit: a3b5302c5b7c049d76d9385be7e010fa5cd5f391
+Triggered at: 2026-12-31T09:20:00+09:00
+Reason: Replace nested Cell default argument with portable initialization overloads after the Linux aarch64 GCC job exposed a compiler-specific class-completion error. WebAssembly test compilation had already passed.
