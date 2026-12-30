@@ -476,6 +476,22 @@ jobs:
           build-cache: false
           project-path: .
 
+      - name: Restore NASA Milky Way source cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: .build/sky/milkyway_2020_4k_gal.exr
+          key: nasa-svs-milkyway-2020-4k-gal-v1
+
+      - name: Prepare NASA Milky Way runtime texture
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v oiiotool >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install --yes libopenimageio-tools
+          fi
+          bash scripts/prepare_milkyway.sh
+
       # Validate the merged Voxolve main branch.
       - name: Check Emscripten EM_ASM macro comma safety
         shell: bash
