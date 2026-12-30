@@ -232,3 +232,7 @@ Reason: Make the moon's unlit hemisphere transparent with a smooth terminator fa
 Voxolve source commit: a684257bcfab5f9fa9050ec086d14f20e2e8ca3f
 Triggered at: 2026-12-30T19:53:00+09:00
 Reason: Diagnose RmlUi font loading and title-to-gameplay screen visibility transitions; fix std-foraging block drops to use the supported count schema so the package no longer fails initialization.
+
+Voxolve source commit: caba8a5c3d61310e9f9e878eb2a22ddc90c7e848
+Updated: 2026-12-30
+Reason: Passive wildlife no longer acquires the player as a combat target when damaged; clear stale target/path and add regression coverage.
