@@ -300,3 +300,7 @@ Reason: Improve Milky Way sRGB cubemap visibility and 256px face resolution, anc
 
 Voxolve source commit: 03fa00b589e6acd3984da01ce3d088ee5c96501e
 Reason: Ensure facade widget text uses a visible foreground alpha after the root layer and text styles were corrected.
+
+Voxolve source commit: d7a7731d39b007d41f1b97fa52a283aa3bed16c4
+Triggered at: 2026-12-31T08:50:00+09:00
+Reason: Increase underwater haze visibility by strengthening liquid fog scattering and shortening the underwater fade distance; validate the WebAssembly renderer.
