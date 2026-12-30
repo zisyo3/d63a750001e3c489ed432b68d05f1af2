@@ -173,3 +173,6 @@ Reason: Hide solar lens flare below the horizon and when the voxel-world ray tow
 Voxolve source commit: cef8d5c363a352ed3cebcb800cc1e2a6a2b425fa
 Triggered at: 2026-12-30T19:01:00+09:00
 Reason: Fix mirrored-UV tangent frames so voxel surfaces receive directional shadows; add regression coverage and preserve voxel normal-map orientation.
+
+Voxolve source commit: 457c549b13ec42ed3aec61732334868e86fa7186
+Reason: Replace the sun's sharp radial spikes with a smooth HDR radial disc, enable restrained natural bloom in the shipped graphics config, and validate the latest WebAssembly renderer.
