@@ -223,3 +223,7 @@ Reason: Add a deterministic, soft Milky Way band with galactic-plane density, ce
 Voxolve source commit: a99c81715be259d15a8102dab11eed412fb289e0
 Updated: 2026-12-30
 Reason: Ensure Pointer Lock gameplay mouse events bypass RmlUi fallback dispatch and remain available to GameSession mining/placement input.
+
+Voxolve source commit: 8632a0b8cdfdc247967d92f59c4d93ce71192c19
+Triggered at: 2026-12-30T20:30:00+09:00
+Reason: Make the moon's unlit hemisphere transparent with a smooth terminator fade instead of drawing a dim full disc.
