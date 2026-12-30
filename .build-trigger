@@ -163,3 +163,8 @@ Reason: Smooth the starfield twilight transition with continuous limiting magnit
 Voxolve source commit: 45fbaa101393152a1568412d8509081641edac8c
 Triggered at: 2026-12-30T18:20:00+09:00
 Reason: Hide star renderable during daytime; increase solar/lunar disc tessellation; render the lunar phase, albedo maria and surface relief shading.
+
+
+Voxolve source commit: c93577752ec679df7fcc886bf71cecee2e88330a
+Triggered at: 2026-12-30T18:30:00+09:00
+Reason: Hide solar lens flare below the horizon and when the voxel-world ray toward the Sun is obstructed; refresh obstruction state at 0.12-second intervals.
