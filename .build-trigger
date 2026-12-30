@@ -159,3 +159,7 @@ Reason: Rebuild after restoring sky_smooth and sky_celestial_direction helpers r
 Voxolve source commit: c93cb2c3ec2432fcea79fefd5a220666792d9a61
 Triggered at: 2026-12-30T18:09:00+09:00
 Reason: Smooth the starfield twilight transition with continuous limiting magnitude and per-star alpha blending; validate the updated WebAssembly renderer and star material.
+
+Voxolve source commit: 45fbaa101393152a1568412d8509081641edac8c
+Triggered at: 2026-12-30T18:20:00+09:00
+Reason: Hide star renderable during daytime; increase solar/lunar disc tessellation; render the lunar phase, albedo maria and surface relief shading.
