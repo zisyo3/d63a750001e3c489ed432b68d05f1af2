@@ -236,3 +236,6 @@ Reason: Diagnose RmlUi font loading and title-to-gameplay screen visibility tran
 Voxolve source commit: caba8a5c3d61310e9f9e878eb2a22ddc90c7e848
 Updated: 2026-12-30
 Reason: Passive wildlife no longer acquires the player as a combat target when damaged; clear stale target/path and add regression coverage.
+
+Voxolve source commit: da542e3e9cca7ed3b061ec72ea0e76a2b8d5a1c7
+Reason: Replace the procedural random Milky Way particle layer with the real bright-star catalog, aggregate faint stars within 0.006 rad by summed flux and flux-weighted spectral color, and cull stars fainter than magnitude 6.0; verify the reduced WebAssembly renderer build.
