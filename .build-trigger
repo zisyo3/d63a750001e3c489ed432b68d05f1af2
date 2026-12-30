@@ -118,3 +118,8 @@ Reason: Wrap the browser country detection EM_ASM JavaScript in an IIFE so the w
 Voxolve source commit: 78e9d1bd32fb1a807939d8cc4da5dabdcca64dd8
 Triggered at: 2026-12-30T10:35:00+09:00
 Reason: Rebuild against latest Voxolve main after resolving the stale Web client renderer call/signature mismatch; verify country detection and seasonal climate with current celestial renderer integration.
+
+
+Voxolve source commit: 6812755da25031008e07f6ef088232f3da84ec46
+Triggered at: 2026-12-30T10:42:00+09:00
+Reason: Fix the shared UI facade compile errors found in the latest Core test build, then revalidate the browser country/seasonal climate changes on main.
