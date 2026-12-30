@@ -290,3 +290,7 @@ Reason: Fix the C++20 compile error in the L2 region initialization default argu
 Voxolve source commit: a3b5302c5b7c049d76d9385be7e010fa5cd5f391
 Triggered at: 2026-12-31T09:20:00+09:00
 Reason: Replace nested Cell default argument with portable initialization overloads after the Linux aarch64 GCC job exposed a compiler-specific class-completion error. WebAssembly test compilation had already passed.
+
+Voxolve source commit: da31db1b1b5c9601bb46603e14edb19485c78398
+Triggered at: 2026-12-31T09:35:00+09:00
+Reason: Add versioned L2 weather-region checkpoints preserving fixed logical coordinates, physical cell state, processed WorldTime and queued time; validate restore atomically and test round-trip/resume plus invalid snapshots.
