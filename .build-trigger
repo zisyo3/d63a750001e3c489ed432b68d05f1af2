@@ -176,3 +176,7 @@ Reason: Fix mirrored-UV tangent frames so voxel surfaces receive directional sha
 
 Voxolve source commit: 457c549b13ec42ed3aec61732334868e86fa7186
 Reason: Replace the sun's sharp radial spikes with a smooth HDR radial disc, enable restrained natural bloom in the shipped graphics config, and validate the latest WebAssembly renderer.
+
+Voxolve source commit: f873224dd3ac82eb9ae5015aa84438b64dc410dd
+Triggered at: 2026-12-30T19:12:00+09:00
+Reason: Reduce solar lens-flare occlusion raycast cost by limiting traversal to 64 visible-world blocks and refreshing the obstruction state every 0.25 seconds.
