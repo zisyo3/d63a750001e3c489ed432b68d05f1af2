@@ -113,3 +113,8 @@ Reason: Detect a best-effort browser country from timezone/locale and apply coun
 Voxolve source commit: 2a1c079f63edf4a0df3727892ad626c5987b4d28
 Triggered at: 2026-12-30T10:27:00+09:00
 Reason: Wrap the browser country detection EM_ASM JavaScript in an IIFE so the workflow's macro-comma validator accepts its timezone mapping object.
+
+
+Voxolve source commit: 78e9d1bd32fb1a807939d8cc4da5dabdcca64dd8
+Triggered at: 2026-12-30T10:35:00+09:00
+Reason: Rebuild against latest Voxolve main after resolving the stale Web client renderer call/signature mismatch; verify country detection and seasonal climate with current celestial renderer integration.
