@@ -151,3 +151,7 @@ Reason: Build and validate the latest Voxolve main after centralizing semantic U
 Voxolve source commit: c57a61586547655e40903afbc902691d2ed7c257
 Triggered at: 2026-12-30T15:42:00+09:00
 Reason: Rebuild after replacing unavailable unlit geometric-normal API calls in toon/comic materials with world-position derivative normals.
+
+Voxolve source commit: 79d24986083705ba9d6469d1ad88e7a10c204ee2
+Triggered at: 2026-12-30T15:50:00+09:00
+Reason: Rebuild after restoring sky_smooth and sky_celestial_direction helpers required by Renderer climate-lighting code after the SkyRenderer extraction.
