@@ -254,3 +254,6 @@ Triggered at: 2026-12-30T20:55:00+09:00
 Reason: Fix the celestial renderer build failure by moving the full-turn angle constant to shared anonymous-namespace scope; rebuild WebAssembly and native SDL3 targets and publish only after successful validation.
 # Trigger: package NASA SVS 4K galactic Milky Way as a build-generated, night-only Web sky texture (Voxolve main latest).
 # Trigger: rebuild after correcting the OpenImageIO package name for the NASA Milky Way asset converter.
+
+Voxolve source commit: 213607c9cd4de82ec83ead0b5f1ba3011ceac95a
+Reason: Validate linear 2K HALF DWAA Milky Way EXR conversion and OpenEXR WebAssembly runtime; no PNG output.
