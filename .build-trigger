@@ -248,3 +248,7 @@ Reason: Instrument the RmlUi WebGL backend to report actual draw calls, index co
 Voxolve source commit: b41f59efca453228d9f570e8d25be1c17bb7ec4f
 Triggered at: 2026-12-30T20:55:00+09:00
 Reason: Fix the shared full-turn constant scope used by celestial sun/moon geometry and sky rendering after run 52737150921 exposed undeclared tau errors in WebAssembly and native client builds.
+
+Voxolve source commit: 7254e4321be59a16b47b9b2236db0a19c79eb7c7
+Triggered at: 2026-12-30T20:55:00+09:00
+Reason: Fix the celestial renderer build failure by moving the full-turn angle constant to shared anonymous-namespace scope; rebuild WebAssembly and native SDL3 targets and publish only after successful validation.
