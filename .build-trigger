@@ -139,3 +139,7 @@ Reason: Implement Voxolve.game.time after/every/cancel using SimulationTime, own
 Voxolve source commit: cbf73cafa03f75e23e4ffc0a83943f5d0ea827fc
 Triggered at: 2026-12-30T10:59:00+09:00
 Reason: Include regression coverage for zero-delay timers during paused SimulationTime; rebuild the finalized timer API and tests.
+
+Voxolve source commit: 8ecc1ff4e3d1aecbba95a21be94b07790bbcd1f3
+Triggered at: 2026-12-30T11:04:00+09:00
+Reason: Rebuild the completed game-time timer API against the latest Voxolve main, including the intervening UI compile fixes required by headless targets.
