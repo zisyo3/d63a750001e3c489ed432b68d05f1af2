@@ -480,8 +480,8 @@ jobs:
       - name: Restore NASA Milky Way source cache
         uses: actions/cache@v6.1.0
         with:
-          path: .build/sky/milkyway_2020_4k_gal.exr
-          key: nasa-svs-milkyway-2020-4k-gal-v1
+          path: .build/sky-source/milkyway_2020_4k_gal.exr
+          key: nasa-svs-milkyway-2020-4k-gal-rgbe-v2
 
       - name: Prepare NASA Milky Way runtime texture
         shell: bash
