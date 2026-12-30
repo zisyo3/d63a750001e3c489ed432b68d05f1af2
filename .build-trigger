@@ -88,3 +88,8 @@ Reason: Validate the std-nature foliage drop correction and run the Voxolve web 
 Voxolve source commit: e4cfed6a9029b7e9dbf3766e48401cbc2285dfb5
 Triggered at: 2026-12-30T09:35:36+09:00
 Reason: Rebuild Voxolve after tuning standard block durability across soil, wood, masonry, ores, and construction materials.
+
+
+Voxolve source commit: 8d0470c2bafb3d8fe26baa177a302130c8cc76d9
+Triggered at: 2026-12-30T09:43:00+09:00
+Reason: Stabilize the camera-relative render origin across 16-chunk regions to reduce directional shadow-map texel-grid jumps and walking shimmer.
