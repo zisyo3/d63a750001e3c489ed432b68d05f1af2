@@ -297,3 +297,6 @@ Reason: Add versioned L2 weather-region checkpoints preserving fixed logical coo
 
 Voxolve source commit: 8857bf562dd73a744ff0d47540b007397a050588
 Reason: Improve Milky Way sRGB cubemap visibility and 256px face resolution, anchor the RmlUi facade text layer, and skip empty item-art marker files before PNG decoding.
+
+Voxolve source commit: 03fa00b589e6acd3984da01ce3d088ee5c96501e
+Reason: Ensure facade widget text uses a visible foreground alpha after the root layer and text styles were corrected.
