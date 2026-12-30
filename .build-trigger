@@ -131,3 +131,7 @@ Reason: Continue weather and celestial rendering: advance the star field at side
 Voxolve source commit: 5a1b5c808838aefd448558c14b3dd04001871b19
 Triggered at: 2026-12-30T10:50:00+09:00
 Reason: Build and validate the shared Voxolve.game.entity velocity API for players and mobs, including queued player velocity changes and Lua regression tests.
+
+Voxolve source commit: 511e73ae7414be959638a564cd98f159b4a9b977
+Triggered at: 2026-12-30T10:56:00+09:00
+Reason: Implement Voxolve.game.time after/every/cancel using SimulationTime, owner-thread Lua callbacks, bounded catch-up, cancellation, and timer regression tests.
