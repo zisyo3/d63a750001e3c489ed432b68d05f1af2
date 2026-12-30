@@ -168,3 +168,8 @@ Reason: Hide star renderable during daytime; increase solar/lunar disc tessellat
 Voxolve source commit: c93577752ec679df7fcc886bf71cecee2e88330a
 Triggered at: 2026-12-30T18:30:00+09:00
 Reason: Hide solar lens flare below the horizon and when the voxel-world ray toward the Sun is obstructed; refresh obstruction state at 0.12-second intervals.
+
+
+Voxolve source commit: cef8d5c363a352ed3cebcb800cc1e2a6a2b425fa
+Triggered at: 2026-12-30T19:01:00+09:00
+Reason: Fix mirrored-UV tangent frames so voxel surfaces receive directional shadows; add regression coverage and preserve voxel normal-map orientation.
