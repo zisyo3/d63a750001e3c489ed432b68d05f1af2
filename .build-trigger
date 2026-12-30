@@ -80,3 +80,7 @@ Reason: Verify inventory pointer-release fallback and ensure handled GUI clicks 
 
 Voxolve source commit: 1e14071fbbfbf886db03c69923eab5b26b952f73
 Reason: Fix the inventory GUI click interception root cause by making the topmost virtual cursor ignore pointer events; rebuild and publish the updated web client.
+
+Voxolve source commit: 98c018b80decce4c65137aecfcad64d3a2a37df7
+Triggered at: 2026-12-30T09:19:38+09:00
+Reason: Validate the std-nature foliage drop correction and run the Voxolve web build against the updated source.
