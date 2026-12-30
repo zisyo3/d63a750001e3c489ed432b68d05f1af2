@@ -244,3 +244,7 @@ Reason: Replace the procedural random Milky Way particle layer with the real bri
 Voxolve source commit: f8a53d8ba3bcfe6f9cb17721b09d5ff8f8860eb6
 Triggered at: 2026-12-30T20:45:00+09:00
 Reason: Instrument the RmlUi WebGL backend to report actual draw calls, index counts, framebuffer completeness, viewport, and GL errors so invisible UI can be isolated beyond DOM generation.
+
+Voxolve source commit: b41f59efca453228d9f570e8d25be1c17bb7ec4f
+Triggered at: 2026-12-30T20:55:00+09:00
+Reason: Fix the shared full-turn constant scope used by celestial sun/moon geometry and sky rendering after run 52737150921 exposed undeclared tau errors in WebAssembly and native client builds.
