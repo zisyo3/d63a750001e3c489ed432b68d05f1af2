@@ -274,3 +274,7 @@ Reason: Add independently configurable real-time Filament post-processing contro
 Voxolve source commit: d7b1249b0d3719b9c68b7341644a738b3e3eafa6
 Triggered at: 2026-12-31T08:25:00+09:00
 Reason: Extend the configurable real-time rendering controls with distance fog range and HDR exposure, then compile the final source revision for WebAssembly.
+
+Voxolve source commit: baf5ff6bd72809e67afbcf22e72e3ab029c4bac1
+Triggered at: 2026-12-31T08:30:00+09:00
+Reason: Complete independent graphics controls by parsing and clamping the explicit MSAA sample count, overriding the quality preset when configured.
