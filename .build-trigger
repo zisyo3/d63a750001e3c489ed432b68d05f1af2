@@ -227,3 +227,8 @@ Reason: Ensure Pointer Lock gameplay mouse events bypass RmlUi fallback dispatch
 Voxolve source commit: 8632a0b8cdfdc247967d92f59c4d93ce71192c19
 Triggered at: 2026-12-30T20:30:00+09:00
 Reason: Make the moon's unlit hemisphere transparent with a smooth terminator fade instead of drawing a dim full disc.
+
+
+Voxolve source commit: a684257bcfab5f9fa9050ec086d14f20e2e8ca3f
+Triggered at: 2026-12-30T19:53:00+09:00
+Reason: Diagnose RmlUi font loading and title-to-gameplay screen visibility transitions; fix std-foraging block drops to use the supported count schema so the package no longer fails initialization.
