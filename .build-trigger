@@ -263,3 +263,6 @@ Reason: Rebuild with OpenEXR 3.2.4 to avoid OpenJPH wasm exception ABI mismatch.
 
 Voxolve source commit: 8773b31874ee897f065221e6c3c76f6a23812446
 Reason: Replace the Web runtime's 2K Milky Way EXR with Radiance RGBE RLE HDR, remove OpenEXR from the Wasm dependency graph, and measure the generated HDR and final .data payload.
+
+Voxolve source commit: e4c3043f8bd85e1693c6b45b10ebde11b67ed58c
+Reason: Remove every remaining OpenEXR link from the Web and native renderer targets after switching the runtime texture reader to Radiance RGBE.
