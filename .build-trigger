@@ -189,3 +189,8 @@ Reason: Replace CPU sun-occlusion voxel ray traversal with GPU depth testing for
 Voxolve source commit: d2886faa9fc8922c97e48f10f50ab8f62f76fe3c
 Triggered at: 2026-12-30T19:30:00+09:00
 Reason: Split GameSession rendering, procedural render assets, crafting, admin actions, and explosion gameplay into focused translation units; compile all extracted files in the headless target.
+
+
+Voxolve source commit: bfe2ccb591706b753fa1461aa5a97ebbc4c15729
+Triggered at: 2026-12-30T19:35:00+09:00
+Reason: Fix compile errors found by the GameSession split headless build: remove duplicate default argument and include cmath for std::isfinite.
