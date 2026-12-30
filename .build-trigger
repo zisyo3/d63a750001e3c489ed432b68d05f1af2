@@ -207,3 +207,7 @@ Reason: Make block mining repeat while the attack button is held with a fresh ca
 Voxolve source commit: 812971ea69d945ca1e12959e52849332e93d5a53
 Triggered at: 2026-12-30T19:45:00+09:00
 Reason: Add first-frame RmlUi diagnostics for active screen, widget count, markup size, viewport, and facade root to isolate invisible text.
+
+Voxolve source commit: 6def54641ad7143895c5d0d97f7d2dbfaeece04c
+Triggered at: 2026-12-30T19:55:00+09:00
+Reason: Refine star appearance with soft four-point radial profiles while preserving the real star catalog, spectral colors, smooth twilight visibility, and stable non-twinkling motion.
