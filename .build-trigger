@@ -252,3 +252,4 @@ Reason: Fix the shared full-turn constant scope used by celestial sun/moon geome
 Voxolve source commit: 7254e4321be59a16b47b9b2236db0a19c79eb7c7
 Triggered at: 2026-12-30T20:55:00+09:00
 Reason: Fix the celestial renderer build failure by moving the full-turn angle constant to shared anonymous-namespace scope; rebuild WebAssembly and native SDL3 targets and publish only after successful validation.
+# Trigger: package NASA SVS 4K galactic Milky Way as a build-generated, night-only Web sky texture (Voxolve main latest).
