@@ -266,3 +266,7 @@ Reason: Replace the Web runtime's 2K Milky Way EXR with Radiance RGBE RLE HDR, r
 
 Voxolve source commit: e4c3043f8bd85e1693c6b45b10ebde11b67ed58c
 Reason: Remove every remaining OpenEXR link from the Web and native renderer targets after switching the runtime texture reader to Radiance RGBE.
+
+Voxolve source commit: cb66cabe30ca95065f7f9e6497f539b11698ebeb
+Triggered at: 2026-12-31T08:20:00+09:00
+Reason: Add independently configurable real-time Filament post-processing controls for bloom strength, SSAO radius/intensity, and screen-space reflection distance; verify desktop and Web client builds.
