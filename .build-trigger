@@ -184,3 +184,8 @@ Reason: Reduce solar lens-flare occlusion raycast cost by limiting traversal to 
 Voxolve source commit: ceeed56da1dccabd37f7c1877bf79fead69c5c5a
 Triggered at: 2026-12-30T19:16:00+09:00
 Reason: Replace CPU sun-occlusion voxel ray traversal with GPU depth testing for lens flare visibility.
+
+
+Voxolve source commit: d2886faa9fc8922c97e48f10f50ab8f62f76fe3c
+Triggered at: 2026-12-30T19:30:00+09:00
+Reason: Split GameSession rendering, procedural render assets, crafting, admin actions, and explosion gameplay into focused translation units; compile all extracted files in the headless target.
