@@ -260,3 +260,6 @@ Reason: Validate linear 2K HALF DWAA Milky Way EXR conversion and OpenEXR WebAss
 
 Voxolve source commit: a085dbab3ca8c8a60913fc574788049fbbfac07d
 Reason: Rebuild with OpenEXR 3.2.4 to avoid OpenJPH wasm exception ABI mismatch.
+
+Voxolve source commit: 8773b31874ee897f065221e6c3c76f6a23812446
+Reason: Replace the Web runtime's 2K Milky Way EXR with Radiance RGBE RLE HDR, remove OpenEXR from the Wasm dependency graph, and measure the generated HDR and final .data payload.
