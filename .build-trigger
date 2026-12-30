@@ -103,3 +103,8 @@ Reason: Make the procedural skybox respond continuously to regional weather visi
 Voxolve source commit: 96cdb5ebf34ab314f9ddb3f0fadb320b0b7d5295
 Triggered at: 2026-12-30T09:20:00+09:00
 Reason: Make generated Japan-region L0 pressure systems and fronts advect west-to-east along +X; add unit coverage and document the regional flow policy.
+
+
+Voxolve source commit: c5abee386061ac1ae06d4a2ca86478f8d566e8e4
+Triggered at: 2026-12-30T10:20:00+09:00
+Reason: Detect a best-effort browser country from timezone/locale and apply country-based seasonal climate profiles driven only by WorldTime; add northern/southern/tropical seasonal tests.
