@@ -143,3 +143,7 @@ Reason: Include regression coverage for zero-delay timers during paused Simulati
 Voxolve source commit: 8ecc1ff4e3d1aecbba95a21be94b07790bbcd1f3
 Triggered at: 2026-12-30T11:04:00+09:00
 Reason: Rebuild the completed game-time timer API against the latest Voxolve main, including the intervening UI compile fixes required by headless targets.
+
+Voxolve source commit: 41faad0efe038018be3014187d8c3345cef5bf12
+Triggered at: 2026-12-30T15:00:00+09:00
+Reason: Build and validate the latest Voxolve main after centralizing semantic UI actions; include WebAssembly, native server, and test compilation.
