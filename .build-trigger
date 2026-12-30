@@ -239,3 +239,8 @@ Reason: Passive wildlife no longer acquires the player as a combat target when d
 
 Voxolve source commit: da542e3e9cca7ed3b061ec72ea0e76a2b8d5a1c7
 Reason: Replace the procedural random Milky Way particle layer with the real bright-star catalog, aggregate faint stars within 0.006 rad by summed flux and flux-weighted spectral color, and cull stars fainter than magnitude 6.0; verify the reduced WebAssembly renderer build.
+
+
+Voxolve source commit: f8a53d8ba3bcfe6f9cb17721b09d5ff8f8860eb6
+Triggered at: 2026-12-30T20:45:00+09:00
+Reason: Instrument the RmlUi WebGL backend to report actual draw calls, index counts, framebuffer completeness, viewport, and GL errors so invisible UI can be isolated beyond DOM generation.
