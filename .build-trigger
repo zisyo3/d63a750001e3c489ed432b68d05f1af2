@@ -270,3 +270,7 @@ Reason: Remove every remaining OpenEXR link from the Web and native renderer tar
 Voxolve source commit: cb66cabe30ca95065f7f9e6497f539b11698ebeb
 Triggered at: 2026-12-31T08:20:00+09:00
 Reason: Add independently configurable real-time Filament post-processing controls for bloom strength, SSAO radius/intensity, and screen-space reflection distance; verify desktop and Web client builds.
+
+Voxolve source commit: d7b1249b0d3719b9c68b7341644a738b3e3eafa6
+Triggered at: 2026-12-31T08:25:00+09:00
+Reason: Extend the configurable real-time rendering controls with distance fog range and HDR exposure, then compile the final source revision for WebAssembly.
