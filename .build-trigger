@@ -123,3 +123,7 @@ Reason: Rebuild against latest Voxolve main after resolving the stale Web client
 Voxolve source commit: 6812755da25031008e07f6ef088232f3da84ec46
 Triggered at: 2026-12-30T10:42:00+09:00
 Reason: Fix the shared UI facade compile errors found in the latest Core test build, then revalidate the browser country/seasonal climate changes on main.
+
+
+Voxolve source commit: 2bbfb0a85810d35196277a7716f27829465192a3
+Reason: Continue weather and celestial rendering: advance the star field at sidereal rate, suppress faint stars and the Milky Way under moonlight, and add moonlit cloud depth without modifying physical weather state.
