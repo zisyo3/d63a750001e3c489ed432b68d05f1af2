@@ -278,3 +278,7 @@ Reason: Extend the configurable real-time rendering controls with distance fog r
 Voxolve source commit: baf5ff6bd72809e67afbcf22e72e3ab029c4bac1
 Triggered at: 2026-12-31T08:30:00+09:00
 Reason: Complete independent graphics controls by parsing and clamping the explicit MSAA sample count, overriding the quality preset when configured.
+
+Voxolve source commit: fa50271f7a9b25a5fafb8ad9c5adc25cdee9d64c
+Triggered at: 2026-12-31T09:00:00+09:00
+Reason: Add the first bounded CPU L2 weather-region prototype, fixed-step WorldTime backlog handling, simple water phase changes and precipitation fallout, and dedicated tests.
