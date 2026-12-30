@@ -282,3 +282,7 @@ Reason: Complete independent graphics controls by parsing and clamping the expli
 Voxolve source commit: fa50271f7a9b25a5fafb8ad9c5adc25cdee9d64c
 Triggered at: 2026-12-31T09:00:00+09:00
 Reason: Add the first bounded CPU L2 weather-region prototype, fixed-step WorldTime backlog handling, simple water phase changes and precipitation fallout, and dedicated tests.
+
+Voxolve source commit: 8df5edfa5875c6dc43e19e5f84fb43eded6c8c17
+Triggered at: 2026-12-31T09:10:00+09:00
+Reason: Fix the C++20 compile error in the L2 region initialization default argument discovered by the WebAssembly test-compilation job.
