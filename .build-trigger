@@ -135,3 +135,7 @@ Reason: Build and validate the shared Voxolve.game.entity velocity API for playe
 Voxolve source commit: 511e73ae7414be959638a564cd98f159b4a9b977
 Triggered at: 2026-12-30T10:56:00+09:00
 Reason: Implement Voxolve.game.time after/every/cancel using SimulationTime, owner-thread Lua callbacks, bounded catch-up, cancellation, and timer regression tests.
+
+Voxolve source commit: cbf73cafa03f75e23e4ffc0a83943f5d0ea827fc
+Triggered at: 2026-12-30T10:59:00+09:00
+Reason: Include regression coverage for zero-delay timers during paused SimulationTime; rebuild the finalized timer API and tests.
