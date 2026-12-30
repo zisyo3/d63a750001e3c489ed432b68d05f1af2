@@ -215,3 +215,7 @@ Reason: Refine star appearance with soft four-point radial profiles while preser
 Voxolve source commit: a0b79aabcfa8bb044e9b7195aa5037d52bb37dc4
 Updated: 2026-12-30
 Reason: Prevent Pointer Lock gameplay clicks from being consumed by stale HUD virtual-cursor dispatch; make the crosshair viewport-fixed and higher contrast; convert first-person arm/item rotation into the renderer's Euler composition order so the view model follows yaw and pitch accurately.
+
+Voxolve source commit: aadb02d4edc94ad74aab9584747abf3d49ac53bd
+Triggered at: 2026-12-30T20:00:00+09:00
+Reason: Add a deterministic, soft Milky Way band with galactic-plane density, central bulge, dust lane, and subtle warm/cool nebula colors while preserving the catalog stars and smooth twilight visibility.
