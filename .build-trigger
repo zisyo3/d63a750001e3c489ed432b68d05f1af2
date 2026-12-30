@@ -127,3 +127,7 @@ Reason: Fix the shared UI facade compile errors found in the latest Core test bu
 
 Voxolve source commit: 2bbfb0a85810d35196277a7716f27829465192a3
 Reason: Continue weather and celestial rendering: advance the star field at sidereal rate, suppress faint stars and the Milky Way under moonlight, and add moonlit cloud depth without modifying physical weather state.
+
+Voxolve source commit: 5a1b5c808838aefd448558c14b3dd04001871b19
+Triggered at: 2026-12-30T10:50:00+09:00
+Reason: Build and validate the shared Voxolve.game.entity velocity API for players and mobs, including queued player velocity changes and Lua regression tests.
