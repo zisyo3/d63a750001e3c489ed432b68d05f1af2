@@ -93,3 +93,8 @@ Reason: Rebuild Voxolve after tuning standard block durability across soil, wood
 Voxolve source commit: 8d0470c2bafb3d8fe26baa177a302130c8cc76d9
 Triggered at: 2026-12-30T09:43:00+09:00
 Reason: Stabilize the camera-relative render origin across 16-chunk regions to reduce directional shadow-map texel-grid jumps and walking shimmer.
+
+
+Voxolve source commit: 91ab52813441da5420eae91b809a46834b846c00
+Triggered at: 2026-12-30T10:02:00+09:00
+Reason: Make the procedural skybox respond continuously to regional weather visibility with cloud cover, overcast tint, and reduced solar halo; keep it presentation-only.
