@@ -98,3 +98,8 @@ Reason: Stabilize the camera-relative render origin across 16-chunk regions to r
 Voxolve source commit: 91ab52813441da5420eae91b809a46834b846c00
 Triggered at: 2026-12-30T10:02:00+09:00
 Reason: Make the procedural skybox respond continuously to regional weather visibility with cloud cover, overcast tint, and reduced solar halo; keep it presentation-only.
+
+
+Voxolve source commit: 96cdb5ebf34ab314f9ddb3f0fadb320b0b7d5295
+Triggered at: 2026-12-30T09:20:00+09:00
+Reason: Make generated Japan-region L0 pressure systems and fronts advect west-to-east along +X; add unit coverage and document the regional flow policy.
