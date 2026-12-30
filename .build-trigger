@@ -199,3 +199,6 @@ Reason: Fix compile errors found by the GameSession split headless build: remove
 Voxolve source commit: 641cf66397ed1cbc6c4cc2ca90c94cac413cb820
 Triggered at: 2026-12-30T19:34:00+09:00
 Reason: Remove duplicate standard coal/copper worldgen registrations and fix RmlUi inline styles that emit unsupported inherit/outline CSS declarations; rebuild and republish the Web client to replace stale embedded MOD data.
+
+Voxolve source commit: afb343718f3d327241881ae37866a3fdfba41bcc
+Reason: Make block mining repeat while the attack button is held with a fresh camera ray each strike; add a centered gameplay-only crosshair; move the first-person arm and held item inward and keep their anchor rigidly aligned to the camera. Validate WebAssembly and native targets.
