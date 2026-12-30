@@ -257,3 +257,6 @@ Reason: Fix the celestial renderer build failure by moving the full-turn angle c
 
 Voxolve source commit: 213607c9cd4de82ec83ead0b5f1ba3011ceac95a
 Reason: Validate linear 2K HALF DWAA Milky Way EXR conversion and OpenEXR WebAssembly runtime; no PNG output.
+
+Voxolve source commit: a085dbab3ca8c8a60913fc574788049fbbfac07d
+Reason: Rebuild with OpenEXR 3.2.4 to avoid OpenJPH wasm exception ABI mismatch.
