@@ -219,3 +219,7 @@ Reason: Prevent Pointer Lock gameplay clicks from being consumed by stale HUD vi
 Voxolve source commit: aadb02d4edc94ad74aab9584747abf3d49ac53bd
 Triggered at: 2026-12-30T20:00:00+09:00
 Reason: Add a deterministic, soft Milky Way band with galactic-plane density, central bulge, dust lane, and subtle warm/cool nebula colors while preserving the catalog stars and smooth twilight visibility.
+
+Voxolve source commit: a99c81715be259d15a8102dab11eed412fb289e0
+Updated: 2026-12-30
+Reason: Ensure Pointer Lock gameplay mouse events bypass RmlUi fallback dispatch and remain available to GameSession mining/placement input.
