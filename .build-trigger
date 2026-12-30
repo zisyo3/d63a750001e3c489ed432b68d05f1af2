@@ -294,3 +294,6 @@ Reason: Replace nested Cell default argument with portable initialization overlo
 Voxolve source commit: da31db1b1b5c9601bb46603e14edb19485c78398
 Triggered at: 2026-12-31T09:35:00+09:00
 Reason: Add versioned L2 weather-region checkpoints preserving fixed logical coordinates, physical cell state, processed WorldTime and queued time; validate restore atomically and test round-trip/resume plus invalid snapshots.
+
+Voxolve source commit: 8857bf562dd73a744ff0d47540b007397a050588
+Reason: Improve Milky Way sRGB cubemap visibility and 256px face resolution, anchor the RmlUi facade text layer, and skip empty item-art marker files before PNG decoding.
