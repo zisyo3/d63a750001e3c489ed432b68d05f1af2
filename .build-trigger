@@ -540,3 +540,8 @@ Reason: Require explicit Unifont-JP registration before RmlUi documents, fail cl
 Voxolve source commit: bb945d1e85321ce57e70df19b533ba852f6d3d23
 Triggered at: 2026-12-31T13:35:00+09:00
 Reason: Include the RmlUi style declarations required by explicit Unifont-JP registration in Mod Studio; build the complete font-registration and initial-layout update fix.
+
+
+Voxolve source commit: e38f9052a63ef200c6a57b9cba4d65bc6b207d16
+Triggered at: 2026-12-31T13:40:00+09:00
+Reason: Fix the missing required std-machine dependency declared by std-military. Add the machine component package, restore strict package discovery, and include the configured MOD path in discovery errors.
