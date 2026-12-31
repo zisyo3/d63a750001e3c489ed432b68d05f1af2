@@ -1184,12 +1184,28 @@ jobs:
           echo "account_server_ref=$ACCOUNT_SERVER_REF" >> "$GITHUB_OUTPUT"
           echo "cloudflare_adapter_ref=$CLOUDFLARE_ADAPTER_REF" >> "$GITHUB_OUTPUT"
 
+      - name: Verify private account dependencies are readable
+        shell: bash
+        env:
+          DEPENDENCY_TOKEN: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPENDENCY_TOKEN"
+          auth="$(printf 'x-access-token:%s' "$DEPENDENCY_TOKEN" | base64 -w0)"
+          for repository in zisyo3/voxolve-server zisyo3/voxolve-cloudflare; do
+            if ! git -c http.extraheader="AUTHORIZATION: basic $auth" \
+                ls-remote --exit-code "https://github.com/$repository.git" HEAD >/dev/null; then
+              echo "::error::Cannot read private dependency $repository. Configure VOXOLVE_DEPENDENCY_READ_TOKEN with Contents: Read access to both private repositories."
+              exit 1
+            fi
+          done
+
       - name: Check out account domain
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve-server
           ref: ${{ steps.account-dependencies.outputs.account_server_ref }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
           path: account-server
 
       - name: Check out Cloudflare adapters
@@ -1197,7 +1213,7 @@ jobs:
         with:
           repository: zisyo3/voxolve-cloudflare
           ref: ${{ steps.account-dependencies.outputs.cloudflare_adapter_ref }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          token: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
           path: cloudflare-adapter
 
       - name: Set up Node.js
