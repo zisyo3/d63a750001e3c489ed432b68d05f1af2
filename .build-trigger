@@ -507,3 +507,7 @@ Reason: Validate centered L2 coordinate mapping with checkpoint/network schema v
 Voxolve source commit: 06151be621fb7e04ff85e7d8fd3ac98503898afe
 Triggered at: 2026-12-31T13:16:00+09:00
 Reason: Fix Web RmlUi font CSS and virtual filesystem path, restore browser-native UIFacade Start click fallback, and create /mods before package discovery.
+
+Voxolve source commit: 48a97e50a284b6fd2ed5ceb64d1cd021e98f351c
+Triggered at: 2026-12-31T13:40:00+09:00
+Reason: Remove explicitly unwanted std entries (waterwheel, crystal_hammer, baked_wheat, ancient_coin, breeding_feed, treasure_key, survival_kit), their recipes and obsolete mob drops; preserve core survival content.
