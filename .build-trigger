@@ -535,3 +535,8 @@ Reason: Remove the unnecessary obsidian knife, resin/sap drops, rabbit-specific 
 Voxolve source commit: fb32cea192e6409d5caf180c6abc4284b5fe254c
 Triggered at: 2026-12-31T13:30:00+09:00
 Reason: Require explicit Unifont-JP registration before RmlUi documents, fail clearly if unavailable, and run Context::Update after initial UI construction in the game and Mod Studio.
+
+
+Voxolve source commit: bb945d1e85321ce57e70df19b533ba852f6d3d23
+Triggered at: 2026-12-31T13:35:00+09:00
+Reason: Include the RmlUi style declarations required by explicit Unifont-JP registration in Mod Studio; build the complete font-registration and initial-layout update fix.
