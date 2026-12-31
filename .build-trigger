@@ -304,3 +304,7 @@ Reason: Ensure facade widget text uses a visible foreground alpha after the root
 Voxolve source commit: d7a7731d39b007d41f1b97fa52a283aa3bed16c4
 Triggered at: 2026-12-31T08:50:00+09:00
 Reason: Increase underwater haze visibility by strengthening liquid fog scattering and shortening the underwater fade distance; validate the WebAssembly renderer.
+
+Voxolve source commit: 3ca786c03bb4ade2895f77ea05956c1c4e1906e5
+Triggered at: 2026-12-31T09:00:00+09:00
+Reason: Fix the actual RmlUi text span retaining a transparent foreground alpha after the parent widget alpha was clamped; rebuild and republish the Web client.
