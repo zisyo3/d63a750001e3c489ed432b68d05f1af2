@@ -703,3 +703,8 @@ Reason: Correct face-color band validity for small and partially transparent tex
 
 Voxolve source commit: f96d27bfa7b1179cb978571529e5dbaff25d4b51
 Reason: Fix missing RmlUi text family and transparent inline widget backgrounds hiding all gameplay UI surfaces.
+
+
+Voxolve source commit: 8ea3ad9d2d03e9ad141d7812ada95690bd3031c0
+Triggered at: 2026-12-31T19:47:00+09:00
+Reason: Reduce Web frame stalls by limiting chunk mesh work to half the worker pool and one immutable neighborhood snapshot per frame; preserve configured render quality and simulation behavior.
