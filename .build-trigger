@@ -409,3 +409,6 @@ f00c828b0d6c06dbc8a0018e965d0159777894a5
 
 Voxolve source commit: b903d92d412ff6e37b85bcbd4a5e0219291bff37
 Reason: Build improved twilight gradients and cloud highlights.
+
+Voxolve source commit: 85306d57216fe7c995b28535223c3d30c366b42c
+Reason: Build directional silver lining cloud scattering.
