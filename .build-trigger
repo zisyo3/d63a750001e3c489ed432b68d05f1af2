@@ -818,3 +818,7 @@ Reason: Restore wind-driven rain motion and orient each rain streak along the sa
 Voxolve source commit: 9d289b79c74339543cc942b164bda7ab8497137e
 Triggered at: 2026-12-31T22:00:00+09:00
 Reason: Replace per-pixel front/back item geometry with one two-triangle quad per side; generate only exposed silhouette walls and merge consecutive contour edges. Production builds only; no tests.
+
+
+Voxolve source commit: d17516c08cdc774a2f82afde69cbbef5bd49e20e
+Reason: Add one-shot first-gameplay-frame diagnostics around GameSession update/render, renderer upload/Filament presentation, and RmlUi DOM/update/render/GL frame completion to localize the reported WebAssembly unreachable trap. Build and publish production Web/native targets; no tests.
