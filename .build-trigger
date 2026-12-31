@@ -720,3 +720,6 @@ Reason: Add an opt-in browser requestAnimationFrame profiler with real frame int
 
 Voxolve source commit: 239633a39cd4a7b662959b1266d0733d39bb4f85
 Reason: Add per-frame UI synchronization timing to the profiler because HUD, hotbar, inventory, health, crafting, status, and Admin UI updates previously ran after profiler frame finalization. Build production Web and native client targets without tests.
+
+Voxolve source commit: 25509e8dddc47081774a41730b735039787030e2
+Reason: Remove the duplicate Web hotbar synchronization call; update_inventory already synchronizes the hotbar, so the separate call rebuilt its state twice per frame. Build production Web and native client targets without tests.
