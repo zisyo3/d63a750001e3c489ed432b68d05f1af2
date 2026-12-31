@@ -635,3 +635,8 @@ Reason: Production build for weather runtime optimization: persistent L2 ping-po
 Voxolve source commit: ae33d4ca052e97ae6565b9a48b0dcb5ce4ef9f32
 Triggered at: 2026-12-31T15:07:00+09:00
 Reason: Fix the existing weather_dynamics lifecycle validation signatures exposed by the first production WebAssembly build; preserve one-argument callers and expose optional envelope output for current sampling callers. Rebuild Web, native and core product targets without tests.
+
+
+Voxolve source commit: ae33d4ca052e97ae6565b9a48b0dcb5ce4ef9f32
+Triggered at: 2026-12-31T15:18:00+09:00
+Reason: Rebuild the latest Voxolve main after correcting weather lifecycle envelope output parameters exposed by the prior aarch64 client compile; this revision includes the L2 advection neighbor/weight reuse and ping-pong buffer optimization.
