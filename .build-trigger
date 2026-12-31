@@ -781,3 +781,8 @@ Reason: Clarify spawn-only edit replay in join snapshots and authoritative full 
 Voxolve source commit: fe7e19a85da5b50e8ee219a968c65af02071e889
 Triggered at: 2026-12-31T21:45:00+09:00
 Reason: Add a bounded L2 weather scheduler that separates world-coordinate logical regions from four reusable CPU execution slots, preserves per-region checkpoints and queued WorldTime, and ages waiting candidates to reduce starvation. Production builds only; no tests.
+
+
+Voxolve source commit: ef2e10c0044fd0e01ffd0fb620e4b8362a02c362
+Triggered at: 2026-12-31T21:3x:00+09:00
+Reason: Replace camera-facing rain streaks with world-space gravity/wind alignment, natural downward acceleration and terminal speed, and non-repeating particle respawns. Build production Web and native client targets without tests.
