@@ -14,3 +14,9 @@ Voxolve source commit: d3fb0d6113208ee0927527ccf8ecef40e3d0e358
 VMS: use the additional Kernel.org GNU mirror when staging the pinned Unifont-JP font for Linux and WebAssembly builds.
 Triggered at: 2026-12-31T14:00:00+09:00
 Reason: Rebuild Mod Studio after repairing the font download fallback.
+
+
+Voxolve source commit: b80a55a3ff0845718ca1a34f8a9fe3de58a609fb
+VMS: correct the Kernel.org GNU Unifont mirror URL to the release-root OTF path.
+Triggered at: 2026-12-31T14:05:00+09:00
+Reason: Rebuild Mod Studio with the corrected pinned font download fallback.
