@@ -655,3 +655,6 @@ Reason: Remove the final stale TAA key from browser preference migration; build 
 Voxolve source commit: a752d269394089bc0a3c242442c55713d84829f4
 Triggered at: 2026-12-31T17:20:00+09:00
 Reason: Fix Web build packaging after the generated Emscripten HTML script tag format changed; match both external and inline runtime loader markup before injecting cross-origin isolation and URL config bootstrap.
+
+Voxolve source commit: dcb5d2069d441ac01cb46c097e801acb7109cb5a
+Reason: Compile the shared RmlUi facade renderer after removing forced font-family selection and reducing generated inline styling.
