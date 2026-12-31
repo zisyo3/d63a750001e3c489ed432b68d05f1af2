@@ -530,3 +530,8 @@ Reason: Remove unnecessary wheel, boat kit, and fishing bait intermediates; rena
 Voxolve source commit: ad03ca3543df29b6a35cbd92b7775f04403196b8
 Triggered at: 2026-12-31T13:20:00+09:00
 Reason: Remove the unnecessary obsidian knife, resin/sap drops, rabbit-specific hide, and generic animal feed; use shared hide and keep feeding based on animal diet.
+
+
+Voxolve source commit: fb32cea192e6409d5caf180c6abc4284b5fe254c
+Triggered at: 2026-12-31T13:30:00+09:00
+Reason: Require explicit Unifont-JP registration before RmlUi documents, fail clearly if unavailable, and run Context::Update after initial UI construction in the game and Mod Studio.
