@@ -730,3 +730,8 @@ Reason: Apply contact AO only to L-shaped pairs of perpendicular neighboring blo
 
 Voxolve source commits: 7fb4d3d4502bde42292efa1483919b87103063ef and 32daac648260dc44c286e50a970012e62b87f389
 Reason: Low-preset Web frames were still performing repeated JavaScript/WASM multiplayer bridge calls and snapshot/transfer work even with no multiplayer session. Add a single bridge-presence check, skip inactive bridge work, drain local edits without JS crossings, clear remote state on bridge removal, and measure active bridge cost. Build production Web and native client targets without tests.
+
+
+Voxolve source commit: 416548ac281121ef2db3ddd73f70614167b7fca7
+Triggered at: 2026-12-31T20:45:00+09:00
+Reason: Prevent zero-length Filament directional-light vectors when both Sun and Moon are below the horizon; preserve a normalized fallback direction for the low-quality night rendering path. Build production Web and native client targets without tests.
