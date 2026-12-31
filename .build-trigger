@@ -550,3 +550,8 @@ Reason: Fix the missing required std-machine dependency declared by std-military
 Voxolve source commit: 89304be43e07bc507d402889aae8b4dc432510de
 Triggered at: 2026-12-31T13:40:00+09:00
 Reason: Final RmlUi font fix: use the bundled Japanese font first, explicitly register the family and fallback face, reject missing font registration, and update initial documents before the first render.
+
+
+Voxolve source commit: 6a33da18fcacf0cfa999e73c2380f7846be2bfc2
+Triggered at: 2026-12-31T13:50:00+09:00
+Reason: Correct the Web RmlUi LoadFontFace overload argument order after CI exposed the missing FontWeight::Auto argument; rebuild the font registration fix.
