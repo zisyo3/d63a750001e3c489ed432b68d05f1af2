@@ -684,3 +684,8 @@ Reason: Strengthen voxel vertex ambient occlusion from barely visible 3% steps t
 
 Voxolve source commit: a361e2d72663c8c627bb7081844eccab278355ad
 Reason: Remove duplicate inventory DOM generation and per-slot RmlUi listeners; use the shared semantic UI runtime for inventory rendering.
+
+
+Voxolve source commit: 179b807092082478b12466b9799600fa40770566
+Triggered at: 2026-12-31T10:40:00Z
+Reason: Remove Filament SSAO completely and use voxel vertex AO as the sole static ambient-occlusion path.
