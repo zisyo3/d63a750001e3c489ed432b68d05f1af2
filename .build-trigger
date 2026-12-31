@@ -317,3 +317,7 @@ Reason: Restore original standard 8x8 textures by disabling the bundled Realisti
 Voxolve source commit: b75e520fec4f0d1b8ab4bf94ac6c9e3cf84d70f4
 Triggered at: 2026-12-31T09:12:00+09:00
 Reason: Broaden and strengthen the sunset horizon glow with warmer orange/rose/pink scattering while preserving the existing solar transition and presentation-only sky rendering.
+
+Voxolve source commit: 8acf04bea23c7e5e9ea4ba01ffd9862ee2493e4a
+Triggered at: 2026-12-31T09:00:00Z
+Reason: Increase linear-light Milky Way HDR contribution so the galactic band is visible in the night sky.
