@@ -1,1 +1,1 @@
-Fix voxel AO sampling for coplanar adjacent blocks; Voxolve latest main.
+Fix skybox cubemap face row orientation; Voxolve commit d10067ee65148308e25584518eaee2f9450c9654.
