@@ -391,3 +391,6 @@ Reason: Build weather-driven procedural sky clouds in the WebAssembly and native
 
 Voxolve source commit: 7fb97310328ab3d719b0e6afadb3e5400cb0b42f
 Reason: Optimize shared mob sky-light visibility using the loaded chunk-column index while preserving the bounded sky scan.
+
+Voxolve source commit: d0ec4877208922b572a7a5dc5e55155b2fae95d0
+Reason: Finalize the shared light-system header by removing an unused wrapper; rebuild the exact final source revision.
