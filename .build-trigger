@@ -847,3 +847,6 @@ Reason: Validate WorldTime delta and next elapsed time before mutating the L0 we
 
 Voxolve source commit: 767267ba29ee417b9dca3f710085ae57364e75e2
 Reason: Validate L2 region checkpoints before scheduler state mutation, including processed/pending/queued WorldTime overflow; retain the earlier L0 WorldTime prevalidation fix. Build production WebAssembly and native targets only; no tests.
+
+Voxolve source commit: 5a7027b632dca391da0c80f728b2258806fe2976
+Reason: Correct L2 rain/snow fall-out mass conversion to use the same 10,000 kg/m² reference atmospheric column as forcing and precipitation sampling; document the remaining non-conservative advection limitation. Production WebAssembly and native builds only; no tests.
