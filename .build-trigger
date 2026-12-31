@@ -658,3 +658,8 @@ Reason: Fix Web build packaging after the generated Emscripten HTML script tag f
 
 Voxolve source commit: dcb5d2069d441ac01cb46c097e801acb7109cb5a
 Reason: Compile the shared RmlUi facade renderer after removing forced font-family selection and reducing generated inline styling.
+
+
+Voxolve source commit: dc98032ae4238b59136dc2cab3379cf6d614d7d9
+Triggered at: 2026-12-31T17:00:00+09:00
+Reason: Replace remote ?config= URL fetching with direct URL-encoded JSON parsing; remove external hosting and CORS requirements. Build production Web and native client targets without tests.
