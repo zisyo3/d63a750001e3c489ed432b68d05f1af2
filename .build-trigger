@@ -353,3 +353,8 @@ Reason: Balance all six standard agriculture crop yields at two food items and r
 Voxolve source commit: 1258e39f36715bdcfc4c8712d6d1d7cac7806b60
 Triggered at: 2026-12-31T10:30:00+09:00
 Reason: Raise the shipped and fallback graphics baseline to high quality: enable SSAO, SSR, TAA and 4x MSAA, extend default render distance to four chunks, and move distance fog farther out. Keep every effect independently configurable and verify WebAssembly/native builds.
+
+
+Voxolve source commit: 9a51bcab5acf41dd1f4a45ebb9ef764ba7055b11
+Triggered at: 2026-12-31T10:35:00+09:00
+Reason: Migrate browser graphics preferences that still match the old shipped defaults to the new high-quality profile, while preserving customized values; verify WebAssembly and native builds.
