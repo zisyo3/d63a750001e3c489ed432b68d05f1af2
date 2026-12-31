@@ -20,3 +20,7 @@ Voxolve source commit: b80a55a3ff0845718ca1a34f8a9fe3de58a609fb
 VMS: correct the Kernel.org GNU Unifont mirror URL to the release-root OTF path.
 Triggered at: 2026-12-31T14:05:00+09:00
 Reason: Rebuild Mod Studio with the corrected pinned font download fallback.
+
+
+Voxolve source commit: dcb5d2069d441ac01cb46c097e801acb7109cb5a
+Reason: Build Mod Studio against the shared RmlUi facade renderer cleanup.
