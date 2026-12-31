@@ -292,9 +292,11 @@ jobs:
             voxolve_world_tests \
             voxolve_mob_definition_tests \
             voxolve_mesher_tests \
-            voxolve_climate_tests; do
+            voxolve_climate_tests \
+            voxolve_light_system_tests; do
             xmake -j "$(nproc)" -v -D -y "$target"
           done
+          xmake run -y voxolve_light_system_tests
 
       - name: Print Xmake package failure diagnostics
         if: failure()
@@ -1150,6 +1152,7 @@ jobs:
           set -euo pipefail
           xmake run -y voxolve_effect_tests
           xmake run -y voxolve_animation_tests
+          xmake run -y voxolve_light_system_tests
 
   core-arm64:
     name: Headless Core build / Linux aarch64
