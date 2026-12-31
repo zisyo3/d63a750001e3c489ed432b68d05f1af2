@@ -618,3 +618,8 @@ Reason: Restore an explicit Unifont-JP family on generated UIFacade text spans; 
 Voxolve source commit: e74741301a2ba2a78fae80d1f382c28e34cf8ba0
 Triggered at: 2026-12-31T15:20:00+09:00
 Reason: Retry Web/VMS publication from the latest demo main after the prior publish push raced with a concurrent demo repository update; source build itself succeeded.
+
+
+Voxolve source commit: a8fc245784e4e8748464cd81e1aff00e565d5827
+Triggered at: 2026-12-31T15:07:00+09:00
+Reason: Reduce repeated L2 Semi-Lagrangian advection index and interpolation-weight calculations by sharing the four neighbor cells and bilinear weights across all transported physical fields; build production client targets without tests.
