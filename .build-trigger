@@ -446,3 +446,8 @@ Reason: Remove the unwanted star scintillation effect and restore steady catalog
 Voxolve source commit: 34ea42276a9ba9d9712acbd30a0f7a01a31f305e
 Triggered at: 2026-12-31T12:10:00+09:00
 Reason: Separate broad ocean basins, restrained plains, and connected low-frequency mountain belts; increment terrain generator version.
+
+
+Voxolve source commit: 9f505bb206086a32dbebd580877b132927f9fd30
+Triggered at: 2026-12-31T12:20:00+09:00
+Reason: Prevent Emscripten pthread startup until crossOriginIsolated is true; wait for COI service worker control/reload and show a clear host error rather than transferring SharedArrayBuffer in an unisolated page.
