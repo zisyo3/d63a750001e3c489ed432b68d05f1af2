@@ -605,3 +605,8 @@ Reason: Reduce Web render distance to 3 and cap MSAA at 2x based on uploaded pro
 Voxolve source commit: e584749b2999ee47c173e17d11592faf3c448c25
 Triggered at: 2026-12-31T14:45:00+09:00
 Reason: Fix missing UIFacade widget text by removing the invalid inline RmlUi font-family declaration and relying on the registered document stylesheet font.
+
+
+Voxolve source commit: e74741301a2ba2a78fae80d1f382c28e34cf8ba0
+Triggered at: 2026-12-31T15:00:00+09:00
+Reason: Restore configured render distance/MSAA and optimize climate-driven Filament backend state submissions by caching lighting values and skipping redundant setters.
