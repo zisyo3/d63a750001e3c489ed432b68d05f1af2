@@ -738,7 +738,6 @@ Reason: Prevent zero-length Filament directional-light vectors when both Sun and
 
 
 Voxolve source commit: 8d5ed58b84f468198e3f37691cefb727ecfd9c67
-Triggered at: 2026-12-31T20:??:??+09:00
 Reason: Fix quality preset application, count only successful Filament presentations as rendered frames, and report skipped presentation frames. Build production Web and native client targets without tests.
 
 Voxolve source commit: 07935817c34f2b1c14b80118fc899669580e2a0b
@@ -747,3 +746,6 @@ Reason: Apply WorldTime daylight and weather visibility to the PBR voxel materia
 
 Voxolve source commit: 346f8c0bcf870e0f75d53c3cd825f20b19343f74
 Reason: Restore the authoritative block and inventory snapshots when a server rejects an optimistic client block edit; keep the session alive when correction succeeds and reconnect only when it cannot be reconciled. Build production Web and native server/client targets without tests.
+
+Voxolve source commit: 7b2437766005e63bbef3a9a14464e79dcd3684fe
+Reason: Finalize actual presented-FPS accounting and expose RAF FPS, successful Filament presentation FPS, and skipped-frame counts separately. Rebuild production Web and native targets without tests.
