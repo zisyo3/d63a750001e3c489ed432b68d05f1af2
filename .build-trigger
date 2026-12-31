@@ -491,3 +491,7 @@ Reason: Rebuild final weather integration with explicit voxolve_client targets s
 Voxolve source commit: 5a047151ed9989e5c806b153963ce1fd740cd725
 Triggered at: 2026-12-31T13:25:00+09:00
 Reason: Fix the Web client compile error in the optional L2 climate sampling declaration and validate the test-free SDL3 client target.
+
+Voxolve source commit: 1a79798038077a8eb6856ec158a5e8182710a451
+Triggered at: 2026-12-31T13:30:00+09:00
+Reason: Correct multiplayer weather region coverage for negative spawn coordinates and split rain/snow hydrometeors at the physical freezing point.
