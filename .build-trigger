@@ -689,3 +689,6 @@ Reason: Remove duplicate inventory DOM generation and per-slot RmlUi listeners; 
 Voxolve source commit: 179b807092082478b12466b9799600fa40770566
 Triggered at: 2026-12-31T10:40:00Z
 Reason: Remove Filament SSAO completely and use voxel vertex AO as the sole static ambient-occlusion path.
+
+Voxolve source commit: 179b807092082478b12466b9799600fa40770566
+Reason: Rebuild the shared inventory UI migration against current Voxolve main after the unrelated obsolete SSAO settings adapter references were removed.
