@@ -825,3 +825,6 @@ Reason: Add one-shot first-gameplay-frame diagnostics around GameSession update/
 
 Voxolve source commit: 89e92017f2a336f429292c19c731883f9a4750e5
 Reason: Extend first-frame diagnostics through post-render HUD synchronization and benchmark finalization; only mark the trace complete after the full first frame. Rebuild and publish production Web/native targets; no tests.
+
+Voxolve source commit: b9a9d56ba80b0c63f49b0cf8dc978e7e445c6e09
+Reason: Build account API token lifecycle and bearer authentication changes.
