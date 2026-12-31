@@ -708,3 +708,5 @@ Reason: Fix missing RmlUi text family and transparent inline widget backgrounds 
 Voxolve source commit: 8ea3ad9d2d03e9ad141d7812ada95690bd3031c0
 Triggered at: 2026-12-31T19:47:00+09:00
 Reason: Reduce Web frame stalls by limiting chunk mesh work to half the worker pool and one immutable neighborhood snapshot per frame; preserve configured render quality and simulation behavior.
+Voxolve source commit: 39dee2c771b278a72653d15ce772496846e20ab7
+Reason: Cache shared integer voxel-corner lighting results during chunk mesh generation.
