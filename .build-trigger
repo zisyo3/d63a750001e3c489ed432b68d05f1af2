@@ -579,3 +579,8 @@ Reason: Rebuild after explicitly assigning the registered Unifont-JP family and 
 Voxolve source commit: 4f4e4413a368d8ae13afa1428346db748df3d267
 Triggered at: 2026-12-31T14:10:00+09:00
 Reason: Reduce first-person arm size and move the arm/held item into a better lower-right camera-space position; disable WebGL temporal anti-aliasing to prevent temporal ghost trails.
+
+
+Voxolve source commit: c812dc7d51b2d8428f03ddb1656e9c44911a47dc
+Triggered at: 2026-12-31T14:18:00+09:00
+Reason: Fix the RmlUi progress widget's undefined color() call found by both SDL3 architecture builds; rebuild the viewmodel and WebGL TAA changes.
