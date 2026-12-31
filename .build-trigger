@@ -796,3 +796,8 @@ Reason: Integrate rain gravity over the full WorldTime delta using average fall 
 Voxolve source commit: 5abbe3593bbe03fa0f3514d401f0187a5b4ab54e
 Triggered at: 2026-12-31T21:32:00+09:00
 Reason: Correct world-space precipitation streak rotation signs so rain slants in the actual wind direction while remaining gravity-aligned. Build production Web and native client targets without tests.
+
+
+Voxolve source commit: f4f766305a077924b160461a9edea94b7b982e53
+Triggered at: 2026-12-31T21:33:00+09:00
+Reason: Make L3 rain and snow stop at occupied world voxels instead of passing through roofs and terrain; keep precipitation visual-only and independent of Jolt. Build production Web and native client targets without tests.
