@@ -714,3 +714,6 @@ Reason: Cache shared integer voxel-corner lighting results during chunk mesh gen
 Voxolve source commit: 823b7816cd6e06c7690de88760ee440d3806261f
 Triggered at: 2026-12-31T19:55:00+09:00
 Reason: Fix URL graphics config startup failure by deferring virtual filesystem writes until after Emscripten package preload; build production Web and native client targets without tests.
+
+Voxolve source commit: b010fad48062e31ed9d5eb322a99d261aa3b1323
+Reason: Add an opt-in browser requestAnimationFrame profiler with real frame intervals, callback durations, Long Task visibility, canvas/DPR diagnostics, and downloadable frame CSV. Build production Web and native client targets without tests.
