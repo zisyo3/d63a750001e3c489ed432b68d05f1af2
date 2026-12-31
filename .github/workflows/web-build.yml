@@ -1,3 +1,4 @@
+# Trigger: validate Voxolve web loader fix b9487f4c98c4e2a1610d0e217d68871d96145e52 (replace literal backslash-n in injected JavaScript).
 # Rebuild Voxolve after fixing runtime loader JS syntax and literal script matching.
 # Rebuild Voxolve after robust runtime script matching.
 # Trigger: validate generated runtime loader fix in Voxolve 3694bc05246700f9dc6d44b39692df6ed1a52aa7
