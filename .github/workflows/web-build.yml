@@ -744,7 +744,7 @@ jobs:
             esac
 
             rsync -a --exclude='.git/' dist/web/ "$workdir/repo/"
-            printf '%s\\n' "$source_sha" > .voxolve-source-commit
+            printf '%s\n' "$source_sha" > .voxolve-source-commit
             git add -A
             if git diff --cached --quiet; then
               echo "Demo already contains source $source_sha"
