@@ -631,3 +631,7 @@ Reason: Avoid rebuilding and sorting the L0 weather spatial index on every World
 Voxolve source commit: 2024eeb274c990621bd89a48626b56b75d2e2533
 Triggered at: 2026-12-31T15:07:00+09:00
 Reason: Production build for weather runtime optimization: persistent L2 ping-pong buffers and single-pass L0 lifecycle validation.
+
+Voxolve source commit: ae33d4ca052e97ae6565b9a48b0dcb5ce4ef9f32
+Triggered at: 2026-12-31T15:07:00+09:00
+Reason: Fix the existing weather_dynamics lifecycle validation signatures exposed by the first production WebAssembly build; preserve one-argument callers and expose optional envelope output for current sampling callers. Rebuild Web, native and core product targets without tests.
