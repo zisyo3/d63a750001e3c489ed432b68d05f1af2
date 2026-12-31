@@ -1,11 +1,3 @@
-# Revalidate current PvE implementation, including server-tick mob snapshots and moving-target damage smoke.
-# Voxolve network hardening verification: connection guard and yaw/pitch replication.
-# Compile runtime MOB control API: spawn/despawn, target, damage/heal, teleport, and state query.
-# Use WebSocket++'s patched Boost.Asio compatibility path for strict C++20 compilers.
-# Update GitHub Actions to Node 24-compatible releases.
-# Smoke-test the authoritative server's real socket bind and event loop.
-# Fresh validation: test-branch mesher fixtures and main-branch WebSocket++ logger compatibility.
-# Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 name: Voxolve Build
 run-name: "Voxolve WebAssembly Build (ref: ${{ inputs.ref || 'main' }}, debug: ${{ inputs.debug_on || false }})"
 
