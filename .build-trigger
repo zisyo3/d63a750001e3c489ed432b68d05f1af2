@@ -768,3 +768,8 @@ Reason: Expand persistent block edits from 512 to 65,536 coordinates, allow 64 M
 
 Voxolve source commit: e3bd8d7cb12a731c1889d38350be8b539b440674
 Reason: Replace transparent blending for the combined star/sun/moon sky mesh with alpha-tested masked rendering to avoid low-quality WebGL transparent-pass corruption. Build production WebAssembly and native targets; do not run tests.
+
+
+Voxolve source commit: ac22482c3580f3e2eeaffd3387745ecb77c2176c
+Triggered at: 2026-12-31T21:12:00+09:00
+Reason: Increase underwater light attenuation: fog range 0.35–9 world units and fog strength 0.90–0.99; preserve above-water fog and liquid hue.
