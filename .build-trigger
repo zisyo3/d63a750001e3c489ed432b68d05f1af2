@@ -565,3 +565,8 @@ Reason: Rebuild the missing std-machine dependency correction with the complete 
 Voxolve source commit: d3fb0d6113208ee0927527ccf8ecef40e3d0e358
 Triggered at: 2026-12-31T14:00:00+09:00
 Reason: Add a Kernel.org GNU mirror for the pinned Unifont-JP font after CI network failures against the previous mirrors.
+
+
+Voxolve source commit: b80a55a3ff0845718ca1a34f8a9fe3de58a609fb
+Triggered at: 2026-12-31T14:05:00+09:00
+Reason: Correct the Kernel.org GNU Unifont mirror URL to the release-root OTF path and rebuild the RmlUi font staging changes.
