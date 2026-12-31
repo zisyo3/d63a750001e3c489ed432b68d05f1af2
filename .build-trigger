@@ -717,3 +717,6 @@ Reason: Fix URL graphics config startup failure by deferring virtual filesystem 
 
 Voxolve source commit: b010fad48062e31ed9d5eb322a99d261aa3b1323
 Reason: Add an opt-in browser requestAnimationFrame profiler with real frame intervals, callback durations, Long Task visibility, canvas/DPR diagnostics, and downloadable frame CSV. Build production Web and native client targets without tests.
+
+Voxolve source commit: 239633a39cd4a7b662959b1266d0733d39bb4f85
+Reason: Add per-frame UI synchronization timing to the profiler because HUD, hotbar, inventory, health, crafting, status, and Admin UI updates previously ran after profiler frame finalization. Build production Web and native client targets without tests.
