@@ -321,3 +321,7 @@ Reason: Broaden and strengthen the sunset horizon glow with warmer orange/rose/p
 Voxolve source commit: 8acf04bea23c7e5e9ea4ba01ffd9862ee2493e4a
 Triggered at: 2026-12-31T09:00:00Z
 Reason: Increase linear-light Milky Way HDR contribution so the galactic band is visible in the night sky.
+
+Voxolve source commit: d74a40616bed9d44b3e2438f7ba89bb00b8ae25b
+Triggered at: 2026-12-31T09:03:00Z
+Reason: Verify corrected Milky Way visibility gain source formatting.
