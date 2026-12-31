@@ -1,40 +1,11 @@
-# Rebuild Voxolve after fixing runtime loader JS syntax and literal script matching.
-# Rebuild Voxolve after robust runtime script matching.
-# Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
-# Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
-# Validate PvE and PvP smoke with AI damage overlapping the same authoritative player health.
-# Validate final PvE snapshot schema, health feedback, moving-target attack, and multi-client synchronization.
 # Revalidate current PvE implementation, including server-tick mob snapshots and moving-target damage smoke.
-# Validate server-authoritative PvE: MobSystem startup, Mob state replication, Web rendering, and two-client smoke.
-# Validate the server-scope snapshot limits used by the welcome packet.
-# Validate uncapped player admission, dynamic Web roster storage, and 101-client smoke coverage on Voxolve test.
-# Verify reconnect cleanup of stale pending block events on Voxolve test.
-# Validate the 100-player authoritative server spatial AOI grid and live 100-client load probe.
-# Validate server-relayed WebSocket block-change packets and WebAssembly client integration on Voxolve test.
-# Validate RGBA8 alpha blending in PBR and unlit materials on Voxolve test.
-# Validate Voxolve browser main-thread stack sizing for Jolt initial voxel collision synchronization.
 # Voxolve network hardening verification: connection guard and yaw/pitch replication.
-# Verify the Emscripten console is full-width directly below the canvas.
-# Validate browser-side runtime diagnostics: JS errors, rejected promises, WebGL context loss, and Emscripten aborts.
-# Validate Voxolve rendering fixes: block-space UVs, seamless sky gradient, and unshaded ambient fill.
-# Validate test-branch mob partial paths and admissible A* heuristic.
 # Compile runtime MOB control API: spawn/despawn, target, damage/heal, teleport, and state query.
-# Re-run after final target-job invalidation and ScriptRuntime pointer-lifetime fixes.
-# Validate the real native server target, WebSocket++ transport, and shared look sequence.
 # Use WebSocket++'s patched Boost.Asio compatibility path for strict C++20 compilers.
-# Verify modern io_context/address APIs and versioned look packet support.
 # Update GitHub Actions to Node 24-compatible releases.
 # Smoke-test the authoritative server's real socket bind and event loop.
-# Validate EM_ASM object literal parsing in main logger.cpp.
-# Validate mob A* fallback for airborne targets after the main-branch pathfinding fix.
-# Validate WebGL SharedArrayBuffer compatibility after the Voxolve test-branch fix.
 # Fresh validation: test-branch mesher fixtures and main-branch WebSocket++ logger compatibility.
-# Trigger validation of Voxolve main after Jolt 5.7 and Emscripten port fixes.
-# Verify server-authoritative inventory snapshot, actions, Bot API acceptance, and smoke coverage on Voxolve test.
-# Verify 3D chunk subscriptions, authoritative block inventory, and server recipe validation on Voxolve main.
-# Re-run two-client replication after preserving queued chat replay before inventory packet waits.
 # Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
-# The main repository's free-tier build failures are not treated as source failures.
 name: Voxolve Build
 run-name: "Voxolve WebAssembly Build (ref: ${{ inputs.ref || 'main' }}, debug: ${{ inputs.debug_on || false }})"
 
@@ -42,14 +13,14 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Branch or tag in zisyo3/voxolve to build"
+        description: "Exact Voxolve commit SHA, branch, or tag to build"
         required: true
         default: "main"
         type: string
       debug_on:
         description: "Enable Emscripten ASSERTIONS=2 and source maps for browser debugging"
         required: false
-        default: true
+        default: false
         type: boolean
 permissions:
   contents: read
@@ -372,8 +343,6 @@ jobs:
             sudo apt-get install --yes openimageio-tools
           fi
           bash scripts/prepare_milkyway.sh
-
-      # Validate the merged Voxolve main branch.
       - name: Check Emscripten EM_ASM macro comma safety
         shell: bash
         run: |
@@ -402,7 +371,7 @@ jobs:
             echo "WebAssembly diagnostics: OFF"
             diagnostics_args+=(--web_diagnostics=n)
           fi
-          # Keep normal push builds lean. Opt-in diagnostic builds retain symbols.
+          # Keep production builds lean. Enable symbols only for diagnostic builds.
           if [[ "$DEBUG_ON" == "true" ]]; then
             diagnostics_args+=(--web_symbols=y)
           else
@@ -654,8 +623,6 @@ jobs:
           test -s dist/web/licenses/eruda-MIT.txt
           grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/index.html
           grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/voxolve_web_client.html
-
-      # Verify the compiled Mod Studio application; do not overwrite its
       # Emscripten entry point with the legacy static editor shell.
       - name: Package Voxolve Mod Studio
         shell: bash
@@ -718,38 +685,6 @@ jobs:
           git commit -m "Deploy web client from $SOURCE_SHA"
           git push origin HEAD:main
           unset GIT_CONFIG_VALUE_0
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Trigger Voxolve terrain WASM stack-buffer fix validation
-
-# Trigger CI for the WebAssembly world-test stack fix.
-
-# Re-run CI for the hotbar quantity overflow fix.
-# Trigger Voxolve main validation after increasing the WASM world-test stack.
-
-# Validate isolated terrain palette lookups after main-repo test update.
-
-# Trigger Voxolve WebAssembly world-test memory-growth validation.
-
-# Validate Voxolve raycast inclusive-boundary fix from main.
-# Rebuild with source-map DWARF enabled for every Voxolve WebAssembly target.
 # Also emit WebAssembly function names and an index-to-name symbol map.
 
 
@@ -870,46 +805,9 @@ jobs:
 
 # Voxolve source fix validation: Web HUD receives Inventory; Lua C and final link use the Wasm SjLj runtime ABI.
 
-
-
-
-
-
-
-# Trigger corrected low-ceiling mob regression fixture validation.
-
-# Trigger diagnostics for the low-ceiling mob step regression.
-
-# Trigger low-ceiling mob regression measurement output.
-
-# Trigger expanded mob movement diagnostics.
-
-# Rebuild after guarding PBR-only texture parameters on unlit materials.
-
-# Validate restored original error panel with native error forwarding.
-
 # Revalidate after removing the obsolete per-face UV lookup table.
 
-# Validate corrected east/west texture tangent bases.
-
-# Validate east/west UV orientation assertions.
-
 # Recheck mob wall-collision response.
-
-# Trigger shared Jolt Physics backend on WebAssembly.
-
-# Trigger renderer sky hash compile fix verification.
-
-
-
-
-
-
-
-
-# Validate Jolt greedy cuboid collision merging for WebAssembly memory usage.
-# Trigger Voxolve std wildlife mob definitions build
-# Trigger inventory swap wiring and keyboard dash fix
 
 
 
