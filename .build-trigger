@@ -735,3 +735,8 @@ Reason: Low-preset Web frames were still performing repeated JavaScript/WASM mul
 Voxolve source commit: 416548ac281121ef2db3ddd73f70614167b7fca7
 Triggered at: 2026-12-31T20:45:00+09:00
 Reason: Prevent zero-length Filament directional-light vectors when both Sun and Moon are below the horizon; preserve a normalized fallback direction for the low-quality night rendering path. Build production Web and native client targets without tests.
+
+
+Voxolve source commit: 8d5ed58b84f468198e3f37691cefb727ecfd9c67
+Triggered at: 2026-12-31T20:??:??+09:00
+Reason: Fix quality preset application, count only successful Filament presentations as rendered frames, and report skipped presentation frames. Build production Web and native client targets without tests.
