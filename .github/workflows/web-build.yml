@@ -1,3 +1,4 @@
+# Rebuild Voxolve after fixing runtime loader JS syntax and literal script matching.
 # Rebuild Voxolve after robust runtime script matching.
 # Trigger: validate generated runtime loader fix in Voxolve 3694bc05246700f9dc6d44b39692df6ed1a52aa7
 # Trigger: rebuild Voxolve c02127f839ea4617c3c3878dd3fdc3ad0dd1fed3 for RmlUi WebGL texture upload isolation.
