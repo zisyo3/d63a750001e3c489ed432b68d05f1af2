@@ -479,3 +479,7 @@ Reason: Verify Free-tier-safe 30-second Durable Object weather alarm cadence and
 Voxolve source commit: 727d308dc8fb956a9414660dd9800137fa0c6f1e
 Triggered at: 2026-12-31T13:15:00+09:00
 Reason: Ensure offline L2 forcing consumes the independent base L0/L1 climate sample instead of feeding its own output back into the solver.
+
+Voxolve source commit: 4c56a84314e8241127c43462df77d78fdcfaf309
+Triggered at: 2026-12-31T12:58:00+09:00
+Reason: Remove all 12 non-military standard MOD directories and their 330 tracked files; preserve std and std-military, then build the resulting source.
