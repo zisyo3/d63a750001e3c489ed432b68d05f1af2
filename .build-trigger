@@ -667,3 +667,7 @@ Reason: Replace remote ?config= URL fetching with direct URL-encoded JSON parsin
 Voxolve source commit: 09547044cc5ef6465a6f71ae235357219a79a076
 Triggered at: 2026-12-31T18:46:00+09:00
 Reason: Verify the HUD stylesheet after removing the remaining forced Unifont-JP font-family rules during RmlUi migration.
+
+Voxolve source commit: b9487f4c98c4e2a1610d0e217d68871d96145e52
+Triggered at: 2026-12-31T19:20:00+09:00
+Reason: Fix the literal backslash-n in the injected Web runtime loader JavaScript; rebuild and publish the corrected browser runtime.
