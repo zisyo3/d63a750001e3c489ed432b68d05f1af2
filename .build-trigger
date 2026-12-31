@@ -334,3 +334,8 @@ Reason: Fix the Web RmlUi font load path to match the Emscripten preload destina
 Voxolve source commit: 9ab2f8589bd57b94b5f25fd68871d29a81835a8d
 Triggered at: 2026-12-31T09:16:00+09:00
 Reason: Widen shared mob melee raycast hitboxes to match visible body width and add an edge-hit regression test; verify WebAssembly, native server, and core tests.
+
+
+Voxolve source commit: 327205ef9f9f54f800190a6780142349d0ab32d9
+Triggered at: 2026-12-31T09:15:00+09:00
+Reason: Render mining debris as flat particles sampling one random texel from the resolved block texture instead of mapping the complete texture onto each particle.
