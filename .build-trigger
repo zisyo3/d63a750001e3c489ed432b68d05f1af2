@@ -671,3 +671,8 @@ Reason: Verify the HUD stylesheet after removing the remaining forced Unifont-JP
 Voxolve source commit: b9487f4c98c4e2a1610d0e217d68871d96145e52
 Triggered at: 2026-12-31T19:20:00+09:00
 Reason: Fix the literal backslash-n in the injected Web runtime loader JavaScript; rebuild and publish the corrected browser runtime.
+
+
+Voxolve source commit: b9487f4c98c4e2a1610d0e217d68871d96145e52
+Triggered at: 2026-12-31T19:20:00+09:00
+Reason: Fix invalid JavaScript in generated Web COI/runtime loader; previous successful Web artifact predates the fix and caused startup to stop after Eruda initialization. Build production Web and native targets; no tests.
