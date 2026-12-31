@@ -397,7 +397,8 @@ jobs:
           fi
           # Keep production builds lean. Enable symbols only for diagnostic builds.
           if [[ "$DEBUG_ON" == "true" ]]; then
-            diagnostics_args+=(--web_symbols=y)          else
+            diagnostics_args+=(--web_symbols=y)
+          else
             diagnostics_args+=(--web_symbols=n)
           fi
 
@@ -796,7 +797,8 @@ jobs:
           save-always: true
           restore-keys: |
             native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore native-server Xmake dependency packages        uses: actions/cache@v6.1.0
+      - name: Restore native-server Xmake dependency packages
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.xmake/packages
