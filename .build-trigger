@@ -773,3 +773,6 @@ Reason: Replace transparent blending for the combined star/sun/moon sky mesh wit
 Voxolve source commit: ac22482c3580f3e2eeaffd3387745ecb77c2176c
 Triggered at: 2026-12-31T21:12:00+09:00
 Reason: Increase underwater light attenuation: fog range 0.35–9 world units and fog strength 0.90–0.99; preserve above-water fog and liquid hue.
+
+Voxolve source commit: a28efda0536296a5d85bfa97fd61e0b2f3667cc4
+Reason: Clarify spawn-only edit replay in join snapshots and authoritative full chunk_data delivery for all other edited chunks; update Web client queue documentation. Includes 65,536-coordinate persistent edit capacity. Production builds only; no tests.
