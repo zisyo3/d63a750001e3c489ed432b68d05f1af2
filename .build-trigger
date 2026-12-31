@@ -723,3 +723,7 @@ Reason: Add per-frame UI synchronization timing to the profiler because HUD, hot
 
 Voxolve source commit: 25509e8dddc47081774a41730b735039787030e2
 Reason: Remove the duplicate Web hotbar synchronization call; update_inventory already synchronizes the hotbar, so the separate call rebuilt its state twice per frame. Build production Web and native client targets without tests.
+
+Voxolve source commit: f50d46cc94cd9ddcc7d74313b8fdcee5fabcdfa7
+Triggered at: 2026-12-31T20:00:00+09:00
+Reason: Apply contact AO only to L-shaped pairs of perpendicular neighboring blocks, remove darkening from a single adjacent block, and strengthen texture-derived color bleeding. Build production Web and native client targets without tests.
