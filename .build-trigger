@@ -487,3 +487,7 @@ Reason: Remove all 12 non-military standard MOD directories and their 330 tracke
 Voxolve source commit: 727d308dc8fb956a9414660dd9800137fa0c6f1e
 Triggered at: 2026-12-31T13:20:00+09:00
 Reason: Rebuild final weather integration with explicit voxolve_client targets so the dedicated build validates runtime targets without compiling or running unrelated test targets.
+
+Voxolve source commit: 5a047151ed9989e5c806b153963ce1fd740cd725
+Triggered at: 2026-12-31T13:25:00+09:00
+Reason: Fix the Web client compile error in the optional L2 climate sampling declaration and validate the test-free SDL3 client target.
