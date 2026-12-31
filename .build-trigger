@@ -764,3 +764,7 @@ Reason: Include authoritative inventory recovery for rejected inventory/crafting
 
 Voxolve source commit: 19e5ed40c103995e61cfd33dbef2e122f735ce29
 Reason: Expand persistent block edits from 512 to 65,536 coordinates, allow 64 MiB world overlay saves, and keep non-spawn edits out of the initial join snapshot because full authoritative chunk_data streams those chunks on demand. Production builds only; no tests.
+
+
+Voxolve source commit: e3bd8d7cb12a731c1889d38350be8b539b440674
+Reason: Replace transparent blending for the combined star/sun/moon sky mesh with alpha-tested masked rendering to avoid low-quality WebGL transparent-pass corruption. Build production WebAssembly and native targets; do not run tests.
