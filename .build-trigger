@@ -877,3 +877,6 @@ Reason: Finalize zenith cubemap quarter-turn correction and clamp bilinear HDR t
 
 Voxolve source commit: bc7b489738dec49cb9cff974f3fd2bd52b2ead04
 Reason: Synchronize the Cloudflare-authoritative WorldTime and time scale with connected clients, migrate legacy weather clock state, and apply the server clock before the client frame update. Production WebAssembly and native builds only; no tests.
+
+Voxolve source commit: 300f6b8877246bfd40497771221c8d7e78aac0c9
+Reason: Validate race-safe demo deployment: skip stale or divergent source commits, rebase publication by resetting to the latest demo main, and retry concurrent fast-forward races. Also compile authoritative multiplayer WorldTime synchronization. Production WebAssembly and native builds only; no tests.
