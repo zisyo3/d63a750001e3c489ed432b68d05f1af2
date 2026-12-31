@@ -883,3 +883,8 @@ Reason: Validate race-safe demo deployment: skip stale or divergent source commi
 
 Voxolve source commit: 2bd970186df08ae99f3997c190c7ecf84430f7d2
 Reason: Verify the latest pinned Cloudflare adapter revision and the explicit read-access preflight for both private account dependencies; retain authoritative WorldTime and race-safe demo deployment changes. Production WebAssembly and native builds only; no tests.
+
+
+Voxolve source commit: 8e4998cc52089b34f099b4d824678ba98c30e52c
+Triggered at: 2027-01-01T07:03:00+09:00
+Reason: WebGL drawing buffer recycling to reduce presentation stalls; production builds only.
