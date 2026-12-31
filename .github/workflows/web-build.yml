@@ -1,5 +1,5 @@
 name: Voxolve Build
-run-name: "Voxolve WebAssembly build (source: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '.build-trigger' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
+run-name: "Voxolve WebAssembly build (latest Voxolve main, debug: ${{ inputs.debug_on || false }})"
 
 on:
   push:
@@ -8,11 +8,6 @@ on:
       - .build-trigger
   workflow_dispatch:
     inputs:
-      ref:
-        description: "Exact Voxolve commit SHA, branch, or tag to build"
-        required: true
-        default: "main"
-        type: string
       debug_on:
         description: "Enable Emscripten ASSERTIONS=2 and source maps for browser debugging"
         required: false
@@ -22,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-core-${{ github.event_name != 'workflow_dispatch' && github.sha || inputs.ref || 'main' }}
+  group: web-core-latest
   # Keep active validation jobs running; newer pushes must not cancel them.
   cancel-in-progress: false
 
@@ -41,28 +36,18 @@ jobs:
         id: resolve
         shell: bash
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          REQUESTED_REF: ${{ inputs.ref }}
+          SOURCE_TOKEN: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
         run: |
           set -euo pipefail
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            source_ref="$REQUESTED_REF"
-            if [[ -z "$source_ref" ]]; then
-              echo "::error::The requested Voxolve ref is empty."
-              exit 1
-            fi
-            if [[ ! "$source_ref" =~ ^[0-9a-fA-F]{40}$ ]] && ! git check-ref-format --allow-onelevel "$source_ref"; then
-              echo "::error::The requested Voxolve ref is invalid."
-              exit 1
-            fi
-          else
-            source_ref="$(sed -nE 's/^Voxolve source commit: ([0-9a-f]{40})$/\1/p' .build-trigger | tail -n 1)"
-            if [[ ! "$source_ref" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "::error::No valid Voxolve source commit was found in .build-trigger."
-              exit 1
-            fi
+          test -n "$SOURCE_TOKEN"
+          auth="$(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 -w0)"
+          source_ref="$(git -c http.extraheader="AUTHORIZATION: basic $auth" \
+            ls-remote --exit-code https://github.com/zisyo3/voxolve.git HEAD | awk 'NR == 1 {print $1}')"
+          if [[ ! "$source_ref" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Could not resolve the latest Voxolve default-branch commit."
+            exit 1
           fi
-          echo "Resolved Voxolve source ref: $source_ref"
+          echo "Resolved latest Voxolve default-branch commit: $source_ref"
           echo "source_ref=$source_ref" >> "$GITHUB_OUTPUT"
 
   wasm-core:
