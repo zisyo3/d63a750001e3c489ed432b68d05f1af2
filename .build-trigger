@@ -348,3 +348,8 @@ Reason: Keep block-break particles sampling one texel even when CPU-side texture
 Voxolve source commit: 496295f85b35ddee16eb95ac2d86ac1bff83a72e
 Triggered at: 2026-12-31T09:18:56+09:00
 Reason: Balance all six standard agriculture crop yields at two food items and remove guaranteed seed returns so seed acquisition follows natural vegetation and seed-cache progression.
+
+
+Voxolve source commit: 1258e39f36715bdcfc4c8712d6d1d7cac7806b60
+Triggered at: 2026-12-31T10:30:00+09:00
+Reason: Raise the shipped and fallback graphics baseline to high quality: enable SSAO, SSR, TAA and 4x MSAA, extend default render distance to four chunks, and move distance fog farther out. Keep every effect independently configurable and verify WebAssembly/native builds.
