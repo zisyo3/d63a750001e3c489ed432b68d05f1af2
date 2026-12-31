@@ -363,3 +363,7 @@ Reason: Migrate browser graphics preferences that still match the old shipped de
 Voxolve source commit: 494126372eaa904c0e3568f4cd5d976efc06c235
 Triggered at: 2026-12-31T10:40:00+09:00
 Reason: Validate saved Web graphics settings as a JSON object and keep JavaScript object-literal commas safe inside EM_ASM; rebuild the finalized visual-quality defaults migration.
+
+Voxolve source commit: 9b400c03cf7de50cd461ba9344884b3fe0170f17
+Triggered at: 2026-12-31T09:35:22+09:00
+Reason: Bound standard wildlife, predator, colony insect, raider, and infected-animal populations per species; document the ceilings and validate the updated Voxolve source.
