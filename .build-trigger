@@ -752,3 +752,6 @@ Reason: Finalize actual presented-FPS accounting and expose RAF FPS, successful 
 
 Voxolve source commit: ff7b8e56c20f5ad80bf56efacaaf3116c4c21a18
 Reason: Fix declaration order for rejected block-edit recovery so all validation branches can call the authoritative correction path; rebuild production Web and native server/client targets without tests.
+
+Voxolve source commit: 9c2535eace974295c0d111a5011685ded1bd5ce7
+Reason: Ensure title-screen quality preset changes are applied to the actual game renderer by refreshing GameSessionSettings immediately before game initialization. Build production Web and native client targets without tests.
