@@ -418,3 +418,7 @@ Triggered at: 2026-12-31T10:00:00+09:00
 Reason: Add procedural crepuscular light shafts with angular ray structure and atmospheric turbulence to the sky cubemap.
 
 2d8b79754537340eb686c4fd74c7d3e8e1008ddd
+
+Voxolve source commit: 982dfefa963b25594e44999ddf96cbb26191a07f
+Triggered at: 2026-12-31T11:45:00+09:00
+Reason: Add independent atmospheric scintillation to catalog stars through a lightweight fragment-shader shimmer; keep the Sun and Moon stable by disabling twinkle on their shared material instance.
