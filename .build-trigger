@@ -870,3 +870,7 @@ Reason: Verify exact source pinning from the latest .build-trigger entry; includ
 Voxolve source commit: 819105877db5d0a4a61785e208a3b3c392d02925
 Triggered at: 2026-12-31T22:56:00+09:00
 Reason: Improve default Web atmosphere with broader saturated twilight, bilinear 4K-source Milky Way sampling into a 512px cubemap, correct the skybox top-face orientation, and strengthen low-cost voxel AO/color bleeding. Production Web and native builds only; no tests.
+
+Voxolve source commit: 07d431ef00ae7e1376b70ac16a2f872d5c337bd5
+Triggered at: 2026-12-31T22:57:00+09:00
+Reason: Finalize zenith cubemap quarter-turn correction and clamp bilinear HDR texel coordinates safely. Production Web and native builds only; no tests.
