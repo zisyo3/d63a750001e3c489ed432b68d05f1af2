@@ -810,3 +810,7 @@ Reason: Remove per-frame procedural render-model construction for the dropped-it
 
 Voxolve source commits: 9d15e69194cb1c320730e1d74cc5d0b5f9e897ff and 86ff033b7a86a2684195448948324884f4550abc
 Reason: Make rain fall vertically with zero horizontal wind drift and zero render tilt; keep wind drift exclusive to snow. Keep precipitation obstruction as a direct air/non-air voxel ID check. Build production Web and native client targets without tests.
+
+
+Voxolve source commits: 55ccbb64bbb7734685c664d592017db7c40a3532 and ff804f9d9c9b53c7b280260c92aad3bffba69827
+Reason: Restore wind-driven rain motion and orient each rain streak along the same particle velocity vector.
