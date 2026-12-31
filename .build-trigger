@@ -786,3 +786,8 @@ Reason: Add a bounded L2 weather scheduler that separates world-coordinate logic
 Voxolve source commit: ef2e10c0044fd0e01ffd0fb620e4b8362a02c362
 Triggered at: 2026-12-31T21:31:00+09:00
 Reason: Replace camera-facing rain streaks with world-space gravity/wind alignment, natural downward acceleration and terminal speed, and non-repeating particle respawns. Build production Web and native client targets without tests.
+
+
+Voxolve source commit: 4e2a0758518501da8d9bb76ede5cca11fe62aae1
+Triggered at: 2026-12-31T21:31:30+09:00
+Reason: Integrate rain gravity over the full WorldTime delta using average fall speed, preserving natural acceleration and terminal velocity at accelerated time scales. Build production Web and native client targets without tests.
