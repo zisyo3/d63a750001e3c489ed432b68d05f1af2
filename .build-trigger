@@ -412,3 +412,7 @@ Reason: Build improved twilight gradients and cloud highlights.
 
 Voxolve source commit: 85306d57216fe7c995b28535223c3d30c366b42c
 Reason: Build directional silver lining cloud scattering.
+
+Voxolve source commit: 2ec2481e81060d11dea5074a0907284602e20f8c
+Triggered at: 2026-12-31T10:00:00+09:00
+Reason: Add procedural crepuscular light shafts with angular ray structure and atmospheric turbulence to the sky cubemap.
