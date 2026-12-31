@@ -1,27 +1,5 @@
-# Trigger: validate Voxolve web loader fix b9487f4c98c4e2a1610d0e217d68871d96145e52 (replace literal backslash-n in injected JavaScript).
 # Rebuild Voxolve after fixing runtime loader JS syntax and literal script matching.
 # Rebuild Voxolve after robust runtime script matching.
-# Trigger: validate generated runtime loader fix in Voxolve 3694bc05246700f9dc6d44b39692df6ed1a52aa7
-# Trigger: rebuild Voxolve c02127f839ea4617c3c3878dd3fdc3ad0dd1fed3 for RmlUi WebGL texture upload isolation.
-# Trigger: validate corrected dependency manifests for the five new standard MOD packages in Voxolve main (source 807c087f1f53c5eeb4ebb00ad907a8c93eaea2b4).
-# Trigger: run MOD package, block-definition, and world-definition regression suites for Voxolve content packages (source 5d6a876d977efd43f5a9f5bf44734246463de7ec).
-# Trigger: revalidate MOD crafting graph corrections on Voxolve main (source 5d6a876d977efd43f5a9f5bf44734246463de7ec).
-# Trigger: validate std-nature, std-structures, std-ocean, std-underground, and expanded std-military content in Voxolve main (source a7998349780b3c5432a0ba0ae9f7109c9b9708d1).
-# Trigger: rebuild Voxolve main after adding the missing Filament viewer archive to the Web SDK build recipe (source ee968ba28cec9e002a0e6433a7050418683c99d7).
-# Trigger: verify FreeType and Lua C archives are built with the Wasm SjLj ABI selected by -fwasm-exceptions; Voxolve commits 3c6c4121 and 0dec50f6.
-# Trigger: verify per-file filtering preserves libibl-lite.a when optional libibl.a is absent; Voxolve fix 95f9c9f01b96e5f1aa014837b0f5367fbbba1424.
-# Trigger: verify Web client link uses Emscripten default SjLj for prebuilt C archives; Voxolve fix 623d092f5dcd63a75cec70c6cac371a1b3bf5f3e.
-# Trigger: validate FreeType WebAssembly longjmp ABI fix; remove package-level SUPPORT_LONGJMP override (Voxolve 4fbb31c262de1b533eb8300ce0da7c77edbb4c90).
-# Trigger: validate Mob axis-priority path following and matching WebAssembly SjLj final-link flags (Voxolve 71587742d5127592c1ed603b4a7c191544b725b9, 9c6948ab2f65e6854ad0631eda38bd9688d230d2).
-# Trigger: validate Voxolve Greedy Meshing sparse-row bitset traversal (source commit 9f256353a4898abd7ead312f2ece169de7d5a9cf).
-# Trigger: override NamedType legacy non-semver version for Xmake 3.0.7 compatibility; Voxolve main commit e06c3557382e2532fe2e56b2859a0c038865053f.
-# Trigger: Xmake 3.0.7 adds package schemes (add_schemes); Xmake 2.9.8 cannot load current LLVM recipe.
-# Trigger: validate Voxolve main fix for invalid set_allowedplats call in RmlUi package recipe (2ffec171a3245c886e25c981a3e3a18af799a9fe).
-# Trigger: include final sea-level-aware terrain and biome cache identity correction; Voxolve main 33742b3bb0ecd8fb106a2cc6f7fb97714de74ab6.
-# Trigger: verify project-local RmlUi 6.3 repository resolution for WebAssembly after Voxolve main a9552cc9a702ce92ad4bbc20694fc71eb0c65fb6.
-# Trigger: validate Voxolve main continental terrain, river carving, ocean fill, and terrain version 6 (source 1dd7ba76c68c0f777612e5b6ca932b1f4707bd4b).
-# Trigger: rerun custom parameter tests after restoring world-definition and worldgen registry headers; Voxolve main aaa930d49ebbdc9332e58c738b820ba311e66742.
-# Trigger: compile and execute the dedicated item-definition suite covering MOD custom parameters.
 # Verify tablet touch controls, responsive Web HUD, and live two-client movement replication on latest Voxolve Main.
 # Verify combat packet allowlist registration: player_attack, combat_state, mob_state, plus PvE damage replication.
 # Validate PvE and PvP smoke with AI damage overlapping the same authoritative player health.
@@ -58,16 +36,9 @@
 # Ensure all unmatched asynchronous packets remain queued for later smoke assertions.
 # The main repository's free-tier build failures are not treated as source failures.
 name: Voxolve Build
-# Trigger: validate regional climate zones, location-specific weather, and removal of the universal four-season cycle in Voxolve main (source 66f89c2b07e5d0a8a6f8f424bf407b2eca1ab0c3).
-# Trigger: recheck Xmake project script-scope import correction in Voxolve.
-# Trigger: remove redundant Xmake 3.0.7 configure flags rejected before compilation.
-run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name != 'workflow_dispatch' && github.sha || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
+run-name: "Voxolve WebAssembly Build (ref: ${{ inputs.ref || 'main' }}, debug: ${{ inputs.debug_on || false }})"
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .build-trigger
   workflow_dispatch:
     inputs:
       ref:
@@ -84,7 +55,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: web-core-${{ github.event_name != 'workflow_dispatch' && github.sha || github.event.inputs.ref || 'main' }}
+  group: web-core-${{ inputs.ref || 'main' }}
   # Keep active validation jobs running; newer pushes must not cancel them.
   cancel-in-progress: false
 
@@ -99,7 +70,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Check all EM_ASM macro argument commas
@@ -225,7 +196,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install build tools
@@ -304,7 +275,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Download Filament WebGL SDK
@@ -413,885 +384,13 @@ jobs:
       - name: Build Web client
         shell: bash
         env:
-          DEBUG_ON: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on }}
+          DEBUG_ON: ${{ inputs.debug_on || false }}
         run: |
           set -euo pipefail
           source "$HOME/emsdk/emsdk_env.sh"
           # Keep the separately built Jolt archive ABI-compatible with pthreads.
           export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
           export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
-
-          # A one-shot marker in .build-trigger enables detailed diagnostics
-          # for push-triggered builds without changing normal build defaults.
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]] && grep -Fqx '# DEBUG_ON: true' "$GITHUB_WORKSPACE/.build-trigger"; then
-            DEBUG_ON=true
-          fi
-
-          if [[ "$DEBUG_ON" == "true" ]]; then
-            echo "WebAssembly diagnostics: ON (ASSERTIONS=2)"
-            diagnostics_args+=(--web_diagnostics=y)
-          else
-            echo "WebAssembly diagnostics: OFF"
-            diagnostics_args+=(--web_diagnostics=n)
-          fi
-          # Keep normal push builds lean. Opt-in diagnostic builds retain symbols.
-          if [[ "$DEBUG_ON" == "true" ]]; then
-            diagnostics_args+=(--web_symbols=y)
-          else
-            diagnostics_args+=(--web_symbols=n)
-          fi
-
-          # The wasm platform disables the native client automatically.
-          xmake f -c -y -p wasm -a wasm32 -m release --with_web_frontend=y --policies=build.ccache:y \
-            "${diagnostics_args[@]}" \
-            --filament_root="$GITHUB_WORKSPACE/.build/filament-webgl-sdk"
-
-          # -D reports Xmake compiler-cache hit/miss statistics after the build.
-          xmake -j "$(nproc)" -v -D -y voxolve_web_client
-
-          html_file="$(find . -type f -name voxolve_web_client.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$html_file"
-          output_dir="$(dirname "$html_file")"
-          mkdir -p dist/web
-          cp "$output_dir"/voxolve_web_client.* dist/web/
-          # Include the same-origin multiplayer diagnostic page in the downloadable web-client ZIP.
-          mkdir -p dist/web/tools
-          cp tools/multiplayer-local.html dist/web/tools/multiplayer-local.html
-          test -f dist/web/tools/multiplayer-local.html
-          test -f dist/web/voxolve_web_client.html
-          test -f dist/web/voxolve_web_client.js
-          test -f dist/web/voxolve_web_client.wasm
-          test -f dist/web/voxolve_web_client.data
-          test -f dist/web/tools/multiplayer-local.html
-
-          # Cloudflare Pages entry point and cross-origin isolation headers.
-          cp dist/web/voxolve_web_client.html dist/web/index.html
-          cp assets/web/coi-serviceworker.js dist/web/coi-serviceworker.js
-          cat > dist/web/_headers <<'HEADERS'
-          /*
-            Cross-Origin-Opener-Policy: same-origin
-            Cross-Origin-Embedder-Policy: require-corp
-          HEADERS
-
-      - name: Build Mod Studio WebAssembly editor
-        shell: bash
-        run: |
-          set -euo pipefail
-          source "$HOME/emsdk/emsdk_env.sh"
-          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
-          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
-          cd tools/mod-studio
-          xmake f -P . -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
-          xmake -P . -j "$(nproc)" -v -D -y mod_studio
-          html_file="$(find . -type f -name mod_studio.html -not -path './.git/*' -not -path './.deps/*' -print -quit)"
-          test -n "$html_file"
-          output_dir="$(dirname "$html_file")"
-          destination="$GITHUB_WORKSPACE/dist/web/mod-studio"
-          mkdir -p "$destination"
-          cp "$output_dir"/mod_studio.* "$destination/"
-          cp "$html_file" "$destination/index.html"
-          test -s "$destination/index.html"
-          test -s "$destination/mod_studio.js"
-          test -s "$destination/mod_studio.wasm"
-          test -s "$destination/mod_studio.data"
-
-      # Eruda is bundled locally but loaded only when explicitly enabled with
-      # ?eruda=true or localStorage["active-eruda"] = "true".
-      - name: Integrate optional Eruda mobile debugger
-        shell: bash
-        run: |
-          set -euo pipefail
-          command -v npm >/dev/null 2>&1 || { echo "::error::npm is required to package Eruda"; exit 1; }
-          package_dir="$(mktemp -d)"
-          trap 'rm -rf "$package_dir"' EXIT
-          npm pack eruda@3.4.3 --ignore-scripts --json --pack-destination "$package_dir" > "$package_dir/pack.json"
-          tarball="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))[0]["filename"])' "$package_dir/pack.json")"
-          mkdir -p dist/web/vendor/eruda dist/web/licenses
-          python3 - "$package_dir/$tarball" dist/web <<'PY'
-          import json
-          import pathlib
-          import sys
-          import tarfile
-
-          archive_path = pathlib.Path(sys.argv[1])
-          web_root = pathlib.Path(sys.argv[2])
-          with tarfile.open(archive_path, "r:gz") as archive:
-              metadata_member = archive.getmember("package/package.json")
-              metadata_file = archive.extractfile(metadata_member)
-              if metadata_file is None:
-                  raise SystemExit("Cannot read Eruda package metadata")
-              metadata = json.load(metadata_file)
-              if (metadata.get("name"), metadata.get("version"), metadata.get("license")) != ("eruda", "3.4.3", "MIT"):
-                  raise SystemExit(f"Unexpected Eruda package metadata: {metadata!r}")
-
-              member = archive.getmember("package/eruda.js")
-              if not member.isfile() or member.size <= 0 or member.size > 5_000_000:
-                  raise SystemExit("Invalid Eruda package member: package/eruda.js")
-              source = archive.extractfile(member)
-              if source is None:
-                  raise SystemExit("Cannot read package/eruda.js")
-              destination = web_root / "vendor/eruda/eruda.js"
-              destination.parent.mkdir(parents=True, exist_ok=True)
-              destination.write_bytes(source.read())
-
-          # The npm tarball omits LICENSE. Keep the exact license from the
-          # upstream v3.4.3 tag alongside the vendored distribution.
-          license_text = """The MIT License (MIT)
-
-          Copyright (c) 2016-present liriliri
-
-          Permission is hereby granted, free of charge, to any person obtaining a copy
-          of this software and associated documentation files (the "Software"), to deal
-          in the Software without restriction, including without limitation the rights
-          to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-          copies of the Software, and to permit persons to whom the Software is
-          furnished to do so, subject to the following conditions:
-
-          The above copyright notice and this permission notice shall be included in all
-          copies or substantial portions of the Software.
-
-          THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-          IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-          FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-          AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-          OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-          SOFTWARE.
-          """
-          license_path = web_root / "licenses/eruda-MIT.txt"
-          license_path.parent.mkdir(parents=True, exist_ok=True)
-          license_path.write_text(license_text, encoding="utf-8")
-          PY
-          python3 - dist/web <<'PY'
-          import pathlib
-          import sys
-
-          web_root = pathlib.Path(sys.argv[1])
-          marker = "VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS"
-          loader = r"""<script>
-          /* VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS */
-          (function () {
-            var startedAt = performance.now();
-            function report(kind, detail) {
-              var line = "[VOXOLVE " + new Date().toISOString() + "] " + kind + ": " + detail;
-              if (/(?:^|[-_])(error|failed|abort|rejection|lost)(?:$|[-_])/i.test(kind)) {
-                console.error(line);
-              } else if (/(?:^|[-_])warning(?:$|[-_])/i.test(kind)) {
-                console.warn(line);
-              } else {
-                console.info(line);
-              }
-              var output = document.getElementById("output");
-              if (output) {
-                output.value += line + "\n";
-                output.scrollTop = output.scrollHeight;
-              }
-            }
-            window.addEventListener("error", function (event) {
-              var target = event.target;
-              if (target && target !== window) {
-                report("resource-error", (target.tagName || "resource") + " " +
-                  (target.src || target.href || "unknown URL"));
-              } else {
-                report("javascript-error", (event.message || "unknown") + " @ " +
-                  (event.filename || "") + ":" + (event.lineno || 0) + ":" + (event.colno || 0));
-              }
-            }, true);
-            window.addEventListener("unhandledrejection", function (event) {
-              var reason = event.reason;
-              report("unhandled-rejection", reason && (reason.stack || reason.message) || String(reason));
-            });
-            var originalFetch = window.fetch;
-            if (typeof originalFetch === "function") {
-              window.fetch = function (input, init) {
-                var url = typeof input === "string" ? input : input && input.url || String(input);
-                var at = performance.now();
-                report("fetch-start", url);
-                return originalFetch.apply(this, arguments).then(function (response) {
-                  report("fetch-end", url + " status=" + response.status +
-                    " bytes=" + (response.headers.get("content-length") || "unknown") +
-                    " elapsed=" + Math.round(performance.now() - at) + "ms");
-                  return response;
-                }, function (error) {
-                  report("fetch-failed", url + " " + (error.stack || error));
-                  throw error;
-                });
-              };
-            }
-            var script = document.createElement("script");
-            script.src = new URL("vendor/eruda/eruda.js", document.baseURI).href;
-            script.onload = function () {
-              try {
-                if (!window.eruda || typeof window.eruda.init !== "function") {
-                  report("eruda-error", "Eruda script loaded without an initializer");
-                  return;
-                }
-                window.eruda.init({ tool: ["console", "network", "resources", "info", "sources"] });
-                window.eruda.show();
-                report("eruda", "initialized and forced visible");
-              } catch (error) { report("eruda-init-error", error.stack || error); }
-            };
-            script.onerror = function () {
-              report("eruda-load-error", "Could not load " + script.src);
-            };
-            document.head.appendChild(script);
-
-            var lastStatus = "";
-            var observeStatus = function () {
-              var status = document.getElementById("status");
-              if (status && status.textContent && status.textContent !== lastStatus) {
-                lastStatus = status.textContent;
-                report("emscripten-status", lastStatus);
-              }
-            };
-            new MutationObserver(observeStatus).observe(document.documentElement, {
-              childList: true, subtree: true, characterData: true
-            });
-            setInterval(function () {
-              observeStatus();
-              var status = document.getElementById("status");
-              var text = status && status.textContent || "";
-              if (/Downloading|Preparing/i.test(text)) {
-                var resources = performance.getEntriesByType("resource")
-                  .filter(function (entry) { return /voxolve_web_client\.(js|wasm|data)/i.test(entry.name); })
-                  .map(function (entry) {
-                    return entry.name + " duration=" + Math.round(entry.duration) +
-                      "ms transfer=" + (entry.transferSize || 0) +
-                      " encoded=" + (entry.encodedBodySize || 0);
-                  }).join(" | ");
-                report("loading-watch", text + " elapsed=" +
-                  Math.round(performance.now() - startedAt) + "ms resources=" +
-                  (resources || "no completed game resource entries"));
-              }
-            }, 10000);
-          })();
-          </script>"""
-          documents = [
-              web_root / "voxolve_web_client.html",
-              web_root / "index.html",
-          ]
-          for document in documents:
-              html = document.read_text(encoding="utf-8")
-              if marker in html:
-                  continue
-              if "</head>" in html:
-                  html = html.replace("</head>", loader + "\\n</head>", 1)
-              elif "</body>" in html:
-                  html = html.replace("</body>", loader + "\\n</body>", 1)
-              else:
-                  html += "\\n" + loader + "\\n"
-              document.write_text(html, encoding="utf-8")
-          PY
-          test -s dist/web/vendor/eruda/eruda.js
-          test -s dist/web/licenses/eruda-MIT.txt
-          grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/index.html
-          grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/voxolve_web_client.html
-
-      # Verify the compiled Mod Studio application; do not overwrite its
-      # Emscripten entry point with the legacy static editor shell.
-      - name: Package Voxolve Mod Studio
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s dist/web/mod-studio/index.html
-          test -s dist/web/mod-studio/mod_studio.js
-          test -s dist/web/mod-studio/mod_studio.wasm
-          test -s dist/web/mod-studio/mod_studio.data
-
-      - name: Verify Pages document root
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f dist/web/index.html
-          test -f dist/web/_headers
-          test -f dist/web/voxolve_web_client.js
-          test -f dist/web/voxolve_web_client.wasm
-          test -f dist/web/voxolve_web_client.data
-          test -f dist/web/mod-studio/index.html
-          test -f dist/web/mod-studio/mod_studio.js
-          test -f dist/web/mod-studio/mod_studio.wasm
-          test -f dist/web/mod-studio/mod_studio.data
-
-      - name: Upload browser client
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: web-client
-          # Upload the directory itself so its contents become the artifact
-          # root; do not include a nested ZIP or an extra "web/" directory.
-          path: dist/web/
-          if-no-files-found: error
-
-      - name: Publish browser client to demo
-        shell: bash
-        env:
-          DEMO_TOKEN: ${{ secrets.VOXOLVE_REPO_TOKEN }}
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          test -n "$DEMO_TOKEN"
-          workdir="$(mktemp -d)"
-          trap 'rm -rf "$workdir"' EXIT
-          auth="$(printf 'x-access-token:%s' "$DEMO_TOKEN" | base64 -w0)"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          git clone --depth 1 --branch main https://github.com/zisyo3/demo.git "$workdir/repo"
-          unset DEMO_TOKEN auth
-          mkdir -p "$workdir/repo"
-          rsync -a --exclude='.git/' dist/web/ "$workdir/repo/"
-          cd "$workdir/repo"
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Demo already up to date"
-            exit 0
-          fi
-          git commit -m "Deploy web client from $SOURCE_SHA"
-          git push origin HEAD:main
-          unset GIT_CONFIG_VALUE_0
-
-# Trigger: Voxolve test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
-
-# Trigger: fix Emscripten pthread pool linker argument f263c4e6a41727c4876250651888ac8a39d78bfd
-
-# Trigger: preserve Filament SDK cache across non-build script edits 1a0183315e255c057f8fc00ea13baaa902ef80fb
-
-# Trigger: rebuild Lua with Emscripten pthread ABI 63eb1a9078599885cd01dd30536e975174582b30
-
-# Trigger: rebuild with supported Emscripten diagnostic flags after removing deprecated DEMANGLE_SUPPORT
-
-# Trigger: validate wasm32 mob path hash width fix e22f02b4dcf4c987369124af417e8da6df12b28f
-
-# Trigger: validate growable wasm memory views with pthread memory growth
-
-# Trigger: verify Xmake incremental build-cache restore after run 91
-
-# Trigger: validate protocol version overflow rejection and release-active tests
-
-# Trigger: validate queue reservation and shutdown-result fixes 921ac65e4c290c57387bed47628ddf9f9eb6fcb3
-
-# Trigger: collect Xmake build-cache hit/miss statistics after run 92
-# Trigger: run MultiplayerSession state-validation regression tests under Node.js
-
-# Trigger: validate plains height-noise fix 0a3bbfbd102db29e3c1751cd2b1cc763db2b9e4b and multiplayer tests f656b83091dd33f7941d31ec78bc5466b1108585
-
-# Trigger: validate latest test branch after multiplayer test pointer fix
-
-# Trigger: verify corrected multiplayer tests and direct PlayerController validation 38b3568506fa9469d7e97e5f7d7e9ace999d2e41
-
-# Trigger: validate native WebAssembly exception handling in world tests (6619101)
-
-# Trigger: reduce WebAssembly bulk chunk replacement stack usage 0f2854fca19c22a55e5a2c8ce4cc9b3f9109cf11; remove unsupported web_symbols option
-
-# Trigger: compile Lua 5.4.8 with the Emscripten pthread ABI 6505f7de97107e2f17993289d42dcb3a6560d139
-
-# Trigger: validate heap-backed bulk snapshot input on the WASM test stack
-
-# Trigger Voxolve terrain WASM stack-buffer fix validation
-
-# Trigger CI for the WebAssembly world-test stack fix.
-
-# Re-run CI for the hotbar quantity overflow fix.
-# Trigger Voxolve main validation after increasing the WASM world-test stack.
-
-# Validate isolated terrain palette lookups after main-repo test update.
-
-# Trigger Voxolve WebAssembly world-test memory-growth validation.
-
-# Trigger: ensure all compile jobs finish before running the test suite.
-# Validate Voxolve raycast inclusive-boundary fix from main.
-# Rebuild with source-map DWARF enabled for every Voxolve WebAssembly target.
-# Also emit WebAssembly function names and an index-to-name symbol map.
-
-# Trigger: validate unlit material texture-parameter guard c51633a2e610665fc03cdaade7092632ddcdec64
-
-# Trigger: validate voxel face winding and greedy UV orientation main merge fe6755bf635a94e1c50aaae472b6a12c5c6eff93
-
-# Trigger: validate greedy UV and tangent-frame alignment at vhie/main 962cb8882e45768038599a0e50def79eab3ed582
-
-# Trigger: validate outward voxel face winding fix at vhie/main 71cc570bc50b046f4eb419578cc51884f23cb526
-
-# Trigger: validate alpha-masked voxel materials at vhie/main 12b12131acb99f727602c05108ed680db301360e
-
-# Trigger: validate face-specific greedy UV orientation fix at vhie/main 6463693d8109930e47f37fd72402cf48457e44a8
-
-# Trigger: execute native chunk mesher regression tests after face-specific greedy UV fix
-
-# Trigger: rerun native chunk mesher tests after test-source compatibility fix e29b840a624d9a68535c9f1de44aabc17c459300
-
-# Trigger: validate mesher tests after aligning standard block IDs in test expectations
-
-
-# Trigger: validate chunk mesher regression suite using the existing Emscripten WASM toolchain
-
-# Trigger: validate outward winding for greedy voxel quads after vhie/main 8e81d560924e83b820e54960a9becdd83740f2d0 and test 763f05bc1ec210f83f0a49f3f339b7edefdfe142
-
-# Trigger: validate EM_ASM keyboard movement map fix f757d200253fa21db9f1b534153dac1c60088d2a
-
-# Trigger: validate Voxolve main with portable WebSocket++ header patch and filesystem-safe WASM mesher PNG fixture
-
-  native-server:
-    name: Native authoritative server build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v7.0.1
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-
-      - name: Restore native-server Xmake build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
-          save-always: true
-          restore-keys: |
-            native-server-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore native-server Xmake dependency packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: native-server-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            native-server-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "3.0.7"
-          package-cache: false
-          package-cache-key: native-server-websocketpp-0.8.2-boost-asio-patched-jolt-5.7.0
-          build-cache: false
-          project-path: .
-
-      - name: Build dedicated server
-        shell: bash
-        run: |
-          set -euo pipefail
-          # No Filament SDK is configured in this headless server job, so
-          # xmake.lua does not declare desktop/web client targets.
-          xmake f -c -y -m release --policies=build.ccache:y
-          xmake -j "$(nproc)" -y voxolve_server
-          server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
-          test -n "$server_binary"
-          test -x "$server_binary"
-          echo "Built authoritative server: $server_binary"
-
-      - name: Package native multiplayer server
-        shell: bash
-        run: |
-          set -euo pipefail
-          server_binary="$(find . -type f -name voxolve_server -not -path './.git/*' -print -quit)"
-          test -n "$server_binary"
-          mkdir -p dist/native-server/lib
-          install -m 0755 "$server_binary" dist/native-server/voxolve_server
-          tbb_proxy_library="$(find "$HOME/.xmake/packages" -name 'libtbbmalloc_proxy.so.2' -print -quit)"
-          test -n "$tbb_proxy_library"
-          # oneTBB may split its runtime libraries across different Xmake
-          # package directories. Copy every matching shared object, not only
-          # files adjacent to libtbbmalloc_proxy.so.2.
-          while IFS= read -r -d '' library; do
-            cp -Lf "$library" dist/native-server/lib/
-          done < <(find "$HOME/.xmake/packages" -name 'libtbb*.so*' -print0)
-          test -f dist/native-server/lib/libtbb.so.12
-          test -f dist/native-server/lib/libtbbmalloc_proxy.so.2
-          test -f dist/native-server/lib/libtbbmalloc.so.2
-          git rev-parse HEAD > dist/native-server/source-commit.txt
-          git branch --show-current > dist/native-server/source-branch.txt
-          cat > dist/native-server/run-server.sh <<'LAUNCHER'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-          export LD_LIBRARY_PATH="$SCRIPT_DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-          exec "$SCRIPT_DIR/voxolve_server" "$@"
-          LAUNCHER
-          chmod 0755 dist/native-server/run-server.sh
-          LD_LIBRARY_PATH="$PWD/dist/native-server/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
-            ldd dist/native-server/voxolve_server | tee dist/native-server/ldd.txt
-          if grep -q "not found" dist/native-server/ldd.txt; then
-            echo "::error::Packaged native server has unresolved shared-library dependencies"
-            exit 1
-          fi
-          echo "Packaged native server, launcher, and complete oneTBB runtime dependencies."
-
-      - name: Upload native multiplayer server
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: voxolve-native-server-linux-x64
-          path: dist/native-server/
-          if-no-files-found: error
-          retention-days: 30
-
-
-# Trigger: build the fully merged Voxolve main branch after test-to-main merge.
-
-# Trigger: validate Web client after correcting --wasm_diagnostics to --web_diagnostics.
-# Voxolve source fix validation: Web HUD receives Inventory; Lua C and final link use the Wasm SjLj runtime ABI.
-
-# Trigger: invalidate the stale cached Lua archive after verifying the main-branch SjLj compile flag.
-
-# Trigger: revalidate current Voxolve main after the Lua WebAssembly package probe skip and v20 cache-key update.
-
-# Trigger: validate WebAssembly world-test stack-size fix d5dfd7e287073a8e3d5412353a6b4116b3645737
-
-# Trigger: run WebAssembly stack validation on Voxolve main after d5dfd7e287073a8e3d5412353a6b4116b3645737
-
-# Trigger: isolate the failing WebAssembly mob-definition test stage after commit 825e415f13331cf3ef566ae819f756e132018c15
-# Trigger: validate corrected greedy face winding and tangent-frame UV basis 5f536837a0dd6d0d4281fed3199454bea2f6c690
-# Trigger: validate face-plane AO samples and slab exposed-area assertion 562bb33b77f09778cf45d6cb2ff9487f23ea3dfc
-# Trigger: validate mob WASM test pthread linkage acdbfd5bbca63b5e8cc92ca51de06bd39063260f
-# Trigger: validate Voxolve test branch Jolt 5.7, face AO, slab coverage and WASM thread stack 18a737560e6dcd9cd2c4c66047ac713461c4ed5d
-# Trigger: validate mob step support at the leading foot edge 560d280fc10e5b0c6012837940bb6d9c2514fe55
-# Trigger: clean WASM test rebuild for AO vertex-count assertion c931e43ae582bede05c31a1f5da27d60faa8c3ec
-# Trigger: refresh web-client build cache after test-branch mob movement changes 39da34b1237085f72c34d5d42d79b74efacd5cdb
-# Trigger: validate latest Mob ceiling collision regression test 6c25f9a281222da56e18f56304e91319498b8223
-
-# Trigger: build the fully merged Voxolve main and compile-fixed mob tests cde53c3e3bbab14260e9ea5173675584fa728fa5
-
-# Trigger: validate mob step-up upper/lower collision-face checks in Voxolve main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
-# Trigger: validate mob step forward headroom checks in Voxolve main 6f9aee201e9605e6a7a52ad2d709068312cf386d
-# Trigger corrected low-ceiling mob regression fixture validation.
-
-# Trigger diagnostics for the low-ceiling mob step regression.
-
-# Trigger low-ceiling mob regression measurement output.
-
-# Trigger expanded mob movement diagnostics.
-
-# Rebuild after guarding PBR-only texture parameters on unlit materials.
-
-# Trigger: validate unified copyable Web runtime log panel from Voxolve test.
-# Validate restored original error panel with native error forwarding.
-
-# Revalidate after removing the obsolete per-face UV lookup table.
-
-# Validate corrected east/west texture tangent bases.
-
-# Validate east/west UV orientation assertions.
-
-# Recheck mob wall-collision response.
-
-# Trigger shared Jolt Physics backend on WebAssembly.
-
-# Trigger renderer sky hash compile fix verification.
-
-# Trigger: verify source_location error-origin function and line diagnostics in the browser log.
-
-# Trigger: rebuild Jolt 5.7 with the Emscripten atomics/bulk-memory pthread ABI and expand Mob path/collision diagnostics.
-
-# Trigger: verify the Jolt pthread ABI fix and detailed Mob path-search failure reasons.
-
-# Trigger: validate Voxolve test after the Jolt WebAssembly pthread ABI cache-key correction.
-
-# Trigger: verify EM_ASM browser diagnostics compile after removing the preprocessor-breaking object literal.
-# Trigger: verify Lua gsub replacement handling for embedded console CSS.
-# Trigger: verify Lua HTML post-processing does not treat CSS percent signs as gsub replacement tokens.
-
-# Trigger: compile mob leader selectors, leader retaliation propagation, and companion target sharing.
-
-# Trigger: restore the original HUD log panel, forward stdout/stderr to it, and constrain the Web canvas viewport.
-
-# Trigger: verify corrected single viewport metadata and restored HUD console output.
-# Validate Jolt greedy cuboid collision merging for WebAssembly memory usage.
-# Trigger Voxolve std wildlife mob definitions build
-# Trigger inventory swap wiring and keyboard dash fix
-
-# Trigger: validate Voxolve test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
-
-# Trigger: validate Voxolve test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
-
-  linux-headless:
-    name: Linux x86_64 headless build
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes build-essential pkg-config libpng-dev
-      - name: Restore linux-headless Xmake build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
-          save-always: true
-          restore-keys: |
-            linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore linux-headless Xmake dependency packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: linux-headless-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            linux-headless-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: false
-          project-path: .
-      - name: Configure headless build
-        shell: bash
-        run: xmake f -y -m debug --with_client=n --policies=build.ccache:y
-      - name: Build headless server
-        shell: bash
-        run: xmake -y voxolve_server
-
-  core-arm64:
-    name: Headless Core build / Linux aarch64
-    runs-on: ubuntu-24.04-arm
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-      - name: Install Core build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes build-essential pkg-config
-      - name: Restore core-arm64 Xmake build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: core-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
-          save-always: true
-          restore-keys: |
-            core-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore core-arm64 Xmake dependency packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: core-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            core-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: false
-          project-path: .
-      - name: Configure Core-only debug build
-        run: xmake f -y -m debug --with_client=n --with_web_frontend=n --policies=build.ccache:y
-      - name: Build Core library
-        run: xmake -y voxolve_core
-
-  client-arm64:
-    name: SDL3 client / C++20 / Linux aarch64
-    needs: core-arm64
-    runs-on: ubuntu-24.04-arm
-
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-
-      - name: Install native SDL3 and Filament build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes \
-            build-essential \
-            clang \
-            cmake \
-            ninja-build \
-            libc++-dev \
-            libc++abi-dev \
-            libglu1-mesa-dev \
-            libxi-dev \
-            libxcomposite-dev \
-            libxxf86vm-dev \
-            pkg-config \
-            libasound2-dev \
-            libdbus-1-dev \
-            libdrm-dev \
-            libgbm-dev \
-            libgl1-mesa-dev \
-            libibus-1.0-dev \
-            libpulse-dev \
-            libudev-dev \
-            libwayland-dev \
-            libx11-dev \
-            libxext-dev \
-            libxfixes-dev \
-            libxcursor-dev \
-            libxkbcommon-dev \
-            libxrandr-dev \
-            libxss-dev
-
-      - name: Download verified Filament Linux aarch64 SDK
-        run: |
-          set -euo pipefail
-          FILAMENT_ROOT="$(bash scripts/download-filament.sh linux)"
-          echo "FILAMENT_ROOT=$FILAMENT_ROOT" >> "$GITHUB_ENV"
-
-      - name: Restore client-arm64 Xmake build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: client-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
-          save-always: true
-          restore-keys: |
-            client-arm64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore client-arm64 Xmake dependency packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: client-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            client-arm64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: false
-          project-path: .
-
-      - name: Configure aarch64 client debug build with Filament's libc++ ABI
-        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++" --policies=build.ccache:y
-
-      - name: Build Voxolve client
-        run: xmake -y voxolve_client
-
-  client:
-    name: SDL3 client / C++20
-    needs: linux-headless
-    runs-on: ubuntu-26.04
-
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-
-      - name: Install native SDL3 and Filament build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes \
-            build-essential \
-            clang \
-            libc++-dev \
-            libc++abi-dev \
-            pkg-config \
-            libasound2-dev \
-            libdbus-1-dev \
-            libdrm-dev \
-            libgbm-dev \
-            libgl1-mesa-dev \
-            libibus-1.0-dev \
-            libpulse-dev \
-            libudev-dev \
-            libwayland-dev \
-            libx11-dev \
-            libxext-dev \
-            libxfixes-dev \
-            libxcursor-dev \
-            libxi-dev \
-            libxkbcommon-dev \
-            libxrandr-dev \
-            libxss-dev
-
-      - name: Download verified Filament Linux x86_64 SDK
-        run: |
-          set -euo pipefail
-          FILAMENT_ROOT="$(bash scripts/download-filament.sh linux)"
-          echo "FILAMENT_ROOT=$FILAMENT_ROOT" >> "$GITHUB_ENV"
-
-      - name: Restore client-x64 Xmake build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: client-x64-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
-          save-always: true
-          restore-keys: |
-            client-x64-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore client-x64 Xmake dependency packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: client-x64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            client-x64-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: false
-          project-path: .
-
-      - name: Configure client debug build with Filament's libc++ ABI
-        run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++" --policies=build.ccache:y
-
-      - name: Build Voxolve client
-        run: xmake -y voxolve_client
-  cloudflare-worker:
-    name: Cloudflare Worker / TypeScript build
-    runs-on: ubuntu-24.04
-
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install Cloudflare Worker dependencies
-        run: npm install --prefix deploy/cloudflare-free-game
-
-      - name: Build Cloudflare Worker bundle
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
- "$GITHUB_WORKSPACE/.build-trigger"; then
-            DEBUG_ON=true
-          fi
 
           # Clear stale settings and apply the WebAssembly frontend
           # configuration atomically with its staged WebGL SDK.
@@ -1620,42 +719,23 @@ jobs:
           git push origin HEAD:main
           unset GIT_CONFIG_VALUE_0
 
-# Trigger: Voxolve test branch Filament SDK path-output fix 04e289fdf4ffd90e5d1ec3a4fd4db829cbde4bfd
 
-# Trigger: fix Emscripten pthread pool linker argument f263c4e6a41727c4876250651888ac8a39d78bfd
 
-# Trigger: preserve Filament SDK cache across non-build script edits 1a0183315e255c057f8fc00ea13baaa902ef80fb
 
-# Trigger: rebuild Lua with Emscripten pthread ABI 63eb1a9078599885cd01dd30536e975174582b30
 
-# Trigger: rebuild with supported Emscripten diagnostic flags after removing deprecated DEMANGLE_SUPPORT
 
-# Trigger: validate wasm32 mob path hash width fix e22f02b4dcf4c987369124af417e8da6df12b28f
 
-# Trigger: validate growable wasm memory views with pthread memory growth
 
-# Trigger: verify Xmake incremental build-cache restore after run 91
 
-# Trigger: validate protocol version overflow rejection and release-active tests
 
-# Trigger: validate queue reservation and shutdown-result fixes 921ac65e4c290c57387bed47628ddf9f9eb6fcb3
 
-# Trigger: collect Xmake build-cache hit/miss statistics after run 92
-# Trigger: run MultiplayerSession state-validation regression tests under Node.js
 
-# Trigger: validate plains height-noise fix 0a3bbfbd102db29e3c1751cd2b1cc763db2b9e4b and multiplayer tests f656b83091dd33f7941d31ec78bc5466b1108585
 
-# Trigger: validate latest test branch after multiplayer test pointer fix
 
-# Trigger: verify corrected multiplayer tests and direct PlayerController validation 38b3568506fa9469d7e97e5f7d7e9ace999d2e41
 
-# Trigger: validate native WebAssembly exception handling in world tests (6619101)
 
-# Trigger: reduce WebAssembly bulk chunk replacement stack usage 0f2854fca19c22a55e5a2c8ce4cc9b3f9109cf11; remove unsupported web_symbols option
 
-# Trigger: compile Lua 5.4.8 with the Emscripten pthread ABI 6505f7de97107e2f17993289d42dcb3a6560d139
 
-# Trigger: validate heap-backed bulk snapshot input on the WASM test stack
 
 # Trigger Voxolve terrain WASM stack-buffer fix validation
 
@@ -1668,37 +748,23 @@ jobs:
 
 # Trigger Voxolve WebAssembly world-test memory-growth validation.
 
-# Trigger: ensure all compile jobs finish before running the test suite.
 # Validate Voxolve raycast inclusive-boundary fix from main.
 # Rebuild with source-map DWARF enabled for every Voxolve WebAssembly target.
 # Also emit WebAssembly function names and an index-to-name symbol map.
 
-# Trigger: validate unlit material texture-parameter guard c51633a2e610665fc03cdaade7092632ddcdec64
-
-# Trigger: validate voxel face winding and greedy UV orientation main merge fe6755bf635a94e1c50aaae472b6a12c5c6eff93
-
-# Trigger: validate greedy UV and tangent-frame alignment at vhie/main 962cb8882e45768038599a0e50def79eab3ed582
-
-# Trigger: validate outward voxel face winding fix at vhie/main 71cc570bc50b046f4eb419578cc51884f23cb526
-
-# Trigger: validate alpha-masked voxel materials at vhie/main 12b12131acb99f727602c05108ed680db301360e
-
-# Trigger: validate face-specific greedy UV orientation fix at vhie/main 6463693d8109930e47f37fd72402cf48457e44a8
-
-# Trigger: execute native chunk mesher regression tests after face-specific greedy UV fix
-
-# Trigger: rerun native chunk mesher tests after test-source compatibility fix e29b840a624d9a68535c9f1de44aabc17c459300
-
-# Trigger: validate mesher tests after aligning standard block IDs in test expectations
 
 
-# Trigger: validate chunk mesher regression suite using the existing Emscripten WASM toolchain
 
-# Trigger: validate outward winding for greedy voxel quads after vhie/main 8e81d560924e83b820e54960a9becdd83740f2d0 and test 763f05bc1ec210f83f0a49f3f339b7edefdfe142
 
-# Trigger: validate EM_ASM keyboard movement map fix f757d200253fa21db9f1b534153dac1c60088d2a
 
-# Trigger: validate Voxolve main with portable WebSocket++ header patch and filesystem-safe WASM mesher PNG fixture
+
+
+
+
+
+
+
+
 
   native-server:
     name: Native authoritative server build
@@ -1709,7 +775,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Restore native-server Xmake build cache
@@ -1801,33 +867,15 @@ jobs:
           retention-days: 30
 
 
-# Trigger: build the fully merged Voxolve main branch after test-to-main merge.
 
-# Trigger: validate Web client after correcting --wasm_diagnostics to --web_diagnostics.
 # Voxolve source fix validation: Web HUD receives Inventory; Lua C and final link use the Wasm SjLj runtime ABI.
 
-# Trigger: invalidate the stale cached Lua archive after verifying the main-branch SjLj compile flag.
 
-# Trigger: revalidate current Voxolve main after the Lua WebAssembly package probe skip and v20 cache-key update.
 
-# Trigger: validate WebAssembly world-test stack-size fix d5dfd7e287073a8e3d5412353a6b4116b3645737
 
-# Trigger: run WebAssembly stack validation on Voxolve main after d5dfd7e287073a8e3d5412353a6b4116b3645737
 
-# Trigger: isolate the failing WebAssembly mob-definition test stage after commit 825e415f13331cf3ef566ae819f756e132018c15
-# Trigger: validate corrected greedy face winding and tangent-frame UV basis 5f536837a0dd6d0d4281fed3199454bea2f6c690
-# Trigger: validate face-plane AO samples and slab exposed-area assertion 562bb33b77f09778cf45d6cb2ff9487f23ea3dfc
-# Trigger: validate mob WASM test pthread linkage acdbfd5bbca63b5e8cc92ca51de06bd39063260f
-# Trigger: validate Voxolve test branch Jolt 5.7, face AO, slab coverage and WASM thread stack 18a737560e6dcd9cd2c4c66047ac713461c4ed5d
-# Trigger: validate mob step support at the leading foot edge 560d280fc10e5b0c6012837940bb6d9c2514fe55
-# Trigger: clean WASM test rebuild for AO vertex-count assertion c931e43ae582bede05c31a1f5da27d60faa8c3ec
-# Trigger: refresh web-client build cache after test-branch mob movement changes 39da34b1237085f72c34d5d42d79b74efacd5cdb
-# Trigger: validate latest Mob ceiling collision regression test 6c25f9a281222da56e18f56304e91319498b8223
 
-# Trigger: build the fully merged Voxolve main and compile-fixed mob tests cde53c3e3bbab14260e9ea5173675584fa728fa5
 
-# Trigger: validate mob step-up upper/lower collision-face checks in Voxolve main 7bb382a427b9af55214944d134f7a2cbcc2d5bef
-# Trigger: validate mob step forward headroom checks in Voxolve main 6f9aee201e9605e6a7a52ad2d709068312cf386d
 # Trigger corrected low-ceiling mob regression fixture validation.
 
 # Trigger diagnostics for the low-ceiling mob step regression.
@@ -1838,7 +886,6 @@ jobs:
 
 # Rebuild after guarding PBR-only texture parameters on unlit materials.
 
-# Trigger: validate unified copyable Web runtime log panel from Voxolve test.
 # Validate restored original error panel with native error forwarding.
 
 # Revalidate after removing the obsolete per-face UV lookup table.
@@ -1853,30 +900,18 @@ jobs:
 
 # Trigger renderer sky hash compile fix verification.
 
-# Trigger: verify source_location error-origin function and line diagnostics in the browser log.
 
-# Trigger: rebuild Jolt 5.7 with the Emscripten atomics/bulk-memory pthread ABI and expand Mob path/collision diagnostics.
 
-# Trigger: verify the Jolt pthread ABI fix and detailed Mob path-search failure reasons.
 
-# Trigger: validate Voxolve test after the Jolt WebAssembly pthread ABI cache-key correction.
 
-# Trigger: verify EM_ASM browser diagnostics compile after removing the preprocessor-breaking object literal.
-# Trigger: verify Lua gsub replacement handling for embedded console CSS.
-# Trigger: verify Lua HTML post-processing does not treat CSS percent signs as gsub replacement tokens.
 
-# Trigger: compile mob leader selectors, leader retaliation propagation, and companion target sharing.
 
-# Trigger: restore the original HUD log panel, forward stdout/stderr to it, and constrain the Web canvas viewport.
 
-# Trigger: verify corrected single viewport metadata and restored HUD console output.
 # Validate Jolt greedy cuboid collision merging for WebAssembly memory usage.
 # Trigger Voxolve std wildlife mob definitions build
 # Trigger inventory swap wiring and keyboard dash fix
 
-# Trigger: validate Voxolve test network fixes after moving raw WebSocket payload charging before JSON decode; 2026-12-22.
 
-# Trigger: validate Voxolve test branch after malformed WebSocket payload-budget and two-client replication smoke fixes.
 
   linux-headless:
     name: Linux x86_64 headless build
@@ -1886,7 +921,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
       - name: Install build dependencies
         run: |
@@ -1934,7 +969,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
       - name: Install Core build tools
         run: |
@@ -1982,7 +1017,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install native SDL3 and Filament build dependencies
@@ -2067,7 +1102,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Install native SDL3 and Filament build dependencies
@@ -2145,7 +1180,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          ref: ${{ inputs.ref || 'main' }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
       - name: Set up Node.js
