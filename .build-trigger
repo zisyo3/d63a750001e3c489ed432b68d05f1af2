@@ -503,3 +503,7 @@ Reason: Align Cloudflare's deterministic temperature and humidity fronts around 
 Voxolve source commit: 5c6249ba29d5b93a5e9dfc94f0562efb8edc5370
 Triggered at: 2026-12-31T13:40:00+09:00
 Reason: Validate centered L2 coordinate mapping with checkpoint/network schema version 2 and legacy weather-only checkpoint reset.
+
+Voxolve source commit: 06151be621fb7e04ff85e7d8fd3ac98503898afe
+Triggered at: 2026-12-31T13:16:00+09:00
+Reason: Fix Web RmlUi font CSS and virtual filesystem path, restore browser-native UIFacade Start click fallback, and create /mods before package discovery.
