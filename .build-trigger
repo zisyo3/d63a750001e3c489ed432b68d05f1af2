@@ -397,3 +397,6 @@ Reason: Finalize the shared light-system header by removing an unused wrapper; r
 
 Voxolve source commit: fdd7d6bc50405294b9f313d4e9e3e9bfba7db796
 Reason: Preserve the original 256-block sky-visibility limit measured from the sampled voxel while using the shared lighting field.
+Voxolve source commit: 2a1d16d45882ea1d84a217419609886fac341498
+Triggered at: 2026-12-31T02:18:23Z
+Reason: Verify saturation-coupled cloud formation, evaporation, and latent-heat feedback in the CPU L2 weather prototype.
