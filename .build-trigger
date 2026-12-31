@@ -610,3 +610,6 @@ Reason: Fix missing UIFacade widget text by removing the invalid inline RmlUi fo
 Voxolve source commit: e74741301a2ba2a78fae80d1f382c28e34cf8ba0
 Triggered at: 2026-12-31T15:00:00+09:00
 Reason: Restore configured render distance/MSAA and optimize climate-driven Filament backend state submissions by caching lighting values and skipping redundant setters.
+
+Voxolve source commit: 30172b9e04a17db0fab46213a74ce26adc254085
+Reason: Restore an explicit Unifont-JP family on generated UIFacade text spans; do not rely on inherited font selection.
