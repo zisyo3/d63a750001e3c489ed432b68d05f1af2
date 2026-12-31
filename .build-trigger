@@ -837,3 +837,7 @@ Triggered at: 2026-12-31T22:10:00+09:00
 Reason: Prevent Filament WebAssembly aborts by checking worldBrightness against each MaterialInstance's actual material definition during fog binding and sky-brightness updates. Build production Web and native client targets without tests.
 
 Diagnostic rebuild after workflow syntax correction; Voxolve source commit 08c96ff0690949014efb90b2dc9335b54f358505.
+
+
+Voxolve source commit: 223749da0be0af45e9bbdbbc7bce831cf8b9e1fb
+Reason: Include the live frame stage and phase in browser error and Emscripten abort reports so the next-frame unreachable trap is localized without relying on the one-shot first-frame trace.
