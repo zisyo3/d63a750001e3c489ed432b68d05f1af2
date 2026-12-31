@@ -806,3 +806,7 @@ Reason: Make L3 rain and snow stop at occupied world voxels instead of passing t
 Voxolve source commit: 775cd4604399d1693dd51b159fe2eb5798e4a746
 Triggered at: 2026-12-31T21:34:00+09:00
 Reason: Remove per-frame procedural render-model construction for the dropped-item fallback, first-person arm, and weather clouds by caching each immutable model for the renderer lifetime. Build production Web and native client targets without tests.
+
+
+Voxolve source commits: 9d15e69194cb1c320730e1d74cc5d0b5f9e897ff and 86ff033b7a86a2684195448948324884f4550abc
+Reason: Make rain fall vertically with zero horizontal wind drift and zero render tilt; keep wind drift exclusive to snow. Keep precipitation obstruction as a direct air/non-air voxel ID check. Build production Web and native client targets without tests.
