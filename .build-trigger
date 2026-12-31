@@ -1,3 +1,4 @@
+Production-only build: Voxolve source commit 347a103b5475919dae3eb2ab1fff670cde9c51d3 (NibbleLight::fill and sorted protocol message table fixes).
 Production-only build after protocol ordering fix; Voxolve source commit 347a103b5475919dae3eb2ab1fff670cde9c51d3.
 Production-only build workflow: source Voxolve commit 9049153c455dfdf2a82d864f1aec3105d0cf9f72.
 Rebuild after NibbleLight packed fill fix; Voxolve source commit 9049153c455dfdf2a82d864f1aec3105d0cf9f72.
