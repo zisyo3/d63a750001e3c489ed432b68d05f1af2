@@ -822,3 +822,6 @@ Reason: Replace per-pixel front/back item geometry with one two-triangle quad pe
 
 Voxolve source commit: d17516c08cdc774a2f82afde69cbbef5bd49e20e
 Reason: Add one-shot first-gameplay-frame diagnostics around GameSession update/render, renderer upload/Filament presentation, and RmlUi DOM/update/render/GL frame completion to localize the reported WebAssembly unreachable trap. Build and publish production Web/native targets; no tests.
+
+Voxolve source commit: 89e92017f2a336f429292c19c731883f9a4750e5
+Reason: Extend first-frame diagnostics through post-render HUD synchronization and benchmark finalization; only mark the trace complete after the full first frame. Rebuild and publish production Web/native targets; no tests.
