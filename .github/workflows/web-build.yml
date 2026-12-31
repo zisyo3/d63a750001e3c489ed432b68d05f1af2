@@ -1125,13 +1125,31 @@ jobs:
           ref: ${{ needs.resolve-source.outputs.source_ref }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
+      - name: Check out account domain
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve-server
+          ref: main
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          path: account-server
+
+      - name: Check out Cloudflare adapters
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve-cloudflare
+          ref: main
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          path: cloudflare-adapter
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install Cloudflare Worker dependencies
-        run: npm install --prefix deploy/cloudflare-free-game
+        run: |
+          npm install --prefix deploy/cloudflare-free-game
+          npm install --prefix cloudflare-adapter
 
       - name: Build Cloudflare Worker bundle
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
