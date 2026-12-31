@@ -499,3 +499,7 @@ Reason: Correct multiplayer weather region coverage for negative spawn coordinat
 Voxolve source commit: 5a8f0ad3b52ac0081c644189f6f5dddb68e89f5b
 Triggered at: 2026-12-31T13:35:00+09:00
 Reason: Align Cloudflare's deterministic temperature and humidity fronts around the centered spawn region after correcting negative-coordinate L2 sampling.
+
+Voxolve source commit: 5c6249ba29d5b93a5e9dfc94f0562efb8edc5370
+Triggered at: 2026-12-31T13:40:00+09:00
+Reason: Validate centered L2 coordinate mapping with checkpoint/network schema version 2 and legacy weather-only checkpoint reset.
