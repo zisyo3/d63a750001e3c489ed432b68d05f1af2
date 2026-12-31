@@ -858,3 +858,8 @@ Reason: Integrate L2 precipitation flux over the actual WorldTime delta so forci
 Voxolve source commit: b4a0c8ff160eb9d3fb71309f2cad90e831bd83c2
 Triggered at: 2026-12-31T22:45:00+09:00
 Reason: Remove the deprecated Emscripten FS.analyzePath call from IndexedDB world storage initialization; preserve directory creation and IDBFS restore behavior. Production Web and native client builds only; no tests.
+
+
+Voxolve source commit: d2c877b04655d0886d6b0e228ae4c5fcf7e87978
+Triggered at: 2026-12-31T22:50:00+09:00
+Reason: Finish removal of the deprecated Emscripten filesystem API from IndexedDB initialization, including its source comment; build production Web and native targets only, no tests.
