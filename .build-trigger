@@ -584,3 +584,7 @@ Reason: Reduce first-person arm size and move the arm/held item into a better lo
 Voxolve source commit: c812dc7d51b2d8428f03ddb1656e9c44911a47dc
 Triggered at: 2026-12-31T14:18:00+09:00
 Reason: Fix the RmlUi progress widget's undefined color() call found by both SDL3 architecture builds; rebuild the viewmodel and WebGL TAA changes.
+
+Voxolve source commit: fdc47dd2e92ce039ad3aae7cf67dd7382d7c2b6a
+Triggered at: 2026-12-31T14:15:00+09:00
+Reason: Increase first-person arm size and bring both arm and held item closer to the center and upper part of the viewport after feedback that the previous placement showed too little of them.
