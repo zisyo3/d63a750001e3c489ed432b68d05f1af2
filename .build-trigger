@@ -814,3 +814,7 @@ Reason: Make rain fall vertically with zero horizontal wind drift and zero rende
 
 Voxolve source commits: 55ccbb64bbb7734685c664d592017db7c40a3532 and ff804f9d9c9b53c7b280260c92aad3bffba69827
 Reason: Restore wind-driven rain motion and orient each rain streak along the same particle velocity vector.
+
+Voxolve source commit: 9d289b79c74339543cc942b164bda7ab8497137e
+Triggered at: 2026-12-31T22:00:00+09:00
+Reason: Replace per-pixel front/back item geometry with one two-triangle quad per side; generate only exposed silhouette walls and merge consecutive contour edges. Production builds only; no tests.
