@@ -511,3 +511,7 @@ Reason: Fix Web RmlUi font CSS and virtual filesystem path, restore browser-nati
 Voxolve source commit: 48a97e50a284b6fd2ed5ceb64d1cd021e98f351c
 Triggered at: 2026-12-31T13:40:00+09:00
 Reason: Remove explicitly unwanted std entries (waterwheel, crystal_hammer, baked_wheat, ancient_coin, breeding_feed, treasure_key, survival_kit), their recipes and obsolete mob drops; preserve core survival content.
+
+Voxolve source commit: 1aea29e3f09ab46714ec5761ad86376c2890e367
+Triggered at: 2026-12-31T13:19:00+09:00
+Reason: Restrict the browser-native click fallback to the active title screen's Start button hit bounds.
