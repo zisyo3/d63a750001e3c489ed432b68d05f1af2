@@ -647,3 +647,7 @@ Reason: Fix cross-origin isolation service worker bootstrap race
 Voxolve source commit: 1bbb91f5ac4db06f1002533fb0d262fa514d35ef
 Triggered at: 2026-12-31T17:00:00+09:00
 Reason: Remove TAA completely from the renderer and configuration model; add pre-runtime remote graphics JSON loading through ?config= with bounded HTTPS/CORS validation. Build production Web and native client targets without tests.
+
+Voxolve source commit: 60c40675788de565b77072ba9421a73f836f3635
+Triggered at: 2026-12-31T17:05:00+09:00
+Reason: Remove the final stale TAA key from browser preference migration; build the complete URL-config and TAA-removal implementation.
