@@ -422,3 +422,7 @@ Reason: Add procedural crepuscular light shafts with angular ray structure and a
 Voxolve source commit: 982dfefa963b25594e44999ddf96cbb26191a07f
 Triggered at: 2026-12-31T11:45:00+09:00
 Reason: Add independent atmospheric scintillation to catalog stars through a lightweight fragment-shader shimmer; keep the Sun and Moon stable by disabling twinkle on their shared material instance.
+
+Voxolve source commit: 05352db1e542f032e2842a0c0801cf902a4a6ea2
+Triggered at: 2026-12-31T11:46:00+09:00
+Reason: Blend deterministic regional precipitation intensity smoothly across weather periods so rain and snow strengthen and fade continuously instead of switching abruptly.
