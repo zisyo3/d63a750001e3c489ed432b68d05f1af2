@@ -1,1 +1,1 @@
-Profile Renderer CPU stalls: scene preparation vs entity submission; Voxolve latest main.
+Fix voxel AO sampling for coplanar adjacent blocks; Voxolve latest main.
