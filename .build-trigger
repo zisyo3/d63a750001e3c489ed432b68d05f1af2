@@ -850,3 +850,6 @@ Reason: Validate L2 region checkpoints before scheduler state mutation, includin
 
 Voxolve source commit: 5a7027b632dca391da0c80f728b2258806fe2976
 Reason: Correct L2 rain/snow fall-out mass conversion to use the same 10,000 kg/m² reference atmospheric column as forcing and precipitation sampling; document the remaining non-conservative advection limitation. Production WebAssembly and native builds only; no tests.
+
+Voxolve source commit: 78e026469835d1a7876167123c119a45a703b295
+Reason: Integrate L2 precipitation flux over the actual WorldTime delta so forcing accumulation is independent of render-frame frequency; forward the delta through the scheduler API. Production WebAssembly and native builds only; no tests.
