@@ -344,3 +344,7 @@ Reason: Render mining debris as flat particles sampling one random texel from th
 Voxolve source commit: b95d259c2d408cb0a96a3d2c221b39bbff6d70d3
 Triggered at: 2026-12-31T09:17:00+09:00
 Reason: Keep block-break particles sampling one texel even when CPU-side texture decoding fails; verify native and WebAssembly builds.
+
+Voxolve source commit: 496295f85b35ddee16eb95ac2d86ac1bff83a72e
+Triggered at: 2026-12-31T09:18:56+09:00
+Reason: Balance all six standard agriculture crop yields at two food items and remove guaranteed seed returns so seed acquisition follows natural vegetation and seed-cache progression.
