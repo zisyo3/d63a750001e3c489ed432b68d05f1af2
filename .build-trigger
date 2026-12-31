@@ -596,3 +596,7 @@ Reason: Disable temporal accumulation on native and Web clients, retain Ultra ma
 Voxolve source commit: 0d7895bdc158eb85fd004d464c53eff1a4f3d738
 Triggered at: 2026-12-31T14:30:00+09:00
 Reason: Restore pointer input on the shared RmlUi facade layer so the title and in-game screens are interactive; verify the Web and native client product builds without running tests.
+
+Voxolve source commit: 3cf4084af9a897e113e55ef8f41c8cd369c79232
+Triggered at: 2026-12-31T14:00:00+09:00
+Reason: Reduce Web render distance to 3 and cap MSAA at 2x based on uploaded profiler showing 12.78ms renderer CPU and 5.08ms backend CPU with 4x MSAA.
