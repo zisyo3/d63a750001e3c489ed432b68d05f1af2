@@ -451,3 +451,7 @@ Reason: Separate broad ocean basins, restrained plains, and connected low-freque
 Voxolve source commit: 9f505bb206086a32dbebd580877b132927f9fd30
 Triggered at: 2026-12-31T12:20:00+09:00
 Reason: Prevent Emscripten pthread startup until crossOriginIsolated is true; wait for COI service worker control/reload and show a clear host error rather than transferring SharedArrayBuffer in an unisolated page.
+
+Voxolve source commit: 22e28e6f91a099bba2216f6f6a0d53131b0aa3fc
+Triggered at: 2026-12-31T12:30:00+09:00
+Reason: Integrate L0/L1 forcing and WorldTime-driven L2 weather, persist versioned region checkpoints, expose authoritative weather sync boundaries, and render wind-driven 3D rain/snow with L2-driven cloud volumes.
