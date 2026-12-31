@@ -651,3 +651,7 @@ Reason: Remove TAA completely from the renderer and configuration model; add pre
 Voxolve source commit: 60c40675788de565b77072ba9421a73f836f3635
 Triggered at: 2026-12-31T17:05:00+09:00
 Reason: Remove the final stale TAA key from browser preference migration; build the complete URL-config and TAA-removal implementation.
+
+Voxolve source commit: a752d269394089bc0a3c242442c55713d84829f4
+Triggered at: 2026-12-31T17:20:00+09:00
+Reason: Fix Web build packaging after the generated Emscripten HTML script tag format changed; match both external and inline runtime loader markup before injecting cross-origin isolation and URL config bootstrap.
