@@ -432,3 +432,8 @@ Reason: Blend deterministic regional precipitation intensity smoothly across wea
 Voxolve source commit: 4abab69f8e289dd0ee03632429124bd5fe68da8c
 Triggered at: 2026-12-31T11:47:00+09:00
 Reason: Build the complete continuous precipitation and storm visibility transition update.
+
+
+Voxolve source commit: 6d775b1587840af56ecc72edd07e46b41b6bdffd
+Triggered at: 2026-12-31T12:00:00+09:00
+Reason: Remove the unwanted star scintillation effect and restore steady catalog stars.
