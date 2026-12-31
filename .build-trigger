@@ -866,3 +866,7 @@ Reason: Finish removal of the deprecated Emscripten filesystem API from IndexedD
 
 Voxolve source commit: da1eeb60c98b972d6edbd73f5ce09dc99d89941b
 Reason: Verify exact source pinning from the latest .build-trigger entry; include the account identity lookup correction and the weather-system correctness updates. Production WebAssembly and native targets only; no tests.
+
+Voxolve source commit: 819105877db5d0a4a61785e208a3b3c392d02925
+Triggered at: 2026-12-31T22:56:00+09:00
+Reason: Improve default Web atmosphere with broader saturated twilight, bilinear 4K-source Milky Way sampling into a 512px cubemap, correct the skybox top-face orientation, and strengthen low-cost voxel AO/color bleeding. Production Web and native builds only; no tests.
