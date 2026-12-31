@@ -835,3 +835,5 @@ Reason: Build account API token lifecycle and bearer authentication changes.
 Voxolve source commit: 389956c1b0e4e23cbba349b656a843571bc615ad
 Triggered at: 2026-12-31T22:10:00+09:00
 Reason: Prevent Filament WebAssembly aborts by checking worldBrightness against each MaterialInstance's actual material definition during fog binding and sky-brightness updates. Build production Web and native client targets without tests.
+
+Diagnostic rebuild after workflow syntax correction; Voxolve source commit 08c96ff0690949014efb90b2dc9335b54f358505.
