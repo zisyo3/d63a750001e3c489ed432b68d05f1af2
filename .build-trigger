@@ -761,3 +761,6 @@ Reason: Ensure every rejected inventory action sends an authoritative inventory 
 
 Voxolve source commit: a87838b3341acff32993f7538351bc6d05bf5c0f
 Reason: Include authoritative inventory recovery for rejected inventory/crafting actions and explicit command_result feedback for rejected throwable-item use. Build production targets only; no tests.
+
+Voxolve source commit: 19e5ed40c103995e61cfd33dbef2e122f735ce29
+Reason: Expand persistent block edits from 512 to 65,536 coordinates, allow 64 MiB world overlay saves, and keep non-spawn edits out of the initial join snapshot because full authoritative chunk_data streams those chunks on demand. Production builds only; no tests.
