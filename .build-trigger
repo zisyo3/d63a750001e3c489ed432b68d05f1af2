@@ -676,3 +676,8 @@ Reason: Fix the literal backslash-n in the injected Web runtime loader JavaScrip
 Voxolve source commit: b9487f4c98c4e2a1610d0e217d68871d96145e52
 Triggered at: 2026-12-31T19:20:00+09:00
 Reason: Fix invalid JavaScript in generated Web COI/runtime loader; previous successful Web artifact predates the fix and caused startup to stop after Eruda initialization. Build production Web and native targets; no tests.
+
+
+Voxolve source commit: 6f982f5425e5c8ca0c9381d148183ce213dd9706
+Triggered at: 2026-12-31T18:00:00+09:00
+Reason: Strengthen voxel vertex ambient occlusion from barely visible 3% steps to clear 15% steps, with fully enclosed corners at 0.55 brightness. Build production Web and native client targets without tests.
