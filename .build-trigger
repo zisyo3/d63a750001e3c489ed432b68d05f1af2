@@ -545,3 +545,8 @@ Reason: Include the RmlUi style declarations required by explicit Unifont-JP reg
 Voxolve source commit: e38f9052a63ef200c6a57b9cba4d65bc6b207d16
 Triggered at: 2026-12-31T13:40:00+09:00
 Reason: Fix the missing required std-machine dependency declared by std-military. Add the machine component package, restore strict package discovery, and include the configured MOD path in discovery errors.
+
+
+Voxolve source commit: 89304be43e07bc507d402889aae8b4dc432510de
+Triggered at: 2026-12-31T13:40:00+09:00
+Reason: Final RmlUi font fix: use the bundled Japanese font first, explicitly register the family and fallback face, reject missing font registration, and update initial documents before the first render.
