@@ -588,3 +588,7 @@ Reason: Fix the RmlUi progress widget's undefined color() call found by both SDL
 Voxolve source commit: fdc47dd2e92ce039ad3aae7cf67dd7382d7c2b6a
 Triggered at: 2026-12-31T14:15:00+09:00
 Reason: Increase first-person arm size and bring both arm and held item closer to the center and upper part of the viewport after feedback that the previous placement showed too little of them.
+
+Voxolve source commit: e43f7bd3fd7817d03a1e5d8e9c1d952cbc0d8629
+Triggered at: 2026-12-31T13:30:00+09:00
+Reason: Disable temporal accumulation on native and Web clients, retain Ultra material detail independently, and prevent stale saved graphics settings from re-enabling TAA.
