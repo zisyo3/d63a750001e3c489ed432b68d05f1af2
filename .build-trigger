@@ -755,3 +755,6 @@ Reason: Fix declaration order for rejected block-edit recovery so all validation
 
 Voxolve source commit: 9c2535eace974295c0d111a5011685ded1bd5ce7
 Reason: Ensure title-screen quality preset changes are applied to the actual game renderer by refreshing GameSessionSettings immediately before game initialization. Build production Web and native client targets without tests.
+
+Voxolve source commit: 87270fc237c87b580b84ecae6685f53f0948532d
+Reason: Ensure every rejected inventory action sends an authoritative inventory snapshot and command_result so clients release their pending-action lock. Includes craft rejection recovery. Build production targets only; no test jobs.
