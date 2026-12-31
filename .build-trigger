@@ -791,3 +791,8 @@ Reason: Replace camera-facing rain streaks with world-space gravity/wind alignme
 Voxolve source commit: 4e2a0758518501da8d9bb76ede5cca11fe62aae1
 Triggered at: 2026-12-31T21:31:30+09:00
 Reason: Integrate rain gravity over the full WorldTime delta using average fall speed, preserving natural acceleration and terminal velocity at accelerated time scales. Build production Web and native client targets without tests.
+
+
+Voxolve source commit: 5abbe3593bbe03fa0f3514d401f0187a5b4ab54e
+Triggered at: 2026-12-31T21:32:00+09:00
+Reason: Correct world-space precipitation streak rotation signs so rain slants in the actual wind direction while remaining gravity-aligned. Build production Web and native client targets without tests.
