@@ -640,3 +640,6 @@ Reason: Fix the existing weather_dynamics lifecycle validation signatures expose
 Voxolve source commit: ae33d4ca052e97ae6565b9a48b0dcb5ce4ef9f32
 Triggered at: 2026-12-31T15:18:00+09:00
 Reason: Rebuild the latest Voxolve main after correcting weather lifecycle envelope output parameters exposed by the prior aarch64 client compile; this revision includes the L2 advection neighbor/weight reuse and ping-pong buffer optimization.
+
+Voxolve source commit: 63ef0d961ba2da937ce9416824c3e57c720e3966
+Reason: Fix cross-origin isolation service worker bootstrap race
