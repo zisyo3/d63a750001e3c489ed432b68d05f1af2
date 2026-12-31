@@ -1,1 +1,1 @@
-Fix skybox cubemap face row orientation; Voxolve commit d10067ee65148308e25584518eaee2f9450c9654.
+Tune voxel AO and color bleeding; Voxolve commit d899175f3782f36170496f438222eb28a9c71fa6.
