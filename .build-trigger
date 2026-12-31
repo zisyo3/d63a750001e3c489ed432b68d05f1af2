@@ -758,3 +758,6 @@ Reason: Ensure title-screen quality preset changes are applied to the actual gam
 
 Voxolve source commit: 87270fc237c87b580b84ecae6685f53f0948532d
 Reason: Ensure every rejected inventory action sends an authoritative inventory snapshot and command_result so clients release their pending-action lock. Includes craft rejection recovery. Build production targets only; no test jobs.
+
+Voxolve source commit: a87838b3341acff32993f7538351bc6d05bf5c0f
+Reason: Include authoritative inventory recovery for rejected inventory/crafting actions and explicit command_result feedback for rejected throwable-item use. Build production targets only; no tests.
