@@ -710,3 +710,7 @@ Triggered at: 2026-12-31T19:47:00+09:00
 Reason: Reduce Web frame stalls by limiting chunk mesh work to half the worker pool and one immutable neighborhood snapshot per frame; preserve configured render quality and simulation behavior.
 Voxolve source commit: 39dee2c771b278a72653d15ce772496846e20ab7
 Reason: Cache shared integer voxel-corner lighting results during chunk mesh generation.
+
+Voxolve source commit: 823b7816cd6e06c7690de88760ee440d3806261f
+Triggered at: 2026-12-31T19:55:00+09:00
+Reason: Fix URL graphics config startup failure by deferring virtual filesystem writes until after Emscripten package preload; build production Web and native client targets without tests.
