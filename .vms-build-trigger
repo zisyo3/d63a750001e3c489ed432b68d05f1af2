@@ -2,3 +2,9 @@ Voxolve source commit: 0ac93f5d26c66945ce3239028b8e52ddc6ff2a51
 VMS: prevent button labels from overflowing by enabling wrapping, auto-height controls, and wrapping action groups.
 Triggered at: 2026-12-30
 Reason: Compile and publish the VMS button layout correction.
+
+
+Voxolve source commit: 89304be43e07bc507d402889aae8b4dc432510de
+VMS: register the bundled Unifont-JP face under the exact RmlUi family name, fail on font registration errors, and update the initial context before the first render.
+Triggered at: 2026-12-31T13:45:00+09:00
+Reason: Build and publish Mod Studio with the explicit RmlUi font initialization fix.
