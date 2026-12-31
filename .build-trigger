@@ -627,3 +627,7 @@ Reason: Reduce repeated L2 Semi-Lagrangian advection index and interpolation-wei
 Voxolve source commit: 4d1778eb90b08741afd1dc8b066ed76eff3c7e3d
 Triggered at: 2026-12-31T15:07:00+09:00
 Reason: Avoid rebuilding and sorting the L0 weather spatial index on every WorldTime update; separate spatial membership revision and rebuild only when system influence bounds cross spatial cells or systems are added/expired. Build production Web and native targets without running tests.
+
+Voxolve source commit: 2024eeb274c990621bd89a48626b56b75d2e2533
+Triggered at: 2026-12-31T15:07:00+09:00
+Reason: Production build for weather runtime optimization: persistent L2 ping-pong buffers and single-pass L0 lifecycle validation.
