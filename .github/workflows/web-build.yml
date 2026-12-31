@@ -1179,7 +1179,7 @@ jobs:
         run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++" --policies=build.ccache:y
 
       - name: Build Voxolve client
-        run: xmake -y
+        run: xmake -y voxolve_client
 
   client:
     name: SDL3 client / C++20
@@ -1259,7 +1259,7 @@ jobs:
         run: Voxolve_WITH_CLIENT=1 Voxolve_WITH_WEB_FRONTEND=0 xmake f -y -m debug --filament_root="$FILAMENT_ROOT" --toolchain=clang --cxxflags="-stdlib=libc++" --ldflags="-stdlib=libc++" --policies=build.ccache:y
 
       - name: Build Voxolve client
-        run: xmake -y
+        run: xmake -y voxolve_client
   cloudflare-worker:
     name: Cloudflare Worker / TypeScript build
     runs-on: ubuntu-24.04
