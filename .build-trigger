@@ -515,3 +515,8 @@ Reason: Remove explicitly unwanted std entries (waterwheel, crystal_hammer, bake
 Voxolve source commit: 1aea29e3f09ab46714ec5761ad86376c2890e367
 Triggered at: 2026-12-31T13:19:00+09:00
 Reason: Restrict the browser-native click fallback to the active title screen's Start button hit bounds.
+
+
+Voxolve source commit: 1d881b441b8b9fc0a05433ce93ab9c388425b00a
+Triggered at: 2026-12-31T13:30:00+09:00
+Reason: Treat a missing MOD root as an empty installation and remove inline widget font-family declarations so clean Web startup and RmlUi text styling no longer fail on absent directories or empty font families.
