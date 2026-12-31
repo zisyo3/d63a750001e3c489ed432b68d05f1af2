@@ -388,3 +388,6 @@ Reason: Run the new shared voxel-light regression target in both WebAssembly and
 
 Voxolve source commit: 201e9197a43f58c385a3ae0b658bf8d94cb135c5
 Reason: Build weather-driven procedural sky clouds in the WebAssembly and native renderer targets; verify sky renderer compilation and runtime packaging.
+
+Voxolve source commit: 7fb97310328ab3d719b0e6afadb3e5400cb0b42f
+Reason: Optimize shared mob sky-light visibility using the loaded chunk-column index while preserving the bounded sky scan.
