@@ -377,3 +377,7 @@ Reason: Restore explicit Unifont-JP font family and inherited font size on dynam
 Voxolve source commit: 2b1cefac9a69560053d71d3798badf9780d88313
 Triggered at: 2026-12-31T10:49:00+09:00
 Reason: Validate the wildlife AI balance update that makes terror birds hunt prey-tagged livestock instead of players; build the merged Voxolve source.
+
+Voxolve source commit: 914a63a2be37ec489c87b5ff4c4ef654271f7c82
+Triggered at: 2026-12-31T10:55:00+09:00
+Reason: Unify renderer and gameplay voxel lighting through one 0–15 propagation algorithm; add regression tests for sky bending, attenuation, and opaque occlusion.
