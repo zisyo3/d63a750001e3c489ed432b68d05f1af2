@@ -308,3 +308,7 @@ Reason: Increase underwater haze visibility by strengthening liquid fog scatteri
 Voxolve source commit: 3ca786c03bb4ade2895f77ea05956c1c4e1906e5
 Triggered at: 2026-12-31T09:00:00+09:00
 Reason: Fix the actual RmlUi text span retaining a transparent foreground alpha after the parent widget alpha was clamped; rebuild and republish the Web client.
+
+Voxolve source commit: 8eee07d3051bb72cdf69f3b57c77f24b077a7b11
+Triggered at: 2026-12-31T10:05:00+09:00
+Reason: Restore original standard 8x8 textures by disabling the bundled Realistic 16x16 texture pack by default; add optional enabled manifest flag and fallback test.
