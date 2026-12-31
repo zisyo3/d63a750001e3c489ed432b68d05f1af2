@@ -358,3 +358,8 @@ Reason: Raise the shipped and fallback graphics baseline to high quality: enable
 Voxolve source commit: 9a51bcab5acf41dd1f4a45ebb9ef764ba7055b11
 Triggered at: 2026-12-31T10:35:00+09:00
 Reason: Migrate browser graphics preferences that still match the old shipped defaults to the new high-quality profile, while preserving customized values; verify WebAssembly and native builds.
+
+
+Voxolve source commit: 494126372eaa904c0e3568f4cd5d976efc06c235
+Triggered at: 2026-12-31T10:40:00+09:00
+Reason: Validate saved Web graphics settings as a JSON object and keep JavaScript object-literal commas safe inside EM_ASM; rebuild the finalized visual-quality defaults migration.
