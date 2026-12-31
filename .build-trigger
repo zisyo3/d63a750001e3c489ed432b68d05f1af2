@@ -384,3 +384,7 @@ Reason: Unify renderer and gameplay voxel lighting through one 0–15 propagatio
 
 Voxolve source commit: 914a63a2be37ec489c87b5ff4c4ef654271f7c82
 Reason: Run the new shared voxel-light regression target in both WebAssembly and Linux headless CI.
+
+
+Voxolve source commit: 201e9197a43f58c385a3ae0b658bf8d94cb135c5
+Reason: Build weather-driven procedural sky clouds in the WebAssembly and native renderer targets; verify sky renderer compilation and runtime packaging.
