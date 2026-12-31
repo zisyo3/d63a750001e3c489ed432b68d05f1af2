@@ -801,3 +801,8 @@ Reason: Correct world-space precipitation streak rotation signs so rain slants i
 Voxolve source commit: f4f766305a077924b160461a9edea94b7b982e53
 Triggered at: 2026-12-31T21:33:00+09:00
 Reason: Make L3 rain and snow stop at occupied world voxels instead of passing through roofs and terrain; keep precipitation visual-only and independent of Jolt. Build production Web and native client targets without tests.
+
+
+Voxolve source commit: 775cd4604399d1693dd51b159fe2eb5798e4a746
+Triggered at: 2026-12-31T21:34:00+09:00
+Reason: Remove per-frame procedural render-model construction for the dropped-item fallback, first-person arm, and weather clouds by caching each immutable model for the renderer lifetime. Build production Web and native client targets without tests.
