@@ -1260,3 +1260,25 @@ jobs:
 
       - name: Build Voxolve client
         run: xmake -y
+  cloudflare-worker:
+    name: Cloudflare Worker / TypeScript build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out Voxolve source
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Cloudflare Worker dependencies
+        run: npm install --prefix deploy/cloudflare-free-game
+
+      - name: Build Cloudflare Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
