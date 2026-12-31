@@ -423,7 +423,10 @@ jobs:
 
           # A one-shot marker in .build-trigger enables detailed diagnostics
           # for push-triggered builds without changing normal build defaults.
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]] && grep -Eq '^# DEBUG_ON: true
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]] && grep -Fqx '# DEBUG_ON: true' "$GITHUB_WORKSPACE/.build-trigger"; then
+            DEBUG_ON=true
+          fi
+
           if [[ "$DEBUG_ON" == "true" ]]; then
             echo "WebAssembly diagnostics: ON (ASSERTIONS=2)"
             diagnostics_args+=(--web_diagnostics=y)
