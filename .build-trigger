@@ -312,3 +312,8 @@ Reason: Fix the actual RmlUi text span retaining a transparent foreground alpha 
 Voxolve source commit: 8eee07d3051bb72cdf69f3b57c77f24b077a7b11
 Triggered at: 2026-12-31T10:05:00+09:00
 Reason: Restore original standard 8x8 textures by disabling the bundled Realistic 16x16 texture pack by default; add optional enabled manifest flag and fallback test.
+
+
+Voxolve source commit: b75e520fec4f0d1b8ab4bf94ac6c9e3cf84d70f4
+Triggered at: 2026-12-31T09:12:00+09:00
+Reason: Broaden and strengthen the sunset horizon glow with warmer orange/rose/pink scattering while preserving the existing solar transition and presentation-only sky rendering.
