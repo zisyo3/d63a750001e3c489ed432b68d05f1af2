@@ -495,3 +495,7 @@ Reason: Fix the Web client compile error in the optional L2 climate sampling dec
 Voxolve source commit: 1a79798038077a8eb6856ec158a5e8182710a451
 Triggered at: 2026-12-31T13:30:00+09:00
 Reason: Correct multiplayer weather region coverage for negative spawn coordinates and split rain/snow hydrometeors at the physical freezing point.
+
+Voxolve source commit: 5a8f0ad3b52ac0081c644189f6f5dddb68e89f5b
+Triggered at: 2026-12-31T13:35:00+09:00
+Reason: Align Cloudflare's deterministic temperature and humidity fronts around the centered spawn region after correcting negative-coordinate L2 sampling.
