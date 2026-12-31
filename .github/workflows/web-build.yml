@@ -1,5 +1,5 @@
 name: Voxolve Build
-run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name != 'workflow_dispatch' && github.sha || github.event.inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
+run-name: "Voxolve WebAssembly build (ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || 'main' }}, debug: ${{ github.event_name == 'workflow_dispatch' && inputs.debug_on || false }})"
 
 on:
   push:
