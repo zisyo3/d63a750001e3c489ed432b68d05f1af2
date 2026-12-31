@@ -880,3 +880,6 @@ Reason: Synchronize the Cloudflare-authoritative WorldTime and time scale with c
 
 Voxolve source commit: 300f6b8877246bfd40497771221c8d7e78aac0c9
 Reason: Validate race-safe demo deployment: skip stale or divergent source commits, rebase publication by resetting to the latest demo main, and retry concurrent fast-forward races. Also compile authoritative multiplayer WorldTime synchronization. Production WebAssembly and native builds only; no tests.
+
+Voxolve source commit: 2bd970186df08ae99f3997c190c7ecf84430f7d2
+Reason: Verify the latest pinned Cloudflare adapter revision and the explicit read-access preflight for both private account dependencies; retain authoritative WorldTime and race-safe demo deployment changes. Production WebAssembly and native builds only; no tests.
