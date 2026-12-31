@@ -329,3 +329,8 @@ Reason: Verify corrected Milky Way visibility gain source formatting.
 Voxolve source commit: d1a4870939d25596f0f081b10239f97db2268b94
 Triggered at: 2026-12-31T09:25:00+09:00
 Reason: Fix the Web RmlUi font load path to match the Emscripten preload destination so UI text is visible.
+
+
+Voxolve source commit: 9ab2f8589bd57b94b5f25fd68871d29a81835a8d
+Triggered at: 2026-12-31T09:16:00+09:00
+Reason: Widen shared mob melee raycast hitboxes to match visible body width and add an edge-hit regression test; verify WebAssembly, native server, and core tests.
