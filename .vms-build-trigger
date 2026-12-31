@@ -8,3 +8,9 @@ Voxolve source commit: 89304be43e07bc507d402889aae8b4dc432510de
 VMS: register the bundled Unifont-JP face under the exact RmlUi family name, fail on font registration errors, and update the initial context before the first render.
 Triggered at: 2026-12-31T13:45:00+09:00
 Reason: Build and publish Mod Studio with the explicit RmlUi font initialization fix.
+
+
+Voxolve source commit: d3fb0d6113208ee0927527ccf8ecef40e3d0e358
+VMS: use the additional Kernel.org GNU mirror when staging the pinned Unifont-JP font for Linux and WebAssembly builds.
+Triggered at: 2026-12-31T14:00:00+09:00
+Reason: Rebuild Mod Studio after repairing the font download fallback.
