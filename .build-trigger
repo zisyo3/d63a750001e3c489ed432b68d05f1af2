@@ -426,3 +426,7 @@ Reason: Add independent atmospheric scintillation to catalog stars through a lig
 Voxolve source commit: 05352db1e542f032e2842a0c0801cf902a4a6ea2
 Triggered at: 2026-12-31T11:46:00+09:00
 Reason: Blend deterministic regional precipitation intensity smoothly across weather periods so rain and snow strengthen and fade continuously instead of switching abruptly.
+
+Voxolve source commit: 4abab69f8e289dd0ee03632429124bd5fe68da8c
+Triggered at: 2026-12-31T11:47:00+09:00
+Reason: Build the complete continuous precipitation and storm visibility transition update.
