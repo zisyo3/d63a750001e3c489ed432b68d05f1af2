@@ -525,3 +525,8 @@ Reason: Treat a missing MOD root as an empty installation and remove inline widg
 Voxolve source commit: 7c08d350c576653a568c5cd83f17bff8f2dee624
 Triggered at: 2026-12-31T13:00:00+09:00
 Reason: Remove unnecessary wheel, boat kit, and fishing bait intermediates; rename pet lead to lead and rebuild standard MOD content.
+
+
+Voxolve source commit: ad03ca3543df29b6a35cbd92b7775f04403196b8
+Triggered at: 2026-12-31T13:20:00+09:00
+Reason: Remove the unnecessary obsidian knife, resin/sap drops, rabbit-specific hide, and generic animal feed; use shared hide and keep feeding based on animal diet.
