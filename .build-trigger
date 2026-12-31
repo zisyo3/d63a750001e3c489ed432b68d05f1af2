@@ -459,3 +459,7 @@ Reason: Integrate L0/L1 forcing and WorldTime-driven L2 weather, persist version
 Voxolve source commit: 4ff0729221f663279c8feca94aee428cebd6f927
 Triggered at: 2026-12-31T12:45:00+09:00
 Reason: Finish authoritative weather transport through Cloudflare Durable Object alarms and storage, browser validation and GameSession snapshot ingestion; compile the integrated L2 persistence, 3D precipitation, and cloud rendering.
+
+Voxolve source commit: 2b3654643f58cfa9d79022368abc3f0cc06aa195
+Triggered at: 2026-12-31T12:55:00+09:00
+Reason: Refine authoritative L2 weather integration: use physical freezing point for snow, apply server snapshots through the Web client, and scale wind-driven rain/snow particle counts continuously with precipitation intensity.
