@@ -1125,11 +1125,23 @@ jobs:
           ref: ${{ needs.resolve-source.outputs.source_ref }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
+      - name: Resolve pinned account dependencies
+        id: account-dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          ACCOUNT_SERVER_REF="$(sed -n 's/^account_server=//p' deploy/cloudflare-free-game/repositories.lock)"
+          CLOUDFLARE_ADAPTER_REF="$(sed -n 's/^cloudflare_adapter=//p' deploy/cloudflare-free-game/repositories.lock)"
+          [[ "$ACCOUNT_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CLOUDFLARE_ADAPTER_REF" =~ ^[0-9a-f]{40}$ ]]
+          echo "account_server_ref=$ACCOUNT_SERVER_REF" >> "$GITHUB_OUTPUT"
+          echo "cloudflare_adapter_ref=$CLOUDFLARE_ADAPTER_REF" >> "$GITHUB_OUTPUT"
+
       - name: Check out account domain
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve-server
-          ref: main
+          ref: ${{ steps.account-dependencies.outputs.account_server_ref }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
           path: account-server
 
@@ -1137,7 +1149,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zisyo3/voxolve-cloudflare
-          ref: main
+          ref: ${{ steps.account-dependencies.outputs.cloudflare_adapter_ref }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
           path: cloudflare-adapter
 
