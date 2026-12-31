@@ -339,3 +339,8 @@ Reason: Widen shared mob melee raycast hitboxes to match visible body width and 
 Voxolve source commit: 327205ef9f9f54f800190a6780142349d0ab32d9
 Triggered at: 2026-12-31T09:15:00+09:00
 Reason: Render mining debris as flat particles sampling one random texel from the resolved block texture instead of mapping the complete texture onto each particle.
+
+
+Voxolve source commit: b95d259c2d408cb0a96a3d2c221b39bbff6d70d3
+Triggered at: 2026-12-31T09:17:00+09:00
+Reason: Keep block-break particles sampling one texel even when CPU-side texture decoding fails; verify native and WebAssembly builds.
