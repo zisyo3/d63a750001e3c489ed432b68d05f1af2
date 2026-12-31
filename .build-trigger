@@ -841,3 +841,6 @@ Diagnostic rebuild after workflow syntax correction; Voxolve source commit 08c96
 
 Voxolve source commit: 223749da0be0af45e9bbdbbc7bce831cf8b9e1fb
 Reason: Include the live frame stage and phase in browser error and Emscripten abort reports so the next-frame unreachable trap is localized without relying on the one-shot first-frame trace.
+
+Voxolve source commit: 5cc52f433f8b96a5db24ab1e02b65feb101780b4
+Reason: Validate WorldTime delta and next elapsed time before mutating the L0 weather registry, preventing a time-overflow failure from leaving registry state advanced while the world clock remains unchanged. Production Web and native client build only; no tests.
