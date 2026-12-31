@@ -623,3 +623,7 @@ Reason: Retry Web/VMS publication from the latest demo main after the prior publ
 Voxolve source commit: a8fc245784e4e8748464cd81e1aff00e565d5827
 Triggered at: 2026-12-31T15:07:00+09:00
 Reason: Reduce repeated L2 Semi-Lagrangian advection index and interpolation-weight calculations by sharing the four neighbor cells and bilinear weights across all transported physical fields; build production client targets without tests.
+
+Voxolve source commit: 4d1778eb90b08741afd1dc8b066ed76eff3c7e3d
+Triggered at: 2026-12-31T15:07:00+09:00
+Reason: Avoid rebuilding and sorting the L0 weather spatial index on every WorldTime update; separate spatial membership revision and rebuild only when system influence bounds cross spatial cells or systems are added/expired. Build production Web and native targets without running tests.
