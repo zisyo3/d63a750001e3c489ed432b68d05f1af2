@@ -467,3 +467,7 @@ Reason: Refine authoritative L2 weather integration: use physical freezing point
 Voxolve source commit: 2b3654643f58cfa9d79022368abc3f0cc06aa195
 Triggered at: 2026-12-31T13:00:00+09:00
 Reason: Rebuild the final weather source and compile the Cloudflare Durable Object TypeScript bundle with Wrangler dry-run in the dedicated build workflow.
+
+Voxolve source commit: 5aad4c72da8a14119a68619be4227c80f5925060
+Triggered at: 2026-12-31T13:05:00+09:00
+Reason: Avoid expensive browser persistent-storage synchronization for every periodic authoritative weather snapshot; retain normal autosave checkpointing.
