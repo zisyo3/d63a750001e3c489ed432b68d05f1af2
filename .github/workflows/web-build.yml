@@ -696,10 +696,10 @@ jobs:
         shell: bash
         env:
           DEMO_TOKEN: ${{ secrets.VOXOLVE_REPO_TOKEN }}
-          SOURCE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           test -n "$DEMO_TOKEN"
+          source_sha="$(git rev-parse HEAD)"
           workdir="$(mktemp -d)"
           trap 'rm -rf "$workdir"' EXIT
           auth="$(printf 'x-access-token:%s' "$DEMO_TOKEN" | base64 -w0)"
@@ -707,19 +707,66 @@ jobs:
           export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
           git clone --depth 1 --branch main https://github.com/zisyo3/demo.git "$workdir/repo"
-          unset DEMO_TOKEN auth
-          mkdir -p "$workdir/repo"
-          rsync -a --exclude='.git/' dist/web/ "$workdir/repo/"
           cd "$workdir/repo"
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Demo already up to date"
-            exit 0
-          fi
-          git commit -m "Deploy web client from $SOURCE_SHA"
-          git push origin HEAD:main
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            demo_base_sha="$(git rev-parse origin/main)"
+
+            current_main_sha="$(curl -fsSL \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $DEMO_TOKEN" \
+              https://api.github.com/repos/zisyo3/voxolve/commits/main | \
+              python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')"
+            compare_status="$(curl -fsSL \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $DEMO_TOKEN" \
+              "https://api.github.com/repos/zisyo3/voxolve/compare/$source_sha...$current_main_sha" | \
+              python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')"
+            case "$compare_status" in
+              ahead)
+                echo "Skipping stale deployment $source_sha; Voxolve main is now $current_main_sha."
+                exit 0
+                ;;
+              identical|behind)
+                ;;
+              diverged)
+                echo "Skipping deployment from a source commit that diverged from Voxolve main."
+                exit 0
+                ;;
+              *)
+                echo "::error::Unexpected Voxolve compare status: $compare_status"
+                exit 1
+                ;;
+            esac
+
+            rsync -a --exclude='.git/' dist/web/ "$workdir/repo/"
+            printf '%s\\n' "$source_sha" > .voxolve-source-commit
+            git add -A
+            if git diff --cached --quiet; then
+              echo "Demo already contains source $source_sha"
+              exit 0
+            fi
+            git commit -m "Deploy web client from $source_sha"
+            if git push origin HEAD:main; then
+              echo "Published Voxolve source $source_sha to demo."
+              exit 0
+            fi
+
+            git fetch origin main
+            latest_demo_sha="$(git rev-parse origin/main)"
+            if [[ "$latest_demo_sha" == "$demo_base_sha" ]]; then
+              echo "::error::Demo push failed without a concurrent remote update."
+              exit 1
+            fi
+            echo "Demo main advanced during deployment; retrying against $latest_demo_sha."
+          done
+
+          echo "::error::Demo main kept changing; deployment did not converge after five attempts."
+          exit 1
           unset GIT_CONFIG_VALUE_0
 # Also emit WebAssembly function names and an index-to-name symbol map.
 
