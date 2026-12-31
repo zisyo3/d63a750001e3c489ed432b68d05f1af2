@@ -574,3 +574,8 @@ Reason: Correct the Kernel.org GNU Unifont mirror URL to the release-root OTF pa
 
 Voxolve source commit: 81c926ca8120b6226477a6fb89faab4a36ba4bb7
 Reason: Rebuild after explicitly assigning the registered Unifont-JP family and size to generated RmlUi widgets, and caching the per-frame fallback particle mesh to remove recurring heap/model allocation.
+
+
+Voxolve source commit: 4f4e4413a368d8ae13afa1428346db748df3d267
+Triggered at: 2026-12-31T14:10:00+09:00
+Reason: Reduce first-person arm size and move the arm/held item into a better lower-right camera-space position; disable WebGL temporal anti-aliasing to prevent temporal ghost trails.
