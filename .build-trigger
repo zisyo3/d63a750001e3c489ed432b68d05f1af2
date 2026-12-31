@@ -381,3 +381,6 @@ Reason: Validate the wildlife AI balance update that makes terror birds hunt pre
 Voxolve source commit: 914a63a2be37ec489c87b5ff4c4ef654271f7c82
 Triggered at: 2026-12-31T10:55:00+09:00
 Reason: Unify renderer and gameplay voxel lighting through one 0–15 propagation algorithm; add regression tests for sky bending, attenuation, and opaque occlusion.
+
+Voxolve source commit: 914a63a2be37ec489c87b5ff4c4ef654271f7c82
+Reason: Run the new shared voxel-light regression target in both WebAssembly and Linux headless CI.
