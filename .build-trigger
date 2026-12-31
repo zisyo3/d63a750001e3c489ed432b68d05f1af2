@@ -740,3 +740,7 @@ Reason: Prevent zero-length Filament directional-light vectors when both Sun and
 Voxolve source commit: 8d5ed58b84f468198e3f37691cefb727ecfd9c67
 Triggered at: 2026-12-31T20:??:??+09:00
 Reason: Fix quality preset application, count only successful Filament presentations as rendered frames, and report skipped presentation frames. Build production Web and native client targets without tests.
+
+Voxolve source commit: 07935817c34f2b1c14b80118fc899669580e2a0b
+Triggered at: 2026-12-31T20:30:00+09:00
+Reason: Apply WorldTime daylight and weather visibility to the PBR voxel material's ambient sky contribution, with cached updates and no mesh rebuilds. Build production Web and native client targets without tests.
