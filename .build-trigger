@@ -325,3 +325,7 @@ Reason: Increase linear-light Milky Way HDR contribution so the galactic band is
 Voxolve source commit: d74a40616bed9d44b3e2438f7ba89bb00b8ae25b
 Triggered at: 2026-12-31T09:03:00Z
 Reason: Verify corrected Milky Way visibility gain source formatting.
+
+Voxolve source commit: d1a4870939d25596f0f081b10239f97db2268b94
+Triggered at: 2026-12-31T09:25:00+09:00
+Reason: Fix the Web RmlUi font load path to match the Emscripten preload destination so UI text is visible.
