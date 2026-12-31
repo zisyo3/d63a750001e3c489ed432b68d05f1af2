@@ -600,3 +600,8 @@ Reason: Restore pointer input on the shared RmlUi facade layer so the title and 
 Voxolve source commit: 3cf4084af9a897e113e55ef8f41c8cd369c79232
 Triggered at: 2026-12-31T14:00:00+09:00
 Reason: Reduce Web render distance to 3 and cap MSAA at 2x based on uploaded profiler showing 12.78ms renderer CPU and 5.08ms backend CPU with 4x MSAA.
+
+
+Voxolve source commit: e584749b2999ee47c173e17d11592faf3c448c25
+Triggered at: 2026-12-31T14:45:00+09:00
+Reason: Fix missing UIFacade widget text by removing the invalid inline RmlUi font-family declaration and relying on the registered document stylesheet font.
