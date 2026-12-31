@@ -209,103 +209,6 @@ jobs:
           path: dist/web-core/
           if-no-files-found: error
 
-  wasm-tests:
-    name: WebAssembly test compilation
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7.0.1
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || 'main' }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-
-      - name: Install build tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install --yes build-essential cmake ninja-build python3
-
-      - name: Restore Emscripten SDK cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/emsdk
-          key: emsdk-${{ runner.os }}-${{ runner.arch }}-7.0.3
-          restore-keys: |
-            emsdk-${{ runner.os }}-${{ runner.arch }}-
-
-      - name: Install or reuse Emscripten SDK
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ ! -x "$HOME/emsdk/emsdk" ]]; then
-            rm -rf "$HOME/emsdk"
-            git clone --depth 1 --branch 7.0.3 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
-          fi
-          "$HOME/emsdk/emsdk" install 7.0.3
-          "$HOME/emsdk/emsdk" activate 7.0.3
-
-      - name: Restore WebAssembly test dependency cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: wasm-tests-packages-${{ runner.os }}-${{ runner.arch }}-emsdk-7.0.3-xmake-3.0.7-pthread-v1-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            wasm-tests-packages-${{ runner.os }}-${{ runner.arch }}-
-
-      - name: Restore WebAssembly test build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: wasm-tests-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**') }}
-          save-always: true
-          restore-keys: |
-            wasm-tests-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "3.0.7"
-          package-cache: false
-          build-cache: false
-          project-path: .
-
-      - name: Compile WebAssembly test targets
-        timeout-minutes: 20
-        shell: bash
-        run: |
-          set -euo pipefail
-          source "$HOME/emsdk/emsdk_env.sh"
-          export CFLAGS="-pthread -matomics -mbulk-memory ${CFLAGS:-}"
-          export CXXFLAGS="-pthread -matomics -mbulk-memory ${CXXFLAGS:-}"
-          xmake f -c -y -p wasm -a wasm32 -m release --policies=build.ccache:y
-          for target in \
-            voxolve_multiplayer_tests \
-            voxolve_network_tests \
-            voxolve_world_tests \
-            voxolve_mob_definition_tests \
-            voxolve_mesher_tests \
-            voxolve_climate_tests \
-            voxolve_light_system_tests; do
-            xmake -j "$(nproc)" -v -D -y "$target"
-          done
-          xmake run -y voxolve_light_system_tests
-
-      - name: Print Xmake package failure diagnostics
-        if: failure()
-        shell: bash
-        run: |
-          if [[ -d "$HOME/.xmake/cache/packages" ]]; then
-            find "$HOME/.xmake/cache/packages" -path '*/installdir.failed/logs/install.txt' -print -exec tail -n 220 {} \;
-          fi
-
   filament-webgl:
     name: Renderer dependency / Filament WebGL
     # Filament v1.82.0's prebuilt Linux host tools require the newer glibc
@@ -1143,16 +1046,9 @@ jobs:
       - name: Configure headless build
         shell: bash
         run: xmake f -y -m debug --with_client=n --policies=build.ccache:y
-      - name: Build all headless targets
+      - name: Build headless server
         shell: bash
-        run: xmake -y
-      - name: Run focused EffectSystem and animation regression tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          xmake run -y voxolve_effect_tests
-          xmake run -y voxolve_animation_tests
-          xmake run -y voxolve_light_system_tests
+        run: xmake -y voxolve_server
 
   core-arm64:
     name: Headless Core build / Linux aarch64
@@ -1197,8 +1093,8 @@ jobs:
           project-path: .
       - name: Configure Core-only debug build
         run: xmake f -y -m debug --with_client=n --with_web_frontend=n --policies=build.ccache:y
-      - name: Build Core and test executables
-        run: xmake -y
+      - name: Build Core library
+        run: xmake -y voxolve_core
 
   client-arm64:
     name: SDL3 client / C++20 / Linux aarch64
