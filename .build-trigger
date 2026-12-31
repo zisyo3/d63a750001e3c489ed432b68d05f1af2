@@ -700,3 +700,6 @@ Reason: Add texture-derived, alpha-weighted linear-light face colors with four v
 Voxolve source commit: aab58f13b36b3dfac8a6e1283fec5cab7f1ec386
 Triggered at: 2026-12-31T19:50:00+09:00
 Reason: Correct face-color band validity for small and partially transparent textures; build final texture-aware voxel color bleeding implementation without tests.
+
+Voxolve source commit: f96d27bfa7b1179cb978571529e5dbaff25d4b51
+Reason: Fix missing RmlUi text family and transparent inline widget backgrounds hiding all gameplay UI surfaces.
