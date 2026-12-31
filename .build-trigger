@@ -874,3 +874,6 @@ Reason: Improve default Web atmosphere with broader saturated twilight, bilinear
 Voxolve source commit: 07d431ef00ae7e1376b70ac16a2f872d5c337bd5
 Triggered at: 2026-12-31T22:57:00+09:00
 Reason: Finalize zenith cubemap quarter-turn correction and clamp bilinear HDR texel coordinates safely. Production Web and native builds only; no tests.
+
+Voxolve source commit: bc7b489738dec49cb9cff974f3fd2bd52b2ead04
+Reason: Synchronize the Cloudflare-authoritative WorldTime and time scale with connected clients, migrate legacy weather clock state, and apply the server clock before the client frame update. Production WebAssembly and native builds only; no tests.
