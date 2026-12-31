@@ -394,3 +394,6 @@ Reason: Optimize shared mob sky-light visibility using the loaded chunk-column i
 
 Voxolve source commit: d0ec4877208922b572a7a5dc5e55155b2fae95d0
 Reason: Finalize the shared light-system header by removing an unused wrapper; rebuild the exact final source revision.
+
+Voxolve source commit: fdd7d6bc50405294b9f313d4e9e3e9bfba7db796
+Reason: Preserve the original 256-block sky-visibility limit measured from the sampled voxel while using the shared lighting field.
