@@ -372,3 +372,8 @@ Reason: Bound standard wildlife, predator, colony insect, raider, and infected-a
 Voxolve source commit: cbc36af80bf0652bf91f21dec340a10e547933a8
 Triggered at: 2026-12-31T10:55:00+09:00
 Reason: Restore explicit Unifont-JP font family and inherited font size on dynamically generated RmlUi widgets/text spans; report non-empty text widget count and text bytes in screen-change and first-frame diagnostics. Validate WebAssembly and native builds.
+
+
+Voxolve source commit: 2b1cefac9a69560053d71d3798badf9780d88313
+Triggered at: 2026-12-31T10:49:00+09:00
+Reason: Validate the wildlife AI balance update that makes terror birds hunt prey-tagged livestock instead of players; build the merged Voxolve source.
