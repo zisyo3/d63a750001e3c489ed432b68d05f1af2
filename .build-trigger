@@ -367,3 +367,8 @@ Reason: Validate saved Web graphics settings as a JSON object and keep JavaScrip
 Voxolve source commit: 9b400c03cf7de50cd461ba9344884b3fe0170f17
 Triggered at: 2026-12-31T09:35:22+09:00
 Reason: Bound standard wildlife, predator, colony insect, raider, and infected-animal populations per species; document the ceilings and validate the updated Voxolve source.
+
+
+Voxolve source commit: cbc36af80bf0652bf91f21dec340a10e547933a8
+Triggered at: 2026-12-31T10:55:00+09:00
+Reason: Restore explicit Unifont-JP font family and inherited font size on dynamically generated RmlUi widgets/text spans; report non-empty text widget count and text bytes in screen-change and first-frame diagnostics. Validate WebAssembly and native builds.
