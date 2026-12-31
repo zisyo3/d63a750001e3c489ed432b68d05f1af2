@@ -776,3 +776,8 @@ Reason: Increase underwater light attenuation: fog range 0.35–9 world units an
 
 Voxolve source commit: a28efda0536296a5d85bfa97fd61e0b2f3667cc4
 Reason: Clarify spawn-only edit replay in join snapshots and authoritative full chunk_data delivery for all other edited chunks; update Web client queue documentation. Includes 65,536-coordinate persistent edit capacity. Production builds only; no tests.
+
+
+Voxolve source commit: fe7e19a85da5b50e8ee219a968c65af02071e889
+Triggered at: 2026-12-31T21:45:00+09:00
+Reason: Add a bounded L2 weather scheduler that separates world-coordinate logical regions from four reusable CPU execution slots, preserves per-region checkpoints and queued WorldTime, and ages waiting candidates to reduce starvation. Production builds only; no tests.
