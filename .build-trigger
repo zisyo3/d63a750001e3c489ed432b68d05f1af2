@@ -844,3 +844,6 @@ Reason: Include the live frame stage and phase in browser error and Emscripten a
 
 Voxolve source commit: 5cc52f433f8b96a5db24ab1e02b65feb101780b4
 Reason: Validate WorldTime delta and next elapsed time before mutating the L0 weather registry, preventing a time-overflow failure from leaving registry state advanced while the world clock remains unchanged. Production Web and native client build only; no tests.
+
+Voxolve source commit: 767267ba29ee417b9dca3f710085ae57364e75e2
+Reason: Validate L2 region checkpoints before scheduler state mutation, including processed/pending/queued WorldTime overflow; retain the earlier L0 WorldTime prevalidation fix. Build production WebAssembly and native targets only; no tests.
