@@ -696,3 +696,7 @@ Reason: Rebuild the shared inventory UI migration against current Voxolve main a
 Voxolve source commit: 34a0491a02efe9c96a91fae19d925453f56783a4
 Triggered at: 2026-12-31T19:40:00+09:00
 Reason: Add texture-derived, alpha-weighted linear-light face colors with four vertical bands and blend nearby voxel face colors into vertex AO; build production Web and native targets without tests.
+
+Voxolve source commit: aab58f13b36b3dfac8a6e1283fec5cab7f1ec386
+Triggered at: 2026-12-31T19:50:00+09:00
+Reason: Correct face-color band validity for small and partially transparent textures; build final texture-aware voxel color bleeding implementation without tests.
