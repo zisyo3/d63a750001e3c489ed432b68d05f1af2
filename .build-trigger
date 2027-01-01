@@ -231,4 +231,4 @@ admin-settings-fullscreen-regression-fix-20270102 source=9f00e03e9b557fbb3f7f09d
 admin-settings-layout-regression-publish-20270102 source=9f00e03e9b557fbb3f7f09d0358ffad976e10842 rml=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
 rmlui-layout-cascade-repair-20270102 source=f2650a1a9bd9f04430fa2416602a72472f9deba8 components=web
 cloud-volume-size-20270102 source=63136c2f8c5f0bed5e66a64073cce507c5a69bc4 components=web
-worker-priority-scheduler-20270102 source=f21ce1e29bb1c96b983874b2d23e32ccc893e8a0 components=all
+worker-priority-scheduler-20270102 source=5a0b39a439ec736c18852e2ea0fad8f4ff5f3fb1 components=all
