@@ -796,8 +796,8 @@ jobs:
   client-arm64:
     name: SDL3 client / C++20 / Linux aarch64
     needs:
-    if: needs.resolve-source.outputs.build_modstudio == 'true'
       - resolve-source
+    if: needs.resolve-source.outputs.build_modstudio == 'true'
     runs-on: ubuntu-24.04-arm
 
     steps:
@@ -883,8 +883,8 @@ jobs:
   client:
     name: SDL3 client / C++20
     needs:
-    if: needs.resolve-source.outputs.build_modstudio == 'true'
       - resolve-source
+    if: needs.resolve-source.outputs.build_modstudio == 'true'
     runs-on: ubuntu-26.04
 
     steps:
