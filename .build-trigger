@@ -55,3 +55,4 @@ voxel-cloud-noise-cache-20270101 source=2a5ced47c5356e36a187c8d87e38d294b828846e
 voxel-occupancy-filament-api-fix-20270101 source=3d15d86eb1143494fa1f09f4f3810202f2f6836f
 filament-scene-addentity-fix-20270101 source=3d15d86eb1143494fa1f09f4f3810202f2f6836f
 settings-panel-hit-layer-fix-20270101 source=030a6770e0b3f13d4401500e6ed651049ee9220d
+cloud-voxel-algorithm-20270101 source=66d916ed1125486f8b2d6dec37522c3e554e8ec5
