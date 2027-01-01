@@ -201,3 +201,5 @@ cloud-occupancy-horizontal-reuse-20270101 source=7e597720022ad209db8b1d5d5ad3418
 components=web
 multiplayer-reconnect-roster-fix-20270101 source=9578a0405b56e8da41b8b1d146dd598d8fcd0ecf
 components=web
+cloud-far-occupancy-staging-20270101 source=b0e9d9f65b8ca119e09cced72ff8e1ba4702ddd8
+components=web
