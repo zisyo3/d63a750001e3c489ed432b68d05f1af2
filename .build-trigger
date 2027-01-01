@@ -249,3 +249,5 @@ components=web
 
 sky-pixel-generation-frame-slicing-20270102 source=eeebbb7b62c6e0d132c7d57573c9b9a15509196c
 components=web
+cloud-size-reduction-20270102 source=d55c1ededf80119de7ce56e85658d63e3f12a661
+components=web
