@@ -176,3 +176,5 @@ cloud-solid-volume-shading-20270101 source=a8709b59ae018c23f198c651a69fae34a504c
 components=web
 cloud-lod-transition-smoothing-20270101 source=a4d2ed62469a1e8089af9b43bd0d2898b2a21fc6
 components=web
+dropped-item-face-winding-20270101 source=a961f599ad9fa7e2d05a2b26d2f9145de8695b28
+components=web
