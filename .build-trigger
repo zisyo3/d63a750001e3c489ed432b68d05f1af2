@@ -149,3 +149,4 @@ readonly-attribute-format-20270101 source=b8e1a626dd079bb601a47c3e25cda6952bc773
 scroll-preservation-20270101 source=fc2a6f7f97aecd265148a4e07dd9ef38f7e12fb4
 cloud-cover-saturation-bilinear-fade-20270101 source=88fbd329946be1b83ff1b4a058ab96fbce30ba7a
 diagnostic-log-id-fix-20270101 source=a3e589d34812f06274e9659135733cec0373adac
+cloud-cover-saturation-bilinear-fade-followup-20270101 source=b78a6e30b3eefb5e095b2dc8cb09df626c951938
