@@ -363,9 +363,8 @@ jobs:
             echo "ccache was not available"
           fi
 
-      # Eruda is bundled locally but loaded only when explicitly enabled with
-      # ?eruda=true or localStorage["active-eruda"] = "true".
-      - name: Integrate optional Eruda mobile debugger
+      # Eruda is bundled locally and forced visible to diagnose WebAssembly loading.
+      - name: Integrate always-on Eruda diagnostics
         shell: bash
         run: |
           set -euo pipefail
