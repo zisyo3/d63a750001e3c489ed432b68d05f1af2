@@ -11,3 +11,5 @@ Account cleanup alarm and indexed expiry maintenance. Voxolve source: 5b019c53e4
 Account cleanup alarm error handling. Voxolve source: 9874f99455cb3151e9709db2322eb3a2d24d05d6
 
 Bearer scheme parsing normalization. Voxolve source: 6ae73d8b475ef50e39dca243c7dbfe8ebcd8993a
+
+Clear one-time API token from account UI after sign-out. Website source: ffc123e42c935d30e943847f28ed169e3322daea
