@@ -41,3 +41,6 @@ components=game,website
 
 canonical-game-worker-gateway-verify2-20270101 source=2a1f6c25f5fa6c3ac900862f761ed477e5270640
 components=game,website
+
+Public multiplayer URL: /play. Website and network endpoint source: 5656e302a6df7d8b28268e53b5b1f88eb4141bb0 / 39f554342b901a3387fd22ecad539e10841496ee
+components=network,website
