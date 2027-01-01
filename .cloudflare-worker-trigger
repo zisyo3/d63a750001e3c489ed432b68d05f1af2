@@ -38,3 +38,6 @@ components=game,website
 
 canonical-game-worker-gateway-verify-20270101 source=3c5f2262266685f46155ba6e3098daef74fc37f7
 components=game,website
+
+canonical-game-worker-gateway-verify2-20270101 source=2a1f6c25f5fa6c3ac900862f761ed477e5270640
+components=game,website
