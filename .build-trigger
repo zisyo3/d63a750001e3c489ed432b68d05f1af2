@@ -191,3 +191,6 @@ web-direct-server-url-20270101 source=616f010fd423dbe514ac1818dc5ded2068ba53b5
 components=web
 web-build-scope-optimization-fix-20270101 source=97441de67759c27e96b43ea24c572a6861e69002
 components=web
+
+web-direct-server-url-rebuild-20270101 source=616f010fd423dbe514ac1818dc5ded2068ba53b5
+components=web
