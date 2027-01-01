@@ -170,3 +170,5 @@ admin-mode-input-item-actions-layout-20270101 source=c07819fc9e01d7ce7cc562f8955
 stellar-color-contrast-20270101 source=fa4d661c22c371f0680d7fdcf1e6f71a44f484aa
 viewport-wide-ui-layout-20270101 source=8ca0061304b7289e23b290342074201b97d42ba3
 components=all
+cloud-shading-opacity-fade-20270101 source=14cf0ee06e3fd231d75931c545585a6e5c23d14b xmake=70aec4e1af697b68a280a03a0c83c8e8ba1991cc
+components=web
