@@ -120,3 +120,5 @@ star-visibility-20270101 source=cedf19e5d779ec07de0a3b608abbd83853f525f8
 cloud-volume-twilight-20270101 source=1191ed4e5d1c763d8a7fa9f163484cd1b04c57c4
 
 star-size-visibility-20270101 source=af7f07a9e6211d2928c3e19d43ac2fdbda006272
+
+fix-cloud-occupancy-row-width-20270101 source=c588877505d1d4d24641593f4d8eb0259cfa4202
