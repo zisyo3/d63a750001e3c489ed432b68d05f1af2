@@ -3,3 +3,5 @@ Deploy Cloudflare Workers with an independent network Durable Object. Retry 2.
 Retry 3: preserve legacy Durable Object export.
 
 Retry 4: keep GlobalNetworkRegistry as the deployed Durable Object binding class.
+
+Retry 5: verify current private service-binding deployment after removing the obsolete bridge entrypoint.
