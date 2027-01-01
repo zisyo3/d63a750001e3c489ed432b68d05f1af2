@@ -220,3 +220,6 @@ components=web
 
 cloud-shape-resolution-restore-20270101 source=614b434b97c1ac11b0bcc44bdd06de3e8e5b5b38
 components=web
+
+cloud-vertical-shape-six-layers-20270101 source=208b3ba7fc652829baf9d2bb2eac69511f7b8d14
+components=web
