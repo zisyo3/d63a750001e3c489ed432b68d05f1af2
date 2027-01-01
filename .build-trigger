@@ -223,3 +223,5 @@ components=web
 
 cloud-vertical-shape-six-layers-20270101 source=208b3ba7fc652829baf9d2bb2eac69511f7b8d14
 components=web
+
+web-hud-normal-zoom-layout-20270101 source=2c3e5752ca8621fade1993f26e9424143abc25ec components=web
