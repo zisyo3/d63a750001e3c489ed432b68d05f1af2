@@ -104,3 +104,4 @@ player-debug-profile-scope-fix-20270101 source=671d62323873976b70333c70a54aa0d7a
 mod-studio-renderer-include-path-20270101 source=c270bfe34886fbf9164593688ac3299bb824f971
 mod-studio-and-workflow-rebuild-20270101 source=c270bfe34886fbf9164593688ac3299bb824f971
 Publish Web client independently from Mod Studio failure: 5d9d8617633025775ff0ad30c0cbf206fee7a703
+bot-api-controller-runtime-20270101 source=e3a485d879fc95d0c332540472745e72be899e0a
