@@ -38,30 +38,68 @@ jobs:
           path: voxolve-web
           fetch-depth: 1
 
+      - name: Resolve Worker deployment scope
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          components="$(sed -n 's/^components=//p' .cloudflare-worker-trigger | tail -n 1)"
+          if [[ -z "$components" ]]; then
+            components="account,game,network,website"
+          fi
+          IFS=',' read -ra selected <<< "$components"
+          for component in "${selected[@]}"; do
+            case "$component" in
+              account|game|network|website) ;;
+              *) echo "::error::Unknown Worker component: $component"; exit 1 ;;
+            esac
+          done
+          for component in account game network website; do
+            if [[ ",$components," == *",$component,"* ]]; then
+              echo "$component=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$component=false" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install Worker dependencies
+        env:
+          BUILD_ACCOUNT: ${{ steps.scope.outputs.account }}
+          BUILD_GAME: ${{ steps.scope.outputs.game }}
+          BUILD_NETWORK: ${{ steps.scope.outputs.network }}
+          BUILD_WEBSITE: ${{ steps.scope.outputs.website }}
         run: |
-          npm install --prefix voxolve/deploy/cloudflare-free-game
-          npm install --prefix voxolve/cloudflare-adapter
-          npm install --prefix voxolve-web
+          if [[ "$BUILD_ACCOUNT" == "true" ]]; then npm install --prefix voxolve/cloudflare-adapter; fi
+          if [[ "$BUILD_GAME" == "true" ]]; then npm install --prefix voxolve/deploy/cloudflare-free-game; fi
+          if [[ "$BUILD_NETWORK" == "true" || "$BUILD_WEBSITE" == "true" ]]; then npm install --prefix voxolve-web; fi
 
       - name: Build account Worker bundle
+        if: steps.scope.outputs.account == 'true'
         working-directory: voxolve
         run: npx --yes wrangler@4 deploy --dry-run --outdir dist/account --config wrangler.account.toml
 
       - name: Build multiplayer Worker bundle
+        if: steps.scope.outputs.game == 'true'
         working-directory: voxolve
         run: npx --yes wrangler@4 deploy --dry-run --outdir dist/game --config wrangler.free.toml
 
+      - name: Build network Worker bundle
+        if: steps.scope.outputs.network == 'true'
+        working-directory: voxolve-web
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist/network --config network/wrangler.toml
+
       - name: Type-check official website Worker
+        if: steps.scope.outputs.website == 'true'
         working-directory: voxolve-web
         run: npm run typecheck
 
       - name: Build official website Worker bundle
+        if: steps.scope.outputs.website == 'true'
         working-directory: voxolve-web
         run: npx --yes wrangler@4 deploy --dry-run --outdir dist/website --config wrangler.toml
 
@@ -75,9 +113,13 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      - name: Deploy account, game, network, and website Workers
+      - name: Deploy selected Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DEPLOY_ACCOUNT: ${{ steps.scope.outputs.account }}
+          DEPLOY_GAME: ${{ steps.scope.outputs.game }}
+          DEPLOY_NETWORK: ${{ steps.scope.outputs.network }}
+          DEPLOY_WEBSITE: ${{ steps.scope.outputs.website }}
         shell: bash
         run: |
           set -euo pipefail
@@ -85,7 +127,15 @@ jobs:
             echo "::notice::CLOUDFLARE_API_TOKEN is not configured; deployment was skipped after successful builds."
             exit 0
           fi
-          (cd voxolve && npx --yes wrangler@4 deploy --config wrangler.account.toml)
-          (cd voxolve && npx --yes wrangler@4 deploy --config wrangler.free.toml)
-          (cd voxolve-web && npx --yes wrangler@4 deploy --config network/wrangler.toml)
-          (cd voxolve-web && npx --yes wrangler@4 deploy --config wrangler.toml)
+          if [[ "$DEPLOY_ACCOUNT" == "true" ]]; then
+            (cd voxolve && npx --yes wrangler@4 deploy --config wrangler.account.toml)
+          fi
+          if [[ "$DEPLOY_GAME" == "true" ]]; then
+            (cd voxolve && npx --yes wrangler@4 deploy --config wrangler.free.toml)
+          fi
+          if [[ "$DEPLOY_NETWORK" == "true" ]]; then
+            (cd voxolve-web && npx --yes wrangler@4 deploy --config network/wrangler.toml)
+          fi
+          if [[ "$DEPLOY_WEBSITE" == "true" ]]; then
+            (cd voxolve-web && npx --yes wrangler@4 deploy --config wrangler.toml)
+          fi
