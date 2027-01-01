@@ -228,3 +228,4 @@ web-hud-normal-zoom-layout-20270101 source=2c3e5752ca8621fade1993f26e9424143abc2
 admin-settings-viewport-layout-20270102 source=14e5d2d7e93e2b7b083d2a46889f404fd31ceea3 rml=960e801c77e6117e8b40b4f598e60dadff96a41a components=web
 admin-settings-layout-regression-fix-20270102 source=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
 admin-settings-fullscreen-regression-fix-20270102 source=9f00e03e9b557fbb3f7f09d0358ffad976e10842 rml=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
+admin-settings-layout-regression-publish-20270102 source=9f00e03e9b557fbb3f7f09d0358ffad976e10842 rml=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
