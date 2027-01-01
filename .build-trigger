@@ -112,3 +112,5 @@ transparent-block-lighting-and-stable-stars-20270101 source=dd9c9f651dd5c50dfffa
 cloud-voxel-shape-20270101 source=51c1fe006797483a9bf009e332f7a3e778c922b0
 bot-api-account-token-20270101 source=cfcc081a590f40b9e9094dd44e2a6f4854695e87
 bot-api-auth-lifecycle-20270101 source=e59203ef89e149cc252ced54ab118dbc299d5d13
+
+cloud-visibility-neighborhood-20270101 source=bb4a027ddb1fbd8756bef1251b181f16e33c1d8d
