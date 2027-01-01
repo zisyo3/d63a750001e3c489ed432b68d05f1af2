@@ -704,32 +704,29 @@ jobs:
             git reset --hard origin/main
             demo_base_sha="$(git rev-parse origin/main)"
 
-            current_main_sha="$(curl -fsSL \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $DEMO_TOKEN" \
-              https://api.github.com/repos/zisyo3/voxolve/commits/main | \
-              python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')"
-            compare_status="$(curl -fsSL \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $DEMO_TOKEN" \
-              "https://api.github.com/repos/zisyo3/voxolve/compare/$source_sha...$current_main_sha" | \
-              python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')"
-            case "$compare_status" in
-              ahead)
-                echo "Skipping stale deployment $source_sha; Voxolve main is now $current_main_sha."
-                exit 0
-                ;;
-              identical|behind)
-                ;;
-              diverged)
-                echo "Skipping deployment from a source commit that diverged from Voxolve main."
-                exit 0
-                ;;
-              *)
-                echo "::error::Unexpected Voxolve compare status: $compare_status"
-                exit 1
-                ;;
-            esac
+            published_source_sha="$(cat .voxolve-source-commit 2>/dev/null || true)"
+            if [[ "$published_source_sha" =~ ^[0-9a-f]{40}$ ]]; then
+              compare_status="$(curl -fsSL \
+                -H "Accept: application/vnd.github+json" \
+                -H "Authorization: Bearer $DEMO_TOKEN" \
+                "https://api.github.com/repos/zisyo3/voxolve/compare/$source_sha...$published_source_sha" | \
+                python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')"
+              case "$compare_status" in
+                ahead|identical)
+                  echo "Skipping stale deployment $source_sha; demo already contains newer source $published_source_sha."
+                  exit 0
+                  ;;
+                behind|diverged)
+                  echo "Demo source $published_source_sha is not newer than $source_sha; publishing."
+                  ;;
+                *)
+                  echo "::error::Unexpected source comparison status: $compare_status"
+                  exit 1
+                  ;;
+              esac
+            else
+              echo "Demo has no valid published source marker; publishing $source_sha."
+            fi
 
             rsync -a --exclude='.git/' "$GITHUB_WORKSPACE/dist/web/" "$workdir/repo/"
             printf '%s\n' "$source_sha" > .voxolve-source-commit
