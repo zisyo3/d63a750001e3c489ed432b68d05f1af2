@@ -18,8 +18,9 @@ permissions:
 
 concurrency:
   group: web-core-latest
-  # Keep active validation jobs running; newer pushes must not cancel them.
-  cancel-in-progress: false
+  # Every run resolves the latest Voxolve main commit, so older queued/running
+  # builds become redundant as soon as a newer trigger arrives.
+  cancel-in-progress: true
 
 
 jobs:
@@ -455,6 +456,16 @@ jobs:
           test -s "$destination/mod_studio.js"
           test -s "$destination/mod_studio.wasm"
           test -s "$destination/mod_studio.data"
+
+      - name: Report compiler cache statistics
+        if: always()
+        shell: bash
+        run: |
+          if command -v ccache >/dev/null 2>&1; then
+            ccache --show-stats
+          else
+            echo "ccache was not available"
+          fi
 
       # Eruda is bundled locally but loaded only when explicitly enabled with
       # ?eruda=true or localStorage["active-eruda"] = "true".
