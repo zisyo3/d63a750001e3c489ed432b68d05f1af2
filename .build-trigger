@@ -225,3 +225,4 @@ cloud-vertical-shape-six-layers-20270101 source=208b3ba7fc652829baf9d2bb2eac6951
 components=web
 
 web-hud-normal-zoom-layout-20270101 source=2c3e5752ca8621fade1993f26e9424143abc25ec components=web
+admin-settings-viewport-layout-20270102 source=14e5d2d7e93e2b7b083d2a46889f404fd31ceea3 rml=960e801c77e6117e8b40b4f598e60dadff96a41a components=web
