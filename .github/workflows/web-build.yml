@@ -2,10 +2,9 @@ name: Voxolve Build
 run-name: "Voxolve WebAssembly build (latest Voxolve main, debug: ${{ inputs.debug_on || false }})"
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .build-trigger
+  # Builds are started explicitly after an implementation batch is complete.
+  # Do not build on every .build-trigger commit: the source resolver always
+  # checks out the latest Voxolve main, making intermediate runs redundant.
   workflow_dispatch:
     inputs:
       debug_on:
