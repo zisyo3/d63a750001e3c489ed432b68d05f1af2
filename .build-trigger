@@ -206,3 +206,6 @@ components=web
 
 cloud-voxel-grid-4x-coarser-20270101 source=8e2aa483544a855074cb250c4ba209f101411ba9
 components=web
+
+world-initial-save-overlay-20270101 source=ea25b2f3cacf84e61875ff86488f9317d3b7095a
+components=all
