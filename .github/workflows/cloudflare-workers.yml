@@ -51,8 +51,11 @@ jobs:
           test -n "$DEPENDENCY_TOKEN"
           auth="$(printf 'x-access-token:%s' "$DEPENDENCY_TOKEN" | base64 -w0)"
           for repository in zisyo3/voxolve-server zisyo3/voxolve-cloudflare; do
-            git -c http.extraheader="AUTHORIZATION: basic $auth" \
-              ls-remote --exit-code "https://github.com/$repository.git" HEAD >/dev/null
+            if ! git -c http.extraheader="AUTHORIZATION: basic $auth" \
+                ls-remote --exit-code "https://github.com/$repository.git" HEAD >/dev/null; then
+              echo "::error::The dependency token cannot read $repository. Grant Contents: Read access to both private repositories to VOXOLVE_DEPENDENCY_READ_TOKEN (or VOXOLVE_REPO_TOKEN)."
+              exit 1
+            fi
           done
 
       - name: Check out account domain
