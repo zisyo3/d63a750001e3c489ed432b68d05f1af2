@@ -229,3 +229,4 @@ admin-settings-viewport-layout-20270102 source=14e5d2d7e93e2b7b083d2a46889f404fd
 admin-settings-layout-regression-fix-20270102 source=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
 admin-settings-fullscreen-regression-fix-20270102 source=9f00e03e9b557fbb3f7f09d0358ffad976e10842 rml=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
 admin-settings-layout-regression-publish-20270102 source=9f00e03e9b557fbb3f7f09d0358ffad976e10842 rml=38e16a2b0a1d8e506b11e024d57ddf3a052ba814 components=web
+rmlui-layout-cascade-repair-20270102 source=f2650a1a9bd9f04430fa2416602a72472f9deba8 components=web
