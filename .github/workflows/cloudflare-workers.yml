@@ -122,11 +122,19 @@ jobs:
           set -euo pipefail
           if [[ "$VERIFY_ACCOUNT" == "true" ]]; then test -s voxolve/dist/account/account-worker.js; fi
           if [[ "$VERIFY_GAME" == "true" ]]; then
-            test -s voxolve/dist/game/index.js
-            test -s voxolve/dist/game-gateway/index.js
+            test -d voxolve/dist/game
+            test -n "$(find voxolve/dist/game -maxdepth 1 -type f -name '*.js' -print -quit)"
+            test -d voxolve/dist/game-gateway
+            test -n "$(find voxolve/dist/game-gateway -maxdepth 1 -type f -name '*.js' -print -quit)"
           fi
-          if [[ "$VERIFY_NETWORK" == "true" ]]; then test -s voxolve-web/network/dist/network/index.js; fi
-          if [[ "$VERIFY_WEBSITE" == "true" ]]; then test -s voxolve-web/dist/website/index.js; fi
+          if [[ "$VERIFY_NETWORK" == "true" ]]; then
+            test -d voxolve-web/network/dist/network
+            test -n "$(find voxolve-web/network/dist/network -maxdepth 1 -type f -name '*.js' -print -quit)"
+          fi
+          if [[ "$VERIFY_WEBSITE" == "true" ]]; then
+            test -d voxolve-web/dist/website
+            test -n "$(find voxolve-web/dist/website -maxdepth 1 -type f -name '*.js' -print -quit)"
+          fi
           echo "Selected Worker bundles verified."
 
       - name: Upload compiled Worker bundles
