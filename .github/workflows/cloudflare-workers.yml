@@ -16,27 +16,11 @@ concurrency:
 
 jobs:
   worker-build:
-    name: Account and multiplayer Worker bundles
+    name: Selected Cloudflare Worker bundles
     runs-on: ubuntu-24.04
     steps:
       - name: Check out Voxolve build driver
         uses: actions/checkout@v7.0.1
-
-      - name: Check out latest Voxolve source
-        uses: actions/checkout@v7.0.1
-        with:
-          repository: zisyo3/voxolve
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-          path: voxolve
-          fetch-depth: 1
-
-      - name: Check out Voxolve website
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve-web
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-          path: voxolve-web
-          fetch-depth: 1
 
       - name: Resolve Worker deployment scope
         id: scope
@@ -61,6 +45,24 @@ jobs:
               echo "$component=false" >> "$GITHUB_OUTPUT"
             fi
           done
+
+      - name: Check out latest Voxolve source
+        if: steps.scope.outputs.account == 'true' || steps.scope.outputs.game == 'true'
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: zisyo3/voxolve
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          path: voxolve
+          fetch-depth: 1
+
+      - name: Check out Voxolve website
+        if: steps.scope.outputs.network == 'true' || steps.scope.outputs.website == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve-web
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          path: voxolve-web
+          fetch-depth: 1
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
