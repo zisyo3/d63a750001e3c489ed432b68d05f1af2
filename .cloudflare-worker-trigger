@@ -56,3 +56,6 @@ components=account
 
 Account password hashing uses Web Crypto PBKDF2 instead of runtime WebAssembly compilation. Voxolve source: 544c7c19c9d8357c9709bde501d9ba9cd42f0a43 / 526790f17bf3c51e6c80ebc57ff5c53dd0265f35
 components=account
+
+Adjust PBKDF2 to Cloudflare Workers 100000-iteration Web Crypto limit. Voxolve source: b641a3d50d447fbf96390b4ba2ce0c373086a459
+components=account
