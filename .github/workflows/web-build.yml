@@ -29,6 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       source_ref: ${{ steps.resolve.outputs.source_ref }}
+      build_modstudio: ${{ steps.resolve.outputs.build_modstudio }}
     steps:
       - name: Check out build trigger
         uses: actions/checkout@v7.0.1
@@ -53,6 +54,22 @@ jobs:
           fi
           echo "Resolved latest Voxolve default-branch commit: $source_ref"
           echo "source_ref=$source_ref" >> "$GITHUB_OUTPUT"
+
+          components="$(sed -n 's/^components=//p' .build-trigger | tail -n1 | tr -d '[:space:]')"
+          case "$components" in
+            ""|all)
+              build_modstudio=true
+              ;;
+            web)
+              build_modstudio=false
+              ;;
+            *)
+              echo "::error::Unsupported web-build components '$components'. Use components=web or components=all."
+              exit 1
+              ;;
+          esac
+          echo "Mod Studio WebAssembly build: $build_modstudio"
+          echo "build_modstudio=$build_modstudio" >> "$GITHUB_OUTPUT"
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
@@ -313,6 +330,7 @@ jobs:
 
       - name: Build Mod Studio WebAssembly editor
         id: mod_studio
+        if: needs.resolve-source.outputs.build_modstudio == 'true'
         continue-on-error: true
         shell: bash
         run: |
@@ -945,75 +963,4 @@ jobs:
 
       - name: Build Voxolve client
         run: xmake -y voxolve_client
-  cloudflare-worker:
-    name: Cloudflare Worker / TypeScript build
-    needs: resolve-source
-    runs-on: ubuntu-24.04
-
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ needs.resolve-source.outputs.source_ref }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-
-      - name: Resolve pinned account dependencies
-        id: account-dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          ACCOUNT_SERVER_REF="$(sed -n 's/^account_server=//p' deploy/cloudflare-free-game/repositories.lock)"
-          CLOUDFLARE_ADAPTER_REF="$(sed -n 's/^cloudflare_adapter=//p' deploy/cloudflare-free-game/repositories.lock)"
-          [[ "$ACCOUNT_SERVER_REF" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$CLOUDFLARE_ADAPTER_REF" =~ ^[0-9a-f]{40}$ ]]
-          echo "account_server_ref=$ACCOUNT_SERVER_REF" >> "$GITHUB_OUTPUT"
-          echo "cloudflare_adapter_ref=$CLOUDFLARE_ADAPTER_REF" >> "$GITHUB_OUTPUT"
-
-      - name: Verify private account dependencies are readable
-        shell: bash
-        env:
-          DEPENDENCY_TOKEN: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
-        run: |
-          set -euo pipefail
-          test -n "$DEPENDENCY_TOKEN"
-          auth="$(printf 'x-access-token:%s' "$DEPENDENCY_TOKEN" | base64 -w0)"
-          for repository in zisyo3/voxolve-server zisyo3/voxolve-cloudflare; do
-            if ! git -c http.extraheader="AUTHORIZATION: basic $auth" \
-                ls-remote --exit-code "https://github.com/$repository.git" HEAD >/dev/null; then
-              echo "::error::Cannot read private dependency $repository. Configure VOXOLVE_DEPENDENCY_READ_TOKEN with Contents: Read access to both private repositories."
-              exit 1
-            fi
-          done
-
-      - name: Check out account domain
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve-server
-          ref: ${{ steps.account-dependencies.outputs.account_server_ref }}
-          token: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
-          path: account-server
-
-      - name: Check out Cloudflare adapters
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve-cloudflare
-          ref: ${{ steps.account-dependencies.outputs.cloudflare_adapter_ref }}
-          token: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
-          path: cloudflare-adapter
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install Cloudflare Worker dependencies
-        run: |
-          npm install --prefix deploy/cloudflare-free-game
-          npm install --prefix cloudflare-adapter
-
-      - name: Build dedicated account Worker bundle
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.account.toml
-
-      - name: Build multiplayer Worker bundle
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
+  # Cloudflare Workers are built and deployed by cloudflare-workers.yml.
