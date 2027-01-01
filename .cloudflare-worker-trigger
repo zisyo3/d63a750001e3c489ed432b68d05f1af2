@@ -9,3 +9,5 @@ Retry 5: verify current private service-binding deployment after removing the ob
 Account cleanup alarm and indexed expiry maintenance. Voxolve source: 5b019c53e4e8358efa931b8d87101f52863c307b
 
 Account cleanup alarm error handling. Voxolve source: 9874f99455cb3151e9709db2322eb3a2d24d05d6
+
+Bearer scheme parsing normalization. Voxolve source: 6ae73d8b475ef50e39dca243c7dbfe8ebcd8993a
