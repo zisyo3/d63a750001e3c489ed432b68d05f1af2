@@ -18,9 +18,9 @@ permissions:
 
 concurrency:
   group: web-core-latest
-  # Every run resolves the latest Voxolve main commit, so older queued/running
-  # builds become redundant as soon as a newer trigger arrives.
-  cancel-in-progress: true
+  # Keep the active build alive. A newer trigger may replace a pending run,
+  # but it must never cancel a build that has already started.
+  cancel-in-progress: false
 
 
 jobs:
