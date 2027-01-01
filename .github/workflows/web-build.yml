@@ -767,55 +767,6 @@ jobs:
 
 
 
-  linux-headless:
-    name: Linux x86_64 headless build
-    needs: resolve-source
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check out Voxolve source
-        uses: actions/checkout@v4
-        with:
-          repository: zisyo3/voxolve
-          ref: ${{ needs.resolve-source.outputs.source_ref }}
-          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes build-essential pkg-config libpng-dev
-      - name: Restore linux-headless Xmake build cache
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            build/.build_cache
-            build/.objs
-            build/.deps
-            build/wasm
-          key: linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
-          save-always: true
-          restore-keys: |
-            linux-headless-build-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Restore linux-headless Xmake dependency packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: |
-            ~/.xmake/packages
-            ~/.xmake/cache/packages
-          key: linux-headless-packages-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**') }}
-          restore-keys: |
-            linux-headless-packages-${{ runner.os }}-${{ runner.arch }}-xmake-
-      - name: Set up Xmake
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: "2.9.8"
-          package-cache: false
-          project-path: .
-      - name: Configure headless build
-        shell: bash
-        run: xmake f -y -m debug --with_client=n --policies=build.ccache:y
-      - name: Build headless server
-        shell: bash
-        run: xmake -y voxolve_server
-
   client-arm64:
     name: SDL3 client / C++20 / Linux aarch64
     needs:
@@ -907,7 +858,6 @@ jobs:
     name: SDL3 client / C++20
     needs:
       - resolve-source
-      - linux-headless
     runs-on: ubuntu-26.04
 
     steps:
