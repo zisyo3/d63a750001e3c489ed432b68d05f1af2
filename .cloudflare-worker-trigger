@@ -62,3 +62,6 @@ components=account
 
 Deploy Controller OAuth account Worker. Voxolve source: 76ae7dc6bfe9c248f26f8c22e357a6c526ae7885
 components=account
+
+Fix OAuth authorization SQL row lookup. Voxolve source: 9829a7e518010063bd9fc1253116aee9a209c1c5
+components=account
