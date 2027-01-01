@@ -179,3 +179,4 @@ components=web
 dropped-item-face-winding-20270101 source=a961f599ad9fa7e2d05a2b26d2f9145de8695b28
 components=web
 cloud-two-sided-material-20270101 source=81dcfbba2e112b532c0f13a199d8488affd047a1
+admin-ui-lua-input-20270101 source=76e90a5430cdf6f1afcd18a8ed5d108946d76571 components=web
