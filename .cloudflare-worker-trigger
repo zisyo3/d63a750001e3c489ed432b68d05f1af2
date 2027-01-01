@@ -16,3 +16,5 @@ Clear one-time API token from account UI after sign-out. Website source: ffc123e
 
 Account login timing and password input bounds. Voxolve source: 36fb7d14ce303389228a5d13122203527b5f754c
 components=website
+components=website
+Remove retired direct NETWORK_REGISTRY fallback. Website source: cbcdf1a65146f1bdf93c554920314ccc150688e6
