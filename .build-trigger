@@ -86,3 +86,5 @@ rmlui-settings-row-horizontal-20270101 source=c3be2bed7d39daa0fcae22445f291f1b43
 
 inventory-hud-button-removal-20270101 source=0d19fa62e6a2923143f04d4b4b1f97fc077f4ba9
 rmlui-hud-table-and-shadow-fix-20270101 source=36c89402552fb478f78822682511a876044940da
+
+gameplay-settings-button-input-fallback-20270101 source=a5e8d10017f473503507d51061200ced4e228ccd
