@@ -159,3 +159,5 @@ responsive-hud-mod-studio-layout-20270101 source=03c1983fa2705625184ba0273f7f9d4
 native-ui-scroll-20270101 source=8f681a9e95449d8f337421417a222253f477deab
 scroll-update-single-transaction-20270101 source=7029037727a21b71f4e51948913d785871924631
 bounded-log-height-20270101 source=2e824fd9511dc9f47298236e7cc22741d462884e
+
+Coalesce look rotation into 20 Hz movement packets. Voxolve source: 6d27edd1c4f5f9fb75c6f1851a3b2d7c4fb5c8eb
