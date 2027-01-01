@@ -61,7 +61,7 @@ jobs:
           repository: zisyo3/voxolve-server
           ref: ${{ steps.account-dependencies.outputs.account_server_ref }}
           token: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
-          path: account-server
+          path: voxolve/account-server
 
       - name: Check out Cloudflare adapters
         uses: actions/checkout@v4
@@ -69,7 +69,7 @@ jobs:
           repository: zisyo3/voxolve-cloudflare
           ref: ${{ steps.account-dependencies.outputs.cloudflare_adapter_ref }}
           token: ${{ secrets.VOXOLVE_DEPENDENCY_READ_TOKEN || secrets.VOXOLVE_REPO_TOKEN || github.token }}
-          path: cloudflare-adapter
+          path: voxolve/cloudflare-adapter
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -79,7 +79,7 @@ jobs:
       - name: Install Worker dependencies
         run: |
           npm install --prefix voxolve/deploy/cloudflare-free-game
-          npm install --prefix cloudflare-adapter
+          npm install --prefix voxolve/cloudflare-adapter
 
       - name: Build account Worker bundle
         working-directory: voxolve
