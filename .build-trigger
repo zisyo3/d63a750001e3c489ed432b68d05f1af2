@@ -166,3 +166,4 @@ cloud-visibility-recovery-20270101 source=1410a41fb3288f9e67998205d5b0a18c553096
 components=web
 Verify web-only build scope; skip unrelated Mod Studio and duplicate Cloudflare build.
 stellar-size-contrast-20270101 source=05401d37e79443d3372143639cbd5310969abeb3
+admin-mode-input-item-actions-layout-20270101 source=c07819fc9e01d7ce7cc562f895510272d9e45346
