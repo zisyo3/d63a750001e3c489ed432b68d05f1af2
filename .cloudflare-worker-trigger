@@ -50,3 +50,6 @@ components=network,website
 
 Official homepage account registration entry. Website source: ad3bc22364411b724e0140f55bbceb2d10abcafc / 2603f9bcda898fde14b2a267bf0a3d9becbad56b
 components=website
+
+Account registration internal error diagnostics. Voxolve source: d043523d177eaf5f90854223f58e56a822cc6dff
+components=account
