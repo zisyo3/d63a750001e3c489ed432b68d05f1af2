@@ -100,3 +100,4 @@ benchmark-timing-breakdown-20270101-verify source=75bb89ac8c23caac18091272a72494
 eye-adaptation-20270101 source=a4bf7bddf17d1cfd12ef7add756cacf71c7ca2c1
 eye-adaptation-20270101-final source=0dd0cf0d2aee6c00416a9c40500cebb27f31bfae
 application-update-hotbar-build-fix-20270101 source=bc20a09502befbe3cfeb17da6c92ed8df64fb4a2
+player-debug-profile-scope-fix-20270101 source=671d62323873976b70333c70a54aa0d7af95bb75
