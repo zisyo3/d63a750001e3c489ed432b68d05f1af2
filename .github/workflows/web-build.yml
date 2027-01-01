@@ -1222,5 +1222,8 @@ jobs:
           npm install --prefix deploy/cloudflare-free-game
           npm install --prefix cloudflare-adapter
 
-      - name: Build Cloudflare Worker bundle
+      - name: Build dedicated account Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.account.toml
+
+      - name: Build multiplayer Worker bundle
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
