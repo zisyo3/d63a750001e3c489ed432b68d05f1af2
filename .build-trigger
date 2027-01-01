@@ -161,3 +161,4 @@ scroll-update-single-transaction-20270101 source=7029037727a21b71f4e51948913d785
 bounded-log-height-20270101 source=2e824fd9511dc9f47298236e7cc22741d462884e
 
 Coalesce look rotation into 20 Hz movement packets. Voxolve source: 6d27edd1c4f5f9fb75c6f1851a3b2d7c4fb5c8eb
+platform-parity-20270101 source=6d27edd1c4f5f9fb75c6f1851a3b2d7c4fb5c8eb
