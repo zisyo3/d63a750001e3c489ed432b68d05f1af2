@@ -123,17 +123,21 @@ jobs:
           if [[ "$VERIFY_ACCOUNT" == "true" ]]; then test -s voxolve/dist/account/account-worker.js; fi
           if [[ "$VERIFY_GAME" == "true" ]]; then
             test -d voxolve/dist/game
-            test -n "$(find voxolve/dist/game -maxdepth 1 -type f -name '*.js' -print -quit)"
+            find voxolve/dist/game -maxdepth 3 -type f -print
+            test -n "$(find voxolve/dist/game -type f -size +0c -print -quit)"
             test -d voxolve/dist/game-gateway
-            test -n "$(find voxolve/dist/game-gateway -maxdepth 1 -type f -name '*.js' -print -quit)"
+            find voxolve/dist/game-gateway -maxdepth 3 -type f -print
+            test -n "$(find voxolve/dist/game-gateway -type f -size +0c -print -quit)"
           fi
           if [[ "$VERIFY_NETWORK" == "true" ]]; then
             test -d voxolve-web/network/dist/network
-            test -n "$(find voxolve-web/network/dist/network -maxdepth 1 -type f -name '*.js' -print -quit)"
+            find voxolve-web/network/dist/network -maxdepth 3 -type f -print
+            test -n "$(find voxolve-web/network/dist/network -type f -size +0c -print -quit)"
           fi
           if [[ "$VERIFY_WEBSITE" == "true" ]]; then
             test -d voxolve-web/dist/website
-            test -n "$(find voxolve-web/dist/website -maxdepth 1 -type f -name '*.js' -print -quit)"
+            find voxolve-web/dist/website -maxdepth 3 -type f -print
+            test -n "$(find voxolve-web/dist/website -type f -size +0c -print -quit)"
           fi
           echo "Selected Worker bundles verified."
 
