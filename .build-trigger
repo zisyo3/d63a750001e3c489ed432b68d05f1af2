@@ -37,3 +37,4 @@ voxolve-direct-rml-title-conditional-guard-20270101 source=8dc1fa462aeda47e6ca57
 voxel-occupancy-row-mask-20270101 source=b90fbb4761025d50375e6d7c796790575069fd8c
 voxel-cloud-lattice-cache-20270101 source=3545d5ebf5421878bdae0e67fc25a53d06bbc7c7
 star-size-round-mask-20270101 source=b6965f41741756d98865608064ea735d2a66fb3f
+voxel-occupancy-mesh-classification-20270101 source=aeca6fd9aa7b8c8ce659db605e5ba4ebcdd2a447
