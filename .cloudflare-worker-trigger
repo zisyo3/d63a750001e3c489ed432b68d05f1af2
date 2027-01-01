@@ -1,2 +1,3 @@
 Deploy Cloudflare Workers with an independent network Durable Object. Retry 2.
 
+Retry 3: preserve legacy Durable Object export.
