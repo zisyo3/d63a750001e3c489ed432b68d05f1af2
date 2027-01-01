@@ -273,6 +273,16 @@ jobs:
           ref: ${{ needs.resolve-source.outputs.source_ref }}
           token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
 
+      - name: Install ccache
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ccache >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install --yes ccache
+          fi
+          ccache --version
+
       - name: Download Filament WebGL SDK
         uses: actions/download-artifact@v8.0.2
         with:
@@ -330,7 +340,12 @@ jobs:
             build/.objs
             build/.deps
             build/wasm
-          key: web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+            tools/mod-studio/build/.build_cache
+            tools/mod-studio/build/.objs
+            tools/mod-studio/build/.deps
+            tools/mod-studio/build/wasm
+            ~/.cache/ccache
+          key: web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tools/mod-studio/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
           save-always: true
           restore-keys: |
             web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-
