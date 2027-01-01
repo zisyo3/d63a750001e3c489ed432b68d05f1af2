@@ -771,7 +771,6 @@ jobs:
     name: SDL3 client / C++20 / Linux aarch64
     needs:
       - resolve-source
-      - core-arm64
     runs-on: ubuntu-24.04-arm
 
     steps:
