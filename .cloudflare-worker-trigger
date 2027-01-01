@@ -20,3 +20,5 @@ components=website
 Remove retired direct NETWORK_REGISTRY fallback. Website source: cbcdf1a65146f1bdf93c554920314ccc150688e6
 components=website
 Verify scoped checkout optimization.
+components=network
+Bound network registry request parsing and numeric values. Website source: 164a465ed11d2490be317ee9f1086f203aba8ebd
