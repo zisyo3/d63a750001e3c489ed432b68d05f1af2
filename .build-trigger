@@ -214,3 +214,6 @@ cloud-vertical-horizontal-resolution-20270101 source=ffeb5f7c33978e28cb42b8e6e67
 components=web
 cloud-vertical-horizontal-resolution-final-20270101 source=a6ed1dc92152cae6bddbf623c29d3a93c5559aa8
 components=web
+
+account-login-register-hit-targets-20270101 source=67358e587b32cce83efa85f18fd0054b9e1b797b
+components=web
