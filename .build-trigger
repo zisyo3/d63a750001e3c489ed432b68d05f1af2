@@ -46,3 +46,4 @@ build-cache-optimization-20270101
 build-latest-only-20270101
 voxel-hierarchical-occupancy-20270101 source=78470b21d2c2932ce45a15f6ebd4d0abfc4b2874
 voxel-cloud-sky-incremental-20270101 source=316e935b73d7fbc1a8a7cac1162206587e4c199f
+voxel-occupancy-mob-light-final-20270101 source=de7cd21fb78192614dc20a46d91c3cb285bdaa8c
