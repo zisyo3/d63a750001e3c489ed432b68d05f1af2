@@ -103,3 +103,4 @@ application-update-hotbar-build-fix-20270101 source=bc20a09502befbe3cfeb17da6c92
 player-debug-profile-scope-fix-20270101 source=671d62323873976b70333c70a54aa0d7af95bb75
 mod-studio-renderer-include-path-20270101 source=c270bfe34886fbf9164593688ac3299bb824f971
 mod-studio-and-workflow-rebuild-20270101 source=c270bfe34886fbf9164593688ac3299bb824f971
+Publish Web client independently from Mod Studio failure: 5d9d8617633025775ff0ad30c0cbf206fee7a703
