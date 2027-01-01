@@ -234,12 +234,8 @@ jobs:
             build/.objs
             build/.deps
             build/wasm
-            tools/mod-studio/build/.build_cache
-            tools/mod-studio/build/.objs
-            tools/mod-studio/build/.deps
-            tools/mod-studio/build/wasm
             ~/.cache/ccache
-          key: web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'tools/mod-studio/**', 'tests/**', 'scripts/**', '.github/workflows/web-build.yml') }}
+          key: web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-${{ hashFiles('xmake.lua', 'xmake-repo/**', 'local-repo/**', 'src/**', 'scripts/**', '.github/workflows/web-build.yml') }}
           save-always: true
           restore-keys: |
             web-client-build-${{ runner.os }}-${{ runner.arch }}-xmake-
@@ -688,6 +684,7 @@ jobs:
   native-server:
     name: Native authoritative server build
     needs: resolve-source
+    if: needs.resolve-source.outputs.build_modstudio == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -799,6 +796,7 @@ jobs:
   client-arm64:
     name: SDL3 client / C++20 / Linux aarch64
     needs:
+    if: needs.resolve-source.outputs.build_modstudio == 'true'
       - resolve-source
     runs-on: ubuntu-24.04-arm
 
@@ -885,6 +883,7 @@ jobs:
   client:
     name: SDL3 client / C++20
     needs:
+    if: needs.resolve-source.outputs.build_modstudio == 'true'
       - resolve-source
     runs-on: ubuntu-26.04
 
