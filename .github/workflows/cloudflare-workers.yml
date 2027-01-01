@@ -30,6 +30,14 @@ jobs:
           path: voxolve
           fetch-depth: 1
 
+      - name: Check out Voxolve website
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve-web
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          path: voxolve-web
+          fetch-depth: 1
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -39,6 +47,7 @@ jobs:
         run: |
           npm install --prefix voxolve/deploy/cloudflare-free-game
           npm install --prefix voxolve/cloudflare-adapter
+          npm install --prefix voxolve-web
 
       - name: Build account Worker bundle
         working-directory: voxolve
@@ -47,3 +56,11 @@ jobs:
       - name: Build multiplayer Worker bundle
         working-directory: voxolve
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
+
+      - name: Type-check official website Worker
+        working-directory: voxolve-web
+        run: npm run typecheck
+
+      - name: Build official website Worker bundle
+        working-directory: voxolve-web
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.toml
