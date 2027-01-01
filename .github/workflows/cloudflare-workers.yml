@@ -93,7 +93,10 @@ jobs:
       - name: Build network Worker bundle
         if: steps.scope.outputs.network == 'true'
         working-directory: voxolve-web
-        run: npx --yes wrangler@4 deploy --dry-run --outdir dist/network --config network/wrangler.toml
+        run: |
+          npx --yes wrangler@4 deploy --dry-run --outdir dist/network --config network/wrangler.toml
+          echo "Network bundle output files:"
+          find . -path '*/dist/*' -type f -printf '%p %s bytes\n' | sort
 
       - name: Type-check official website Worker
         if: steps.scope.outputs.website == 'true'
