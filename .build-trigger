@@ -168,3 +168,5 @@ Verify web-only build scope; skip unrelated Mod Studio and duplicate Cloudflare 
 stellar-size-contrast-20270101 source=05401d37e79443d3372143639cbd5310969abeb3
 admin-mode-input-item-actions-layout-20270101 source=c07819fc9e01d7ce7cc562f895510272d9e45346
 stellar-color-contrast-20270101 source=fa4d661c22c371f0680d7fdcf1e6f71a44f484aa
+viewport-wide-ui-layout-20270101 source=8ca0061304b7289e23b290342074201b97d42ba3
+components=all
