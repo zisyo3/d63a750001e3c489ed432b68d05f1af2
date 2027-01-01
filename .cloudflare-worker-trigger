@@ -32,3 +32,6 @@ components=network
 Verify selected network bundle and deploy latest endpoint policy.
 components=game
 Deploy game worker with coalesced look input. Voxolve source: 6d27edd1c4f5f9fb75c6f1851a3b2d7c4fb5c8eb
+
+canonical-game-worker-gateway-20270101 source=1385bcf6c78c361fa6cfc7ee71cac14bdb9a8ac1
+components=game,website
