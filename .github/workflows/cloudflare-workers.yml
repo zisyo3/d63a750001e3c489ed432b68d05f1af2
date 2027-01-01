@@ -51,11 +51,11 @@ jobs:
 
       - name: Build account Worker bundle
         working-directory: voxolve
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.account.toml
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist/account --config wrangler.account.toml
 
       - name: Build multiplayer Worker bundle
         working-directory: voxolve
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.free.toml
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist/game --config wrangler.free.toml
 
       - name: Type-check official website Worker
         working-directory: voxolve-web
@@ -63,7 +63,17 @@ jobs:
 
       - name: Build official website Worker bundle
         working-directory: voxolve-web
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.toml
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist/website --config wrangler.toml
+
+      - name: Upload compiled Worker bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: voxolve-worker-bundles
+          path: |
+            voxolve/dist/**
+            voxolve-web/dist/**
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Deploy account, game, network, and website Workers
         env:
