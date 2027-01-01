@@ -199,3 +199,5 @@ cloud-voxel-detail-density-20270101 source=bc9bac9520ad90e9ba5cd02a3626d4373b7bf
 cloud-voxel-coarse-near-priority-20270101 source=a42a7354c586758e838455f1e0534d01834c861c components=web
 cloud-occupancy-horizontal-reuse-20270101 source=7e597720022ad209db8b1d5d5ad3418dab98f531
 components=web
+multiplayer-reconnect-roster-fix-20270101 source=9578a0405b56e8da41b8b1d146dd598d8fcd0ecf
+components=web
