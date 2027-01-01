@@ -174,3 +174,5 @@ cloud-shading-opacity-fade-20270101 source=14cf0ee06e3fd231d75931c545585a6e5c23d
 components=web
 cloud-solid-volume-shading-20270101 source=a8709b59ae018c23f198c651a69fae34a504c3e9
 components=web
+cloud-lod-transition-smoothing-20270101 source=a4d2ed62469a1e8089af9b43bd0d2898b2a21fc6
+components=web
