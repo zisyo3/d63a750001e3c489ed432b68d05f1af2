@@ -53,3 +53,6 @@ components=website
 
 Account registration internal error diagnostics. Voxolve source: d043523d177eaf5f90854223f58e56a822cc6dff
 components=account
+
+Account password hashing uses Web Crypto PBKDF2 instead of runtime WebAssembly compilation. Voxolve source: 544c7c19c9d8357c9709bde501d9ba9cd42f0a43 / 526790f17bf3c51e6c80ebc57ff5c53dd0265f35
+components=account
