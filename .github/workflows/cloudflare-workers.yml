@@ -91,6 +91,11 @@ jobs:
         working-directory: voxolve
         run: npx --yes wrangler@4 deploy --dry-run --outdir dist/game --config wrangler.free.toml
 
+      - name: Build canonical game gateway bundle
+        if: steps.scope.outputs.game == 'true'
+        working-directory: voxolve
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist/game-gateway --config deploy/cloudflare-game-proxy/wrangler.toml
+
       - name: Build network Worker bundle
         if: steps.scope.outputs.network == 'true'
         working-directory: voxolve-web
@@ -116,7 +121,10 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$VERIFY_ACCOUNT" == "true" ]]; then test -s voxolve/dist/account/account-worker.js; fi
-          if [[ "$VERIFY_GAME" == "true" ]]; then test -s voxolve/dist/game/index.js; fi
+          if [[ "$VERIFY_GAME" == "true" ]]; then
+            test -s voxolve/dist/game/index.js
+            test -s voxolve/dist/game-gateway/index.js
+          fi
           if [[ "$VERIFY_NETWORK" == "true" ]]; then test -s voxolve-web/network/dist/network/index.js; fi
           if [[ "$VERIFY_WEBSITE" == "true" ]]; then test -s voxolve-web/dist/website/index.js; fi
           echo "Selected Worker bundles verified."
@@ -151,6 +159,7 @@ jobs:
           fi
           if [[ "$DEPLOY_GAME" == "true" ]]; then
             (cd voxolve && npx --yes wrangler@4 deploy --config wrangler.free.toml)
+            (cd voxolve && npx --yes wrangler@4 deploy --config deploy/cloudflare-game-proxy/wrangler.toml)
           fi
           if [[ "$DEPLOY_NETWORK" == "true" ]]; then
             (cd voxolve-web && npx --yes wrangler@4 deploy --config network/wrangler.toml)
