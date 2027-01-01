@@ -234,3 +234,6 @@ cloud-volume-size-20270102 source=63136c2f8c5f0bed5e66a64073cce507c5a69bc4 compo
 worker-priority-scheduler-20270102 source=5a0b39a439ec736c18852e2ea0fad8f4ff5f3fb1 components=all
 gui-viewport-height-stability-20270102-final source=c561a4d38f6b24715ed5b1104b694b7f3dee927e
 components=all
+
+cloud-depth-night-ultralow-readability-20270102 source=450a3eb8a44997c6682ccf418c4386a7b30a283d
+components=web
