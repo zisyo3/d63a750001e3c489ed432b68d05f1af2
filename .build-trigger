@@ -195,3 +195,5 @@ components=web
 web-direct-server-url-rebuild-20270101 source=616f010fd423dbe514ac1818dc5ded2068ba53b5
 components=web
 cloud-voxel-detail-density-20270101 source=bc9bac9520ad90e9ba5cd02a3626d4373b7bf804 components=web
+
+cloud-voxel-coarse-near-priority-20270101 source=a42a7354c586758e838455f1e0534d01834c861c components=web
