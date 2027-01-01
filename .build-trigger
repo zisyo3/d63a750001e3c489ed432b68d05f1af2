@@ -88,3 +88,5 @@ inventory-hud-button-removal-20270101 source=0d19fa62e6a2923143f04d4b4b1f97fc077
 rmlui-hud-table-and-shadow-fix-20270101 source=36c89402552fb478f78822682511a876044940da
 
 gameplay-settings-button-input-fallback-20270101 source=a5e8d10017f473503507d51061200ced4e228ccd
+
+rmlui-modal-pointer-input-20270101 source=b86ad74cbfead3df977a94d1e5dc14b8130c9629
