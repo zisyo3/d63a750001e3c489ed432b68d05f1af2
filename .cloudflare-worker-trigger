@@ -44,3 +44,6 @@ components=game,website
 
 Public multiplayer URL: /play. Website and network endpoint source: 5656e302a6df7d8b28268e53b5b1f88eb4141bb0 / 39f554342b901a3387fd22ecad539e10841496ee
 components=network,website
+
+Remove obsolete /game public WebSocket route. Website source: 4241906ee2e2a2085df5b1c0fb90da0d613d1814
+components=network,website
