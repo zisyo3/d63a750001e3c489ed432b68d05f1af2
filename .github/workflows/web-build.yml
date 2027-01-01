@@ -312,6 +312,8 @@ jobs:
           HEADERS
 
       - name: Build Mod Studio WebAssembly editor
+        id: mod_studio
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
@@ -536,6 +538,7 @@ jobs:
           grep -Fq 'VOXOLVE_ALWAYS_ON_ERUDA_DIAGNOSTICS' dist/web/voxolve_web_client.html
       # Emscripten entry point with the legacy static editor shell.
       - name: Package Voxolve Mod Studio
+        if: steps.mod_studio.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -553,10 +556,12 @@ jobs:
           test -f dist/web/voxolve_web_client.js
           test -f dist/web/voxolve_web_client.wasm
           test -f dist/web/voxolve_web_client.data
-          test -f dist/web/mod-studio/index.html
-          test -f dist/web/mod-studio/mod_studio.js
-          test -f dist/web/mod-studio/mod_studio.wasm
-          test -f dist/web/mod-studio/mod_studio.data
+          if [[ -d dist/web/mod-studio ]]; then
+            test -f dist/web/mod-studio/index.html
+            test -f dist/web/mod-studio/mod_studio.js
+            test -f dist/web/mod-studio/mod_studio.wasm
+            test -f dist/web/mod-studio/mod_studio.data
+          fi
 
       - name: Upload browser client
         uses: actions/upload-artifact@v7.0.2
@@ -640,6 +645,13 @@ jobs:
           echo "::error::Demo main kept changing; deployment did not converge after five attempts."
           exit 1
           unset GIT_CONFIG_VALUE_0
+
+      - name: Preserve Web client deployment and report Mod Studio failure
+        if: steps.mod_studio.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::error::The Web client was published, but the independent Mod Studio build failed."
+          exit 1
 # Also emit WebAssembly function names and an index-to-name symbol map.
 
 
