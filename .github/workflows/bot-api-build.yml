@@ -1,0 +1,71 @@
+name: Voxolve Bot API Build
+
+on:
+  push:
+    paths:
+      - ".github/workflows/bot-api-build.yml"
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Voxolve source branch, tag, or commit
+        required: false
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate and package Bot API
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out build driver
+        uses: actions/checkout@v4
+
+      - name: Resolve Voxolve source
+        id: source
+        env:
+          SOURCE_REF: ${{ inputs.source_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          echo "ref=$SOURCE_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Check out Voxolve
+        uses: actions/checkout@v4
+        with:
+          repository: zisyo3/voxolve
+          ref: ${{ steps.source.outputs.ref }}
+          token: ${{ secrets.VOXOLVE_REPO_TOKEN || github.token }}
+          path: voxolve
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate JavaScript syntax
+        working-directory: voxolve/bot-api
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find src -type f -name '*.js' -print0)
+          node --check example.js
+          echo "All Bot API JavaScript modules passed syntax validation."
+
+      - name: Package Bot API
+        working-directory: voxolve/bot-api
+        run: |
+          set -euo pipefail
+          mkdir -p ../dist
+          npm pack --pack-destination ../dist
+          sha256sum ../dist/*.tgz | tee ../dist/SHA256SUMS
+
+      - name: Upload Bot API package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: voxolve-bot-api
+          path: voxolve/dist/
+          if-no-files-found: error
+          retention-days: 30
