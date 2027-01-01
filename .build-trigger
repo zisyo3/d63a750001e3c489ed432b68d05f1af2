@@ -203,3 +203,6 @@ multiplayer-reconnect-roster-fix-20270101 source=9578a0405b56e8da41b8b1d146dd598
 components=web
 cloud-far-occupancy-staging-20270101 source=b0e9d9f65b8ca119e09cced72ff8e1ba4702ddd8
 components=web
+
+cloud-voxel-grid-4x-coarser-20270101 source=7004335809d6157890ef14ad3a9583dfa8b34355
+components=web
