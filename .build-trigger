@@ -40,3 +40,4 @@ star-size-round-mask-20270101 source=b6965f41741756d98865608064ea735d2a66fb3f
 voxel-occupancy-mesh-classification-20270101 source=aeca6fd9aa7b8c8ce659db605e5ba4ebcdd2a447
 voxel-sparse-vertex-meshing-20270101 source=ed34521e4051e81cea9afa37c1ef1e39df899a92
 voxel-occupancy-sparse-vertex-mesh-20270101 source=ed34521e4051e81cea9afa37c1ef1e39df899a92
+voxel-cloud-renderer-20270101 source=daab11f0c578bdb82342e830ee00f2dee4b71d02
