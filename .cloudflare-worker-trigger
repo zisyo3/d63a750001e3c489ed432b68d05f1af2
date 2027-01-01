@@ -22,3 +22,5 @@ components=website
 Verify scoped checkout optimization.
 components=network
 Bound network registry request parsing and numeric values. Website source: 164a465ed11d2490be317ee9f1086f203aba8ebd
+components=network
+Inspect network bundle output path.
