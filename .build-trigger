@@ -212,3 +212,5 @@ components=all
 
 cloud-vertical-horizontal-resolution-20270101 source=ffeb5f7c33978e28cb42b8e6e6739e2141e90bc2
 components=web
+cloud-vertical-horizontal-resolution-final-20270101 source=a6ed1dc92152cae6bddbf623c29d3a93c5559aa8
+components=web
