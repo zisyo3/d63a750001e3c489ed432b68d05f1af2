@@ -209,3 +209,6 @@ components=web
 
 world-initial-save-overlay-20270101 source=ea25b2f3cacf84e61875ff86488f9317d3b7095a
 components=all
+
+cloud-vertical-horizontal-resolution-20270101 source=ffeb5f7c33978e28cb42b8e6e6739e2141e90bc2
+components=web
