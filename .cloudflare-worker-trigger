@@ -59,3 +59,6 @@ components=account
 
 Adjust PBKDF2 to Cloudflare Workers 100000-iteration Web Crypto limit. Voxolve source: b641a3d50d447fbf96390b4ba2ce0c373086a459
 components=account
+
+Deploy Controller OAuth account Worker. Voxolve source: 76ae7dc6bfe9c248f26f8c22e357a6c526ae7885
+components=account
