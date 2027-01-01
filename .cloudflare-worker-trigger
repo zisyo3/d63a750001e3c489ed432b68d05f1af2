@@ -68,3 +68,6 @@ components=account
 
 Fix OAuth consent submission for embedded browsers. Voxolve source: 1e25668ce6ed4fd972121321f9c1d77b76830e27
 components=account
+
+Publish OAuth authorization server metadata. Voxolve source: 2f9912b73986a0c9a7bfa0801ef88612a2b1df39
+components=account
