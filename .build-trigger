@@ -186,3 +186,5 @@ admin-lua-explicit-focus-20270101 source=125350e6dcb88e3527462f9e5e1aaad27e46346
 admin-item-buttons-compact-grid-20270101 source=4f265aec4364fb5b1f33ef4b0e292316ae7405d4 components=web
 cloud-opaque-surface-20270101 source=97441de67759c27e96b43ea24c572a6861e69002
 components=web
+web-build-scope-optimization-20270101 source=97441de67759c27e96b43ea24c572a6861e69002
+components=web
