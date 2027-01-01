@@ -31,6 +31,7 @@ jobs:
           if [[ -z "$components" ]]; then
             components="account,game,network,website"
           fi
+          echo "Selected Worker components: $components"
           IFS=',' read -ra selected <<< "$components"
           for component in "${selected[@]}"; do
             case "$component" in
@@ -104,6 +105,21 @@ jobs:
         if: steps.scope.outputs.website == 'true'
         working-directory: voxolve-web
         run: npx --yes wrangler@4 deploy --dry-run --outdir dist/website --config wrangler.toml
+
+      - name: Verify selected Worker bundles
+        env:
+          VERIFY_ACCOUNT: ${{ steps.scope.outputs.account }}
+          VERIFY_GAME: ${{ steps.scope.outputs.game }}
+          VERIFY_NETWORK: ${{ steps.scope.outputs.network }}
+          VERIFY_WEBSITE: ${{ steps.scope.outputs.website }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$VERIFY_ACCOUNT" == "true" ]]; then test -s voxolve/dist/account/account-worker.js; fi
+          if [[ "$VERIFY_GAME" == "true" ]]; then test -s voxolve/dist/game/index.js; fi
+          if [[ "$VERIFY_NETWORK" == "true" ]]; then test -s voxolve-web/network/dist/network/index.js; fi
+          if [[ "$VERIFY_WEBSITE" == "true" ]]; then test -s voxolve-web/dist/website/index.js; fi
+          echo "Selected Worker bundles verified."
 
       - name: Upload compiled Worker bundles
         uses: actions/upload-artifact@v4
