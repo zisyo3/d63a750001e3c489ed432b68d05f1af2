@@ -1,1 +1,1 @@
-Deploy Cloudflare Workers after CLOUDFLARE_API_TOKEN was configured.
+Deploy Cloudflare Workers with an independent network Durable Object.
