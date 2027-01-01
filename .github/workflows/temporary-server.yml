@@ -234,9 +234,26 @@ jobs:
           echo "Server is live for $DURATION minutes."
           sleep "$(( DURATION * 60 ))"
 
+      - name: Check for saved world data
+        id: world-data
+        if: always() && steps.server.outputs.started == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          world_dir="$RUNNER_TEMP/voxolve-temporary-world"
+          if find "$world_dir" -type f -print -quit | grep -q .; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "World data found; it will be saved for the next run."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No world files were produced; skipping the optional world-save artifact."
+            echo "### World persistence" >> "$GITHUB_STEP_SUMMARY"
+            echo "No world files were produced during this session, so no save artifact was uploaded." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Save world for the next server run
         id: save-world
-        if: always() && steps.server.outputs.started == 'true'
+        if: always() && steps.world-data.outputs.available == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: voxolve-world-save-${{ github.run_id }}
