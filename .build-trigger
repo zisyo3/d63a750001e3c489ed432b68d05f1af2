@@ -237,3 +237,6 @@ components=all
 
 cloud-depth-night-ultralow-readability-20270102 source=450a3eb8a44997c6682ccf418c4386a7b30a283d
 components=web
+
+star-angular-size-stability-20270102 source=7394667c3ec8af81420745235000d6a79d6c179f
+components=web
