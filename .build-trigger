@@ -105,3 +105,4 @@ mod-studio-renderer-include-path-20270101 source=c270bfe34886fbf9164593688ac3299
 mod-studio-and-workflow-rebuild-20270101 source=c270bfe34886fbf9164593688ac3299bb824f971
 Publish Web client independently from Mod Studio failure: 5d9d8617633025775ff0ad30c0cbf206fee7a703
 bot-api-controller-runtime-20270101 source=e3a485d879fc95d0c332540472745e72be899e0a
+day-night-transition-20270101 source=324207908b85f7935e31afe2cf80d9bfd20b948a
