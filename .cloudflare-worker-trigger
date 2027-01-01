@@ -47,3 +47,6 @@ components=network,website
 
 Remove obsolete /game public WebSocket route. Website source: 4241906ee2e2a2085df5b1c0fb90da0d613d1814
 components=network,website
+
+Official homepage account registration entry. Website source: ad3bc22364411b724e0140f55bbceb2d10abcafc / 2603f9bcda898fde14b2a267bf0a3d9becbad56b
+components=website
