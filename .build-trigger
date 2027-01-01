@@ -50,3 +50,4 @@ voxel-occupancy-mob-light-final-20270101 source=de7cd21fb78192614dc20a46d91c3cb2
 
 voxolve-direct-rml-settings-20270101 source=c2101459f52f52a1ec1b113d2c37a65f54a82670
 voxel-cloud-build-fix-20270101 source=a2159b2de8d5a4cf4fc133a7f7b2f663c4b2e5af
+voxel-cloud-bitset-and-sky-cache-20270101 source=9549c17a4837b28bd378c7ba047ea3d2ceaf5847
