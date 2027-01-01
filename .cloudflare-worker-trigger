@@ -28,3 +28,5 @@ components=network
 Verify complete network bundle artifact.
 components=network
 Reject private and reserved server endpoints. Website source: 84e8c49c0a6acf05a86ee295d0a0efe55982ae5d
+components=network
+Verify selected network bundle and deploy latest endpoint policy.
