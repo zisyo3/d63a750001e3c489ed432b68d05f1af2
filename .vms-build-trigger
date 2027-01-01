@@ -40,3 +40,4 @@ scrollable-readonly-logs-20270101 source=ca395b89f8515fb80582d94c3de71eaca5f29ed
 readonly-attribute-format-20270101 source=b8e1a626dd079bb601a47c3e25cda6952bc77367
 scroll-preservation-20270101 source=fc2a6f7f97aecd265148a4e07dd9ef38f7e12fb4
 diagnostic-log-id-fix-20270101 source=a3e589d34812f06274e9659135733cec0373adac
+non-editable-scroll-logs-20270101 source=ad35582c5bd671372b183252863351bc5444be9d
