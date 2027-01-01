@@ -19,3 +19,4 @@ renderer-ui-profiling-p95p99-20270101
 renderer-ui-profiling-final-csv-20270101
 voxel-row-wavefront-64bit-20270101 source=0d45abd4474ee0d7bafa04d74eea4763783772c8
 voxel-row-wavefront-sparse-assembly-20270101 source=8451659a8293e3df2217d1f870a5faac780ff006
+voxel-row-wavefront-touched-rows-20270101 source=f6c94c92954c4ffc8fa1280108bb4fe085298204
