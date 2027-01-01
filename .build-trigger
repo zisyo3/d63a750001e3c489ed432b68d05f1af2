@@ -232,5 +232,5 @@ admin-settings-layout-regression-publish-20270102 source=9f00e03e9b557fbb3f7f09d
 rmlui-layout-cascade-repair-20270102 source=f2650a1a9bd9f04430fa2416602a72472f9deba8 components=web
 cloud-volume-size-20270102 source=63136c2f8c5f0bed5e66a64073cce507c5a69bc4 components=web
 worker-priority-scheduler-20270102 source=5a0b39a439ec736c18852e2ea0fad8f4ff5f3fb1 components=all
-gui-viewport-height-stability-20270102
+gui-viewport-height-stability-20270102-final source=c561a4d38f6b24715ed5b1104b694b7f3dee927e
 components=all
