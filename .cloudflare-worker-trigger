@@ -65,3 +65,6 @@ components=account
 
 Fix OAuth authorization SQL row lookup. Voxolve source: 9829a7e518010063bd9fc1253116aee9a209c1c5
 components=account
+
+Fix OAuth consent submission for embedded browsers. Voxolve source: 1e25668ce6ed4fd972121321f9c1d77b76830e27
+components=account
