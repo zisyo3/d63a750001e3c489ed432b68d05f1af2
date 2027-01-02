@@ -269,3 +269,5 @@ components=all
 inventory-crafting-responsive-final-20270102 source=42fe05c47c5354e09701ec444e4b745162d85d4d
 components=all
 std-pig-harvest-drops-20270102 source=2b56b2b1e72a50736f5846f8855e7b89838cc228
+vertical-contact-resolution-20270102 source=d5163752b8f22f2c5a5992c3303925fca82fffea
+components=native
