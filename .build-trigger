@@ -305,3 +305,6 @@ components=web
 
 web-multiplayer-bridge-init-20270102 source=8d7eef366e0e3273ee1caf9aec2aa070dff90538
 components=web
+
+web-multiplayer-bridge-em-asm-fix-20270102 source=f368db1e9cb6b8b79b8fed20744e7186ac3ed285
+components=web
