@@ -273,7 +273,7 @@ jobs:
           deadline=$(( $(date +%s) + DURATION * 60 ))
           restart_count=0
           while (( $(date +%s) < deadline )); do
-            if ! kill -0 "$server_pid" 2>/dev/null || ! ss -ltn | grep -Eq ":${SERVER_PORT}[[:space:]]"; then
+            if ! kill -0 "$server_pid" 2>/dev/null || ! curl --fail --silent --max-time 2 "http://127.0.0.1:${SERVER_PORT}/health" >/dev/null; then
               echo "::warning::Native server stopped; attempting recovery."
               kill "$server_pid" 2>/dev/null || true
               wait "$server_pid" 2>/dev/null || true
@@ -287,7 +287,7 @@ jobs:
                   echo "::error::Native server failed during automatic recovery"
                   exit 1
                 fi
-                if ss -ltn | grep -Eq ":${SERVER_PORT}[[:space:]]"; then
+                if curl --fail --silent --max-time 2 "http://127.0.0.1:${SERVER_PORT}/health" >/dev/null; then
                   listening=1
                   break
                 fi
