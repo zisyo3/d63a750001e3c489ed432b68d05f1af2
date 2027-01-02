@@ -71,3 +71,6 @@ components=account
 
 Publish OAuth authorization server metadata. Voxolve source: 2f9912b73986a0c9a7bfa0801ef88612a2b1df39
 components=account
+
+Cache API-token identity lookups for 10 seconds at the account Worker edge to reduce Durable Object free-tier request volume. Voxolve source: 14a94d8e89431d67ed781c4599da9032c4bcb0b6
+components=account
