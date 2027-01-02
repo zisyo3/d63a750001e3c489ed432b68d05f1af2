@@ -1,1 +1,1 @@
-Start the temporary Voxolve multiplayer server for 10 minutes on port 8765.
+Restart the temporary Voxolve multiplayer server after the previous session. Preserve the latest saved world and use the newest successful native server artifact.
