@@ -259,7 +259,7 @@ jobs:
               exit 1
             fi
             if (( attempt % 5 == 0 )); then
-              echo "[DNS] Still waiting... (\${attempt}/90 checks)"
+              echo "[DNS] Still waiting... (${attempt}/90 checks)"
             fi
             sleep 2
           done
@@ -325,7 +325,7 @@ jobs:
               break
             fi
             if (( attempt % 3 == 0 )); then
-              echo "[WEBSOCKET] Waiting for public upgrade (\${attempt}/15 attempts)..."
+              echo "[WEBSOCKET] Waiting for public upgrade (${attempt}/15 attempts)..."
             fi
             sleep 2
           done
