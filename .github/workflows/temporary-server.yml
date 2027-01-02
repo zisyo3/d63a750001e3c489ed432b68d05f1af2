@@ -8,7 +8,7 @@ on:
       server_duration_minutes:
         description: "Uptime in minutes (1-30)"
         required: true
-        default: "10"
+        default: "30"
         type: string
       server_port:
         description: "Local port (1024-65535)"
@@ -31,7 +31,7 @@ jobs:
         id: settings
         shell: bash
         env:
-          DURATION: ${{ inputs.server_duration_minutes || '10' }}
+          DURATION: ${{ inputs.server_duration_minutes || '30' }}
           SERVER_PORT: ${{ inputs.server_port || '8765' }}
         run: |
           set -euo pipefail
