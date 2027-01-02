@@ -255,3 +255,6 @@ cloud-cluster-breakup-20270102 source=e5861659c0fd24122db754ca33b8385e056b9d31
 components=web
 livestock-population-cap-20270102 source=17d0e33087b83ebbf36e3ed495c943955b3d085a
 components=web
+
+cloud-layer-altitude-20270102 source=9ff8a326fb77af1f688fda6a61258794c5a0a7c8
+components=web
