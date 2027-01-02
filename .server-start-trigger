@@ -3,3 +3,4 @@ Preserve the latest saved world and use the newest successful native server arti
 Queue another session so the multiplayer server restarts automatically after this session ends.
 vertical-contact-fix-verification-20270102
 endpoint-publish-verification-20270102
+reconnect-after-current-session-20270102
