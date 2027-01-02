@@ -1,15 +1,3 @@
-Restart the temporary Voxolve multiplayer server for a two-client concurrency check.
+Restart the temporary Voxolve multiplayer server for a continued multiplayer session.
 Preserve the latest saved world and use the newest successful native server artifact.
-Queue another session so the multiplayer server restarts automatically after this session ends.
-vertical-contact-fix-verification-20270102
-endpoint-publish-verification-20270102
-reconnect-after-current-session-20270102
-next-session-30m-20270102
-bot-api-snapshot-ack-two-client-session-20270102
-
-resume-60m-session-20270102-1223
-
-health-check-recovery-20270102
-reason-loop-60m-party-session-20270102T1242
-
-reason-loop-60m-party-session-20270102T1400
+reason-loop-30m-continuation-20270102T1556
