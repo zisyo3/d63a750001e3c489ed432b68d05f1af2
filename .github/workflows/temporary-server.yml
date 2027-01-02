@@ -235,6 +235,57 @@ jobs:
           [[ -n "$tunnel_url" ]] || { cat "$tunnel_log"; echo "::error::Could not obtain a Quick Tunnel URL"; exit 1; }
 
           ws_url="wss://${tunnel_url#https://}"
+          tunnel_host="${tunnel_url#https://}"
+          # Verify the actual public WebSocket upgrade, not only HTTP /health.
+          websocket_probe() {
+            python3 - "$tunnel_host" "$ROOM_NAME" <<'PY'
+          import base64, hashlib, os, socket, ssl, sys
+          host, room = sys.argv[1], sys.argv[2]
+          key = base64.b64encode(os.urandom(16)).decode("ascii")
+          request = (
+              f"GET /?room={room} HTTP/1.1\\r\\n"
+              f"Host: {host}\\r\\n"
+              "Upgrade: websocket\\r\\n"
+              "Connection: Upgrade\\r\\n"
+              f"Sec-WebSocket-Key: {key}\\r\\n"
+              "Sec-WebSocket-Version: 13\\r\\n\\r\\n"
+          ).encode("ascii")
+          with socket.create_connection((host, 443), timeout=8) as raw:
+              with ssl.create_default_context().wrap_socket(raw, server_hostname=host) as conn:
+                  conn.settimeout(8)
+                  conn.sendall(request)
+                  response = bytearray()
+                  while b"\\r\\n\\r\\n" not in response and len(response) < 16384:
+                      chunk = conn.recv(4096)
+                      if not chunk:
+                          break
+                      response.extend(chunk)
+                  header = bytes(response).split(b"\\r\\n\\r\\n", 1)[0].decode("latin1")
+                  status = header.split("\\r\\n", 1)[0]
+                  fields = {}
+                  for line in header.split("\\r\\n")[1:]:
+                      if ":" in line:
+                          name, value = line.split(":", 1)
+                          fields[name.strip().lower()] = value.strip()
+                  expected = base64.b64encode(hashlib.sha1(
+                      (key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode("ascii")
+                  ).digest()).decode("ascii")
+                  if not status.endswith(" 101 Switching Protocols"):
+                      raise SystemExit(f"WebSocket upgrade rejected: {status}\\n{header}")
+                  if fields.get("sec-websocket-accept") != expected:
+                      raise SystemExit("Invalid Sec-WebSocket-Accept response")
+                  mask = os.urandom(4)
+                  conn.sendall(b"\\x88\\x80" + mask)
+          print("Public WebSocket upgrade succeeded.")
+          PY
+          }
+          websocket_ready=0
+          for attempt in $(seq 1 15); do
+            if websocket_probe; then websocket_ready=1; break; fi
+            echo "Waiting for public WebSocket upgrade ($attempt/15)..."
+            sleep 2
+          done
+          (( websocket_ready == 1 )) || { cat "$tunnel_log"; echo "::error::Quick Tunnel did not pass the WebSocket handshake"; exit 1; }
           stop_at="$(date -u -d "+$DURATION minutes" '+%Y-%m-%d %H:%M:%S UTC')"
           {
             echo "## Voxolve temporary multiplayer server"
@@ -289,6 +340,11 @@ jobs:
           deadline=$(( $(date +%s) + DURATION * 60 ))
           restart_count=0
           while (( $(date +%s) < deadline )); do
+            if ! kill -0 "$tunnel_pid" 2>/dev/null; then
+              tail -n 160 "$tunnel_log"
+              echo "::error::Cloudflare Quick Tunnel process exited; the published WebSocket endpoint is no longer usable."
+              exit 1
+            fi
             if ! kill -0 "$server_pid" 2>/dev/null || ! curl --fail --silent --max-time 2 "http://127.0.0.1:${SERVER_PORT}/health" >/dev/null; then
               echo "::warning::Native server stopped; attempting recovery."
               kill "$server_pid" 2>/dev/null || true
