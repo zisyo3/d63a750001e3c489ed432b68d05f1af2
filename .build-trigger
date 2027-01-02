@@ -291,3 +291,6 @@ server-live-log-stream-and-chat-20270102
 components=native
 server-console-newline-warning-fix-20270102
 components=native
+
+websocket-room-query-fix-20270102 source=27432962c9c0eab8018074670cda2678f51738e1
+components=web
