@@ -243,27 +243,27 @@ jobs:
           host, room = sys.argv[1], sys.argv[2]
           key = base64.b64encode(os.urandom(16)).decode("ascii")
           request = (
-              f"GET /?room={room} HTTP/1.1\\r\\n"
-              f"Host: {host}\\r\\n"
-              "Upgrade: websocket\\r\\n"
-              "Connection: Upgrade\\r\\n"
-              f"Sec-WebSocket-Key: {key}\\r\\n"
-              "Sec-WebSocket-Version: 13\\r\\n\\r\\n"
+              f"GET /?room={room} HTTP/1.1\r\n"
+              f"Host: {host}\r\n"
+              "Upgrade: websocket\r\n"
+              "Connection: Upgrade\r\n"
+              f"Sec-WebSocket-Key: {key}\r\n"
+              "Sec-WebSocket-Version: 13\r\n\r\n"
           ).encode("ascii")
           with socket.create_connection((host, 443), timeout=8) as raw:
               with ssl.create_default_context().wrap_socket(raw, server_hostname=host) as conn:
                   conn.settimeout(8)
                   conn.sendall(request)
                   response = bytearray()
-                  while b"\\r\\n\\r\\n" not in response and len(response) < 16384:
+                  while b"\r\n\r\n" not in response and len(response) < 16384:
                       chunk = conn.recv(4096)
                       if not chunk:
                           break
                       response.extend(chunk)
-                  header = bytes(response).split(b"\\r\\n\\r\\n", 1)[0].decode("latin1")
-                  status = header.split("\\r\\n", 1)[0]
+                  header = bytes(response).split(b"\r\n\r\n", 1)[0].decode("latin1")
+                  status = header.split("\r\n", 1)[0]
                   fields = {}
-                  for line in header.split("\\r\\n")[1:]:
+                  for line in header.split("\r\n")[1:]:
                       if ":" in line:
                           name, value = line.split(":", 1)
                           fields[name.strip().lower()] = value.strip()
@@ -271,11 +271,11 @@ jobs:
                       (key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode("ascii")
                   ).digest()).decode("ascii")
                   if not status.endswith(" 101 Switching Protocols"):
-                      raise SystemExit(f"WebSocket upgrade rejected: {status}\\n{header}")
+                      raise SystemExit(f"WebSocket upgrade rejected: {status}\n{header}")
                   if fields.get("sec-websocket-accept") != expected:
                       raise SystemExit("Invalid Sec-WebSocket-Accept response")
                   mask = os.urandom(4)
-                  conn.sendall(b"\\x88\\x80" + mask)
+                  conn.sendall(b"\x88\x80" + mask)
           print("Public WebSocket upgrade succeeded.")
           PY
           }
