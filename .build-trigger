@@ -265,3 +265,6 @@ components=native
 
 inventory-crafting-unified-20270102 source=3a809786501dc46f406fb2e408d2161f2070406d
 components=all
+
+inventory-crafting-responsive-final-20270102 source=42fe05c47c5354e09701ec444e4b745162d85d4d
+components=all
