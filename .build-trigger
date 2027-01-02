@@ -313,3 +313,6 @@ components=web
 
 web-multiplayer-handshake-timeout-20270102 source=8c5235c4860804cb55848b4a860a648b24e18541
 components=web
+
+websocket-origin-diagnostics-20270102 source=4dea21351ae5b124a08a218fc153d0d721cf69b8
+components=all
