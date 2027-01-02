@@ -277,3 +277,6 @@ components=web
 
 android-webview-browser-handoff-20270102 source=e6683a512b2cad5841b29199fc912ce3d359db77
 components=web
+
+bot-api-snapshot-ack-20270102 source=7f913187895475907a26b985279d3c3e0748616f
+components=web
