@@ -29,7 +29,9 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       source_ref: ${{ steps.resolve.outputs.source_ref }}
+      build_web: ${{ steps.resolve.outputs.build_web }}
       build_modstudio: ${{ steps.resolve.outputs.build_modstudio }}
+      build_native_server: ${{ steps.resolve.outputs.build_native_server }}
     steps:
       - name: Check out build trigger
         uses: actions/checkout@v7.0.1
@@ -58,22 +60,36 @@ jobs:
           components="$(sed -n 's/^components=//p' .build-trigger | tail -n1 | tr -d '[:space:]')"
           case "$components" in
             ""|all)
+              build_web=true
               build_modstudio=true
+              build_native_server=true
               ;;
             web)
+              build_web=true
               build_modstudio=false
+              build_native_server=false
+              ;;
+            native)
+              build_web=false
+              build_modstudio=false
+              build_native_server=true
               ;;
             *)
-              echo "::error::Unsupported web-build components '$components'. Use components=web or components=all."
+              echo "::error::Unsupported web-build components '$components'. Use components=web, components=native, or components=all."
               exit 1
               ;;
           esac
+          echo "Web client build: $build_web"
           echo "Mod Studio WebAssembly build: $build_modstudio"
+          echo "Native authoritative server build: $build_native_server"
+          echo "build_web=$build_web" >> "$GITHUB_OUTPUT"
           echo "build_modstudio=$build_modstudio" >> "$GITHUB_OUTPUT"
+          echo "build_native_server=$build_native_server" >> "$GITHUB_OUTPUT"
 
   filament-webgl:
     name: Renderer dependency / Filament WebGL
     needs: resolve-source
+    if: needs.resolve-source.outputs.build_web == 'true'
     # Filament v1.82.0's prebuilt Linux host tools require the newer glibc
     # available on the supported Ubuntu 26.04 runner image.
     runs-on: ubuntu-26.04
@@ -154,6 +170,7 @@ jobs:
 
   web-client:
     name: Build Voxolve Web client
+    if: needs.resolve-source.outputs.build_web == 'true'
     needs:
       - resolve-source
       - filament-webgl
@@ -684,7 +701,7 @@ jobs:
   native-server:
     name: Native authoritative server build
     needs: resolve-source
-    if: needs.resolve-source.outputs.build_modstudio == 'true'
+    if: needs.resolve-source.outputs.build_native_server == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
