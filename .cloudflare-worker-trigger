@@ -74,3 +74,6 @@ components=account
 
 Cache API-token identity lookups for 10 seconds at the account Worker edge to reduce Durable Object free-tier request volume. Voxolve source: 14a94d8e89431d67ed781c4599da9032c4bcb0b6
 components=account
+
+Fix API-token bearer whitespace matcher. Voxolve source: d2c9a508f72e7d308f3fd67eb50f0f2577aa3333
+components=account
