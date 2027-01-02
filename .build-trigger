@@ -259,3 +259,6 @@ components=web
 cloud-layer-altitude-20270102 source=9ff8a326fb77af1f688fda6a61258794c5a0a7c8
 world-snapshot-streaming-and-chunk-backpressure-20270102 source=34cdb6db9cc16727a94ff7c774521257441972c4
 components=web
+
+crafting-recipe-browser-20270102 source=c56c71faf4e86a758a59190f7cc0877f7600c99b
+components=web
