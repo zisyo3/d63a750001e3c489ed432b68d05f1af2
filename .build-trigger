@@ -286,3 +286,6 @@ components=web
 
 remove-android-chrome-handoff-20270102 source=a161e0de46fab6ae557bf149de403d0adbe849cc
 components=web
+
+server-live-log-stream-and-chat-20270102
+components=native
