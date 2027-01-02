@@ -283,3 +283,6 @@ components=web
 
 bot-api-snapshot-ack-docs-20270102 source=ef6dc84f3e7c9b442241e12258e82156fcd46f3b
 components=web
+
+remove-android-chrome-handoff-20270102 source=a161e0de46fab6ae557bf149de403d0adbe849cc
+components=web
