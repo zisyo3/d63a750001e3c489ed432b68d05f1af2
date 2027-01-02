@@ -303,5 +303,5 @@ components=web
 bot-api-human-parity-20270102 source=2a9a3f24edb49ccda78e2611422db2e1d8f76523
 components=web
 
-web-multiplayer-bridge-init-20270102 source=95d9f0c176a3e5b5aa01854a0306db2ac4e9efb0
+web-multiplayer-bridge-init-20270102 source=8d7eef366e0e3273ee1caf9aec2aa070dff90538
 components=web
