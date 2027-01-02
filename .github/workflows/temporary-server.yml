@@ -268,7 +268,37 @@ jobs:
               --data "$(jq -n --arg message "Remove expired temporary server endpoint" --arg sha "$endpoint_sha" --arg branch "$GITHUB_REF_NAME" '{message:$message,sha:$sha,branch:$branch}')" || true
           }
           trap cleanup EXIT INT TERM
-          sleep "$(( DURATION * 60 ))"
+
+          # Recover the native server if it exits or stops listening.
+          deadline=$(( $(date +%s) + DURATION * 60 ))
+          restart_count=0
+          while (( $(date +%s) < deadline )); do
+            if ! kill -0 "$server_pid" 2>/dev/null || ! ss -ltn | grep -Eq ":\${SERVER_PORT}[[:space:]]"; then
+              echo "::warning::Native server stopped; attempting recovery."
+              kill "$server_pid" 2>/dev/null || true
+              wait "$server_pid" 2>/dev/null || true
+
+              (cd voxolve-source && ../native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" "$ROOM_NAME") >> "$server_log" 2>&1 &
+              server_pid=$!
+              listening=0
+              for attempt in $(seq 1 60); do
+                if ! kill -0 "$server_pid" 2>/dev/null; then
+                  tail -n 160 "$server_log"
+                  echo "::error::Native server failed during automatic recovery"
+                  exit 1
+                fi
+                if ss -ltn | grep -Eq ":\${SERVER_PORT}[[:space:]]"; then
+                  listening=1
+                  break
+                fi
+                sleep 1
+              done
+              (( listening == 1 )) || { tail -n 160 "$server_log"; echo "::error::Recovered server did not reopen its port"; exit 1; }
+              restart_count=$((restart_count + 1))
+              echo "::notice title=Voxolve server recovered::Native server restart count: $restart_count"
+            fi
+            sleep 2
+          done
 
       - name: Check for saved world data
         id: world-data
