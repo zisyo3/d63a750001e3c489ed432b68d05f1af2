@@ -219,6 +219,10 @@ jobs:
 
           "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" > "$tunnel_log" 2>&1 &
           tunnel_pid=$!
+          # Stream tunnel diagnostics immediately, but redact the ephemeral hostname so
+          # logs cannot publish an endpoint before the public WebSocket probe succeeds.
+          bash -c 'tail -n 0 -F "$1" | sed -E "s/[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.trycloudflare\\.com/[QUICK_TUNNEL_HOST_REDACTED]/g"' _ "$tunnel_log" &
+          tunnel_log_tail_pid=$!
           # Do not stream the Quick Tunnel URL before DNS and the public WebSocket
           # handshake are ready. The endpoint is published only after the probe passes.
           tunnel_url=""
