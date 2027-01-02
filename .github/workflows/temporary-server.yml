@@ -17,7 +17,7 @@ on:
         type: string
 permissions:
   actions: write
-  contents: read
+  contents: write
 concurrency:
   group: voxolve-temporary-world
   cancel-in-progress: false
@@ -166,6 +166,7 @@ jobs:
           SERVER_PORT: ${{ steps.settings.outputs.port }}
           ROOM_NAME: voxolve-global
           BUILD_RUN_ID: ${{ steps.artifact.outputs.run_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           world_dir="$RUNNER_TEMP/voxolve-temporary-world"
@@ -235,6 +236,38 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
           echo "::notice title=Voxolve WebSocket endpoint::$ws_url"
           echo "Server is live for $DURATION minutes."
+
+          endpoint_file=".live-server-endpoint"
+          endpoint_content="$(printf 'endpoint=%s\\nroom=%s\\nrun_id=%s\\nsource_commit=%s\\n' "$ws_url" "$ROOM_NAME" "$GITHUB_RUN_ID" "$(cat native-server/source-commit.txt)")"
+          endpoint_b64="$(printf '%s' "$endpoint_content" | base64 -w0)"
+          api_url="https://api.github.com/repos/$GITHUB_REPOSITORY/contents/$endpoint_file"
+          response="$(curl --fail --silent --show-error --location \
+            -X PUT "$api_url" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/json" \
+            --data "$(jq -n --arg message "Publish temporary server endpoint [skip ci]" --arg content "$endpoint_b64" --arg branch "$GITHUB_REF_NAME" '{message:$message,content:$content,branch:$branch}')")"
+          endpoint_sha="$(jq -r '.content.sha' <<< "$response")"
+          [[ -n "$endpoint_sha" && "$endpoint_sha" != "null" ]] || { echo "::error::Failed to publish live endpoint"; exit 1; }
+          echo "Live endpoint published to $endpoint_file."
+
+          cleanup() {
+            if [[ -n "$tunnel_pid" ]]; then
+              kill "$tunnel_pid" 2>/dev/null || true
+              wait "$tunnel_pid" 2>/dev/null || true
+            fi
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+            curl --fail --silent --show-error --location \
+              -X DELETE "$api_url" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              -H "Content-Type: application/json" \
+              --data "$(jq -n --arg message "Remove expired temporary server endpoint" --arg sha "$endpoint_sha" --arg branch "$GITHUB_REF_NAME" '{message:$message,sha:$sha,branch:$branch}')" || true
+          }
+          trap cleanup EXIT INT TERM
           sleep "$(( DURATION * 60 ))"
 
       - name: Check for saved world data
