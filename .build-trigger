@@ -280,3 +280,6 @@ components=web
 
 bot-api-snapshot-ack-20270102 source=7f913187895475907a26b985279d3c3e0748616f
 components=web
+
+bot-api-snapshot-ack-docs-20270102 source=ef6dc84f3e7c9b442241e12258e82156fcd46f3b
+components=web
