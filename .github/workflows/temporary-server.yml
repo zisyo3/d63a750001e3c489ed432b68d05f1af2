@@ -177,16 +177,22 @@ jobs:
           (cd voxolve-source && ../native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" "$ROOM_NAME") > "$server_log" 2>&1 &
           server_pid=$!
           server_log_tail_pid=""
-          tunnel_log_tail_pid=""
           stop_log_tails() {
-            for tail_pid in "$server_log_tail_pid" "$tunnel_log_tail_pid"; do
-              if [[ -n "$tail_pid" ]]; then
-                kill "$tail_pid" 2>/dev/null || true
-                wait "$tail_pid" 2>/dev/null || true
-              fi
-            done
+            if [[ -n "$server_log_tail_pid" ]]; then
+              kill "$server_log_tail_pid" 2>/dev/null || true
+              wait "$server_log_tail_pid" 2>/dev/null || true
+            fi
           }
-          tail -n 0 -F "$server_log" &
+          show_tunnel_diagnostics() {
+            if [[ -f "$tunnel_log" ]]; then
+              echo "::group::Cloudflare Tunnel (warnings and connection events)"
+              grep -E 'ERR|WRN|error|Registered tunnel connection|Connection .* registered|Your quick Tunnel has been created' "$tunnel_log" \
+                | sed -E 's/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.trycloudflare\.com/[QUICK_TUNNEL_HOST_REDACTED]/g' \
+                | tail -n 40 || true
+              echo "::endgroup::"
+            fi
+          }
+          tail -n 0 -F "$server_log" | sed -u 's/^/[SERVER] /' &
           server_log_tail_pid=$!
           tunnel_pid=""
           cleanup() {
@@ -200,7 +206,7 @@ jobs:
           }
           trap cleanup EXIT INT TERM
 
-          echo "Waiting for the native WebSocket listener..."
+          echo "[STARTUP] Waiting for native WebSocket listener..."
           listening=0
           for attempt in $(seq 1 60); do
             if ! kill -0 "$server_pid" 2>/dev/null; then
@@ -219,12 +225,8 @@ jobs:
 
           "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" > "$tunnel_log" 2>&1 &
           tunnel_pid=$!
-          # Stream tunnel diagnostics immediately, but redact the ephemeral hostname so
-          # logs cannot publish an endpoint before the public WebSocket probe succeeds.
-          bash -c 'tail -n 0 -F "$1" | sed -E "s/[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.trycloudflare\\.com/[QUICK_TUNNEL_HOST_REDACTED]/g"' _ "$tunnel_log" &
-          tunnel_log_tail_pid=$!
-          # Do not stream the Quick Tunnel URL before DNS and the public WebSocket
-          # handshake are ready. The endpoint is published only after the probe passes.
+          # Keep cloudflared's verbose startup output in a file. Emit only concise,
+          # structured milestones here; filtered diagnostics are printed on failure.
           tunnel_url=""
           for attempt in $(seq 1 90); do
             tunnel_url="$(grep -Eo 'https://[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.trycloudflare\.com' "$tunnel_log" | head -n 1 || true)"
@@ -243,7 +245,7 @@ jobs:
 
           # Quick Tunnel can announce its hostname before the public DNS record
           # has propagated. Wait for DNS separately from the WebSocket handshake.
-          echo "Waiting for Quick Tunnel public DNS..."
+          echo "[DNS] Waiting for Quick Tunnel hostname resolution (up to 180 seconds)..."
           dns_ready=0
           for attempt in $(seq 1 90); do
             if getent ahosts "$tunnel_host" >/dev/null 2>&1; then
@@ -252,15 +254,17 @@ jobs:
               break
             fi
             if ! kill -0 "$tunnel_pid" 2>/dev/null; then
-              tail -n 160 "$tunnel_log"
+              show_tunnel_diagnostics
               echo "::error::Cloudflare Tunnel exited while waiting for public DNS"
               exit 1
             fi
-            echo "Waiting for public DNS ($attempt/90)..."
+            if (( attempt % 5 == 0 )); then
+              echo "[DNS] Still waiting... (\${attempt}/90 checks)"
+            fi
             sleep 2
           done
           (( dns_ready == 1 )) || {
-            tail -n 160 "$tunnel_log"
+            show_tunnel_diagnostics
             echo "::error::Quick Tunnel hostname did not resolve within 180 seconds"
             exit 1
           }
@@ -313,12 +317,26 @@ jobs:
           PY
           }
           websocket_ready=0
+          probe_log="$RUNNER_TEMP/websocket-preflight.log"
           for attempt in $(seq 1 15); do
-            if websocket_probe; then websocket_ready=1; break; fi
-            echo "Waiting for public WebSocket upgrade ($attempt/15)..."
+            if websocket_probe >"$probe_log" 2>&1; then
+              websocket_ready=1
+              echo "[WEBSOCKET] Public upgrade passed (HTTP 101)."
+              break
+            fi
+            if (( attempt % 3 == 0 )); then
+              echo "[WEBSOCKET] Waiting for public upgrade (\${attempt}/15 attempts)..."
+            fi
             sleep 2
           done
-          (( websocket_ready == 1 )) || { cat "$tunnel_log"; echo "::error::Quick Tunnel did not pass the WebSocket handshake"; exit 1; }
+          if (( websocket_ready != 1 )); then
+            echo "::group::WebSocket preflight failure"
+            cat "$probe_log"
+            echo "::endgroup::"
+            show_tunnel_diagnostics
+            echo "::error::Quick Tunnel did not pass the WebSocket handshake"
+            exit 1
+          fi
           stop_at="$(date -u -d "+$DURATION minutes" '+%Y-%m-%d %H:%M:%S UTC')"
           {
             echo "## Voxolve temporary multiplayer server"
@@ -334,7 +352,7 @@ jobs:
             echo "The world is saved as a GitHub Actions artifact and restored on the next run."
           } | tee -a "$GITHUB_STEP_SUMMARY"
           echo "::notice title=Voxolve WebSocket endpoint::$ws_url"
-          echo "Server is live for $DURATION minutes."
+          echo "[READY] Server is live for $DURATION minutes; endpoint published after HTTP 101 verification."
 
           endpoint_file=".live-server-endpoint"
           endpoint_content="$(printf 'endpoint=%s\nroom=%s\nrun_id=%s\nsource_commit=%s\n' "$ws_url" "$ROOM_NAME" "$GITHUB_RUN_ID" "$(cat native-server/source-commit.txt)")"
@@ -374,12 +392,12 @@ jobs:
           restart_count=0
           while (( $(date +%s) < deadline )); do
             if ! kill -0 "$tunnel_pid" 2>/dev/null; then
-              tail -n 160 "$tunnel_log"
+              show_tunnel_diagnostics
               echo "::error::Cloudflare Quick Tunnel process exited; the published WebSocket endpoint is no longer usable."
               exit 1
             fi
             if ! kill -0 "$server_pid" 2>/dev/null || ! curl --fail --silent --max-time 2 "http://127.0.0.1:${SERVER_PORT}/health" >/dev/null; then
-              echo "::warning::Native server stopped; attempting recovery."
+              echo "::warning title=Server recovery::Native server stopped; attempting recovery."
               kill "$server_pid" 2>/dev/null || true
               wait "$server_pid" 2>/dev/null || true
 
@@ -388,7 +406,9 @@ jobs:
               listening=0
               for attempt in $(seq 1 60); do
                 if ! kill -0 "$server_pid" 2>/dev/null; then
-                  tail -n 160 "$server_log"
+                  echo "::group::Native server recovery log"
+                  tail -n 80 "$server_log" | sed 's/^/[SERVER] /'
+                  echo "::endgroup::"
                   echo "::error::Native server failed during automatic recovery"
                   exit 1
                 fi
@@ -398,7 +418,13 @@ jobs:
                 fi
                 sleep 1
               done
-              (( listening == 1 )) || { tail -n 160 "$server_log"; echo "::error::Recovered server did not reopen its port"; exit 1; }
+              (( listening == 1 )) || {
+                echo "::group::Native server recovery log"
+                tail -n 80 "$server_log" | sed 's/^/[SERVER] /'
+                echo "::endgroup::"
+                echo "::error::Recovered server did not reopen its port"
+                exit 1
+              }
               restart_count=$((restart_count + 1))
               echo "::notice title=Voxolve server recovered::Native server restart count: $restart_count"
             fi
@@ -461,10 +487,17 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for log_file in "$RUNNER_TEMP/voxolve-server.log" "$RUNNER_TEMP/cloudflared.log"; do
-            if [[ -f "$log_file" ]]; then
-              echo "::group::$(basename "$log_file")"
-              tail -n 160 "$log_file"
-              echo "::endgroup::"
-            fi
-          done
+          server_log="$RUNNER_TEMP/voxolve-server.log"
+          tunnel_log="$RUNNER_TEMP/cloudflared.log"
+          if [[ -f "$server_log" ]]; then
+            echo "::group::Native server (last 80 lines)"
+            tail -n 80 "$server_log" | sed 's/^/[SERVER] /'
+            echo "::endgroup::"
+          fi
+          if [[ -f "$tunnel_log" ]]; then
+            echo "::group::Cloudflare Tunnel (warnings and connection events)"
+            grep -E 'ERR|WRN|error|Registered tunnel connection|Connection .* registered|Your quick Tunnel has been created' "$tunnel_log" \
+              | sed -E 's/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.trycloudflare\.com/[QUICK_TUNNEL_HOST_REDACTED]/g' \
+              | tail -n 40 || true
+            echo "::endgroup::"
+          fi
