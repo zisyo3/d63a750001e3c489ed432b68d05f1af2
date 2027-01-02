@@ -310,3 +310,6 @@ web-multiplayer-bridge-em-asm-fix-20270102 source=f368db1e9cb6b8b79b8fed20744e71
 components=web
 web-multiplayer-task-executor-guard-20270102 source=0ae01cac2565ab2955a861c171efeb8da17e0ab1
 components=web
+
+web-multiplayer-handshake-timeout-20270102 source=8c5235c4860804cb55848b4a860a648b24e18541
+components=web
