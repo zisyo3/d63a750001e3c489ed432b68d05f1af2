@@ -1,1 +1,2 @@
 Restart the temporary Voxolve multiplayer server after the previous session. Preserve the latest saved world and use the newest successful native server artifact.
+Queue another session so the multiplayer server restarts automatically after this session ends.
