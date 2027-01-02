@@ -271,3 +271,6 @@ components=all
 std-pig-harvest-drops-20270102 source=2b56b2b1e72a50736f5846f8855e7b89838cc228
 vertical-contact-resolution-20270102 source=d5163752b8f22f2c5a5992c3303925fca82fffea
 components=native
+
+secure-browser-runtime-diagnostic-20270102 source=7f7b93b3ac84afe40502ffa1380e12003e45931b
+components=web
