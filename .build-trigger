@@ -300,3 +300,5 @@ components=web
 
 browser-wide-single-thread-web-20270102 source=98a9fc759d375867240071d8a5afd5230f2cf5b6
 components=web
+bot-api-human-parity-20270102 source=2a9a3f24edb49ccda78e2611422db2e1d8f76523
+components=web
