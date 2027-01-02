@@ -240,6 +240,31 @@ jobs:
 
           ws_url="wss://${tunnel_url#https://}"
           tunnel_host="${tunnel_url#https://}"
+
+          # Quick Tunnel can announce its hostname before the public DNS record
+          # has propagated. Wait for DNS separately from the WebSocket handshake.
+          echo "Waiting for Quick Tunnel public DNS..."
+          dns_ready=0
+          for attempt in $(seq 1 90); do
+            if getent ahosts "$tunnel_host" >/dev/null 2>&1; then
+              dns_ready=1
+              echo "Quick Tunnel DNS resolved."
+              break
+            fi
+            if ! kill -0 "$tunnel_pid" 2>/dev/null; then
+              tail -n 160 "$tunnel_log"
+              echo "::error::Cloudflare Tunnel exited while waiting for public DNS"
+              exit 1
+            fi
+            echo "Waiting for public DNS ($attempt/90)..."
+            sleep 2
+          done
+          (( dns_ready == 1 )) || {
+            tail -n 160 "$tunnel_log"
+            echo "::error::Quick Tunnel hostname did not resolve within 180 seconds"
+            exit 1
+          }
+
           # Verify the actual public WebSocket upgrade, not only HTTP /health.
           websocket_probe() {
             python3 - "$tunnel_host" "$ROOM_NAME" <<'PY'
@@ -254,7 +279,11 @@ jobs:
               f"Sec-WebSocket-Key: {key}\r\n"
               "Sec-WebSocket-Version: 13\r\n\r\n"
           ).encode("ascii")
-          with socket.create_connection((host, 443), timeout=8) as raw:
+          try:
+              raw_socket = socket.create_connection((host, 443), timeout=8)
+          except socket.gaierror as exc:
+              raise SystemExit(f"Public DNS lookup is not ready for {host}: {exc}") from None
+          with raw_socket as raw:
               with ssl.create_default_context().wrap_socket(raw, server_hostname=host) as conn:
                   conn.settimeout(8)
                   conn.sendall(request)
