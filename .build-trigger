@@ -294,3 +294,6 @@ components=native
 
 websocket-room-query-fix-20270102 source=27432962c9c0eab8018074670cda2678f51738e1
 components=web
+
+browser-neutral-web-runtime-20270102 source=72e3077a23871fa02ad1e358d71f56ecd22be59f
+components=web
