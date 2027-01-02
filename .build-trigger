@@ -289,3 +289,5 @@ components=web
 
 server-live-log-stream-and-chat-20270102
 components=native
+server-console-newline-warning-fix-20270102
+components=native
