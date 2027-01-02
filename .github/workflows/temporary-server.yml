@@ -1,5 +1,8 @@
 name: Voxolve temporary multiplayer server
 on:
+  push:
+    paths:
+      - ".server-start-trigger"
   workflow_dispatch:
     inputs:
       server_duration_minutes:
@@ -28,8 +31,8 @@ jobs:
         id: settings
         shell: bash
         env:
-          DURATION: ${{ inputs.server_duration_minutes }}
-          SERVER_PORT: ${{ inputs.server_port }}
+          DURATION: ${{ inputs.server_duration_minutes || '10' }}
+          SERVER_PORT: ${{ inputs.server_port || '8765' }}
         run: |
           set -euo pipefail
           [[ "$DURATION" =~ ^[0-9]+$ ]] || { echo "::error::Duration must be an integer"; exit 1; }
