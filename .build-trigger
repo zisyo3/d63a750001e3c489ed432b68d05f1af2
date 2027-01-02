@@ -261,4 +261,4 @@ world-snapshot-streaming-and-chunk-backpressure-20270102 source=34cdb6db9cc16727
 components=web
 
 crafting-recipe-browser-20270102 source=c56c71faf4e86a758a59190f7cc0877f7600c99b
-components=web
+components=native
