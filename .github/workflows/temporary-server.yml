@@ -238,7 +238,7 @@ jobs:
           echo "Server is live for $DURATION minutes."
 
           endpoint_file=".live-server-endpoint"
-          endpoint_content="$(printf 'endpoint=%s\\nroom=%s\\nrun_id=%s\\nsource_commit=%s\\n' "$ws_url" "$ROOM_NAME" "$GITHUB_RUN_ID" "$(cat native-server/source-commit.txt)")"
+          endpoint_content="$(printf 'endpoint=%s\nroom=%s\nrun_id=%s\nsource_commit=%s\n' "$ws_url" "$ROOM_NAME" "$GITHUB_RUN_ID" "$(cat native-server/source-commit.txt)")"
           endpoint_b64="$(printf '%s' "$endpoint_content" | base64 -w0)"
           api_url="https://api.github.com/repos/$GITHUB_REPOSITORY/contents/$endpoint_file"
           response="$(curl --fail --silent --show-error --location \
