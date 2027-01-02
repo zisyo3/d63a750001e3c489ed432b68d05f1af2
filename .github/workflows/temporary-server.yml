@@ -176,6 +176,18 @@ jobs:
           export LD_LIBRARY_PATH="$GITHUB_WORKSPACE/native-server/lib:${LD_LIBRARY_PATH:-}"
           (cd voxolve-source && ../native-server/voxolve_server 0.0.0.0 "$SERVER_PORT" "$world_dir" "$ROOM_NAME") > "$server_log" 2>&1 &
           server_pid=$!
+          server_log_tail_pid=""
+          tunnel_log_tail_pid=""
+          stop_log_tails() {
+            for tail_pid in "$server_log_tail_pid" "$tunnel_log_tail_pid"; do
+              if [[ -n "$tail_pid" ]]; then
+                kill "$tail_pid" 2>/dev/null || true
+                wait "$tail_pid" 2>/dev/null || true
+              fi
+            done
+          }
+          tail -n 0 -F "$server_log" &
+          server_log_tail_pid=$!
           tunnel_pid=""
           cleanup() {
             if [[ -n "$tunnel_pid" ]]; then
@@ -184,6 +196,7 @@ jobs:
             fi
             kill "$server_pid" 2>/dev/null || true
             wait "$server_pid" 2>/dev/null || true
+            stop_log_tails
           }
           trap cleanup EXIT INT TERM
 
@@ -206,6 +219,8 @@ jobs:
 
           "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" > "$tunnel_log" 2>&1 &
           tunnel_pid=$!
+          tail -n 0 -F "$tunnel_log" &
+          tunnel_log_tail_pid=$!
           tunnel_url=""
           for attempt in $(seq 1 90); do
             tunnel_url="$(grep -Eo 'https://[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.trycloudflare\.com' "$tunnel_log" | head -n 1 || true)"
@@ -259,6 +274,7 @@ jobs:
             fi
             kill "$server_pid" 2>/dev/null || true
             wait "$server_pid" 2>/dev/null || true
+            stop_log_tails
             curl --fail --silent --show-error --location \
               -X DELETE "$api_url" \
               -H "Authorization: Bearer $GH_TOKEN" \
