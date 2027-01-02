@@ -31,7 +31,7 @@ jobs:
         id: settings
         shell: bash
         env:
-          DURATION: ${{ inputs.server_duration_minutes || '30' }}
+          DURATION: ${{ inputs.server_duration_minutes || '60' }}
           SERVER_PORT: ${{ inputs.server_port || '8765' }}
         run: |
           set -euo pipefail
