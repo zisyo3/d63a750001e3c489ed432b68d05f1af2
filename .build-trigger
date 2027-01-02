@@ -274,3 +274,6 @@ components=native
 
 secure-browser-runtime-diagnostic-20270102 source=7f7b93b3ac84afe40502ffa1380e12003e45931b
 components=web
+
+android-webview-browser-handoff-20270102 source=e6683a512b2cad5841b29199fc912ce3d359db77
+components=web
