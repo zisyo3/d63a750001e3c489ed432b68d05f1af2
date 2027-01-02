@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/bot-api-build.yml"
+      - ".bot-api-build-trigger"
   workflow_dispatch:
     inputs:
       source_ref:
