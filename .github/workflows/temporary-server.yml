@@ -219,8 +219,8 @@ jobs:
 
           "$RUNNER_TEMP/cloudflared" tunnel --no-autoupdate --url "http://127.0.0.1:$SERVER_PORT" > "$tunnel_log" 2>&1 &
           tunnel_pid=$!
-          tail -n 0 -F "$tunnel_log" &
-          tunnel_log_tail_pid=$!
+          # Do not stream the Quick Tunnel URL before DNS and the public WebSocket
+          # handshake are ready. The endpoint is published only after the probe passes.
           tunnel_url=""
           for attempt in $(seq 1 90); do
             tunnel_url="$(grep -Eo 'https://[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.trycloudflare\.com' "$tunnel_log" | head -n 1 || true)"
@@ -243,7 +243,7 @@ jobs:
           host, room = sys.argv[1], sys.argv[2]
           key = base64.b64encode(os.urandom(16)).decode("ascii")
           request = (
-              f"GET /?room={room} HTTP/1.1\r\n"
+              f"GET /?room={room}&diag_id=workflow-preflight HTTP/1.1\r\n"
               f"Host: {host}\r\n"
               "Upgrade: websocket\r\n"
               "Connection: Upgrade\r\n"
