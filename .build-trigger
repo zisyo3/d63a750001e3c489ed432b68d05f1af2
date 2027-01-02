@@ -297,3 +297,6 @@ components=web
 
 browser-neutral-web-runtime-20270102 source=72e3077a23871fa02ad1e358d71f56ecd22be59f
 components=web
+
+browser-wide-single-thread-web-20270102 source=98a9fc759d375867240071d8a5afd5230f2cf5b6
+components=web
