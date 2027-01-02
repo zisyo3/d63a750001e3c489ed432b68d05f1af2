@@ -262,3 +262,6 @@ components=web
 
 crafting-recipe-browser-20270102 source=c56c71faf4e86a758a59190f7cc0877f7600c99b
 components=native
+
+inventory-crafting-unified-20270102 source=3a809786501dc46f406fb2e408d2161f2070406d
+components=all
